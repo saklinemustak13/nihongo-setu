@@ -479,6 +479,9 @@ function levelTabs(L, lv, cur){
   return `${pick}<div class="tabs">${subFor(lv).map(([k,lab])=>`<a href="${lv}-${k}.html"${cur===k?' class="on" aria-current="page"':""}>${esc(t(T[lab]))}</a>`).join("")}</div>`;
 }
 function hub(L, lv){
+  // the level page opens its first section directly (Kana for N5, Lessons for N4, Vocabulary for N3–N1)
+  const R={kana:L=>kanaPage(L),phrases:L=>phrasesPage(L),lessons:L=>lessonsIndex(L,lv),vocab:L=>lvVocab(L,lv),kanji:L=>lvKanji(L,lv),grammar:L=>lvGrammar(L,lv),test:L=>lvTest(L,lv)};
+  return R[subFor(lv)[0][0]](L);
   const t=o=>o[L], d=D[lv];
   const cards=[...(lv==="n5"?[["kana",T.kana,"あ"],["phrases",T.phrases,X.phrases.reduce((a,b)=>a+b.items.length,0)]]:[]),...(LS[lv]?[["lessons",T.lessons,LS[lv].list.length]]:[]),["vocab",T.vocab,d.vocab.length],["kanji",T.kanjiW,d.kanji.length],["grammar",T.grammar,d.grammar.length],["test",T.testW,d.test.length]];
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"hub")}
