@@ -473,7 +473,7 @@ function levelTabs(L, lv, cur){
   const t = o=>o[L];
   const SUB={n5:{bn:"শুরু",en:"Beginner"},n4:{bn:"প্রাথমিক",en:"Elementary"},n3:{bn:"মাঝারি",en:"Intermediate"},n2:{bn:"উচ্চ-মাঝারি",en:"Upper-intermediate"},n1:{bn:"উচ্চ",en:"Advanced"}};
   const pick = `<div class="lvpick" role="navigation" aria-label="JLPT">${LEVELS.map(l=>`<a href="${cur==="hub"||(cur==="lessons"&&!LS[l])||((cur==="kana"||cur==="phrases")&&l!=="n5")?l:l+"-"+cur}.html"${l===lv?' class="on" aria-current="true"':""}><b>${UP(l)}</b><small>${esc(t(SUB[l]))}</small></a>`).join("")}</div>`;
-  return `${pick}<div class="tabs"><a href="${lv}.html"${cur==="hub"?' class="on" aria-current="page"':""}>${UP(lv)}</a>${subFor(lv).map(([k,lab])=>`<a href="${lv}-${k}.html"${cur===k?' class="on" aria-current="page"':""}>${esc(t(T[lab]))}</a>`).join("")}</div>`;
+  return `${pick}<div class="tabs">${subFor(lv).map(([k,lab])=>`<a href="${lv}-${k}.html"${cur===k?' class="on" aria-current="page"':""}>${esc(t(T[lab]))}</a>`).join("")}</div>`;
 }
 function hub(L, lv){
   const t=o=>o[L], d=D[lv];
