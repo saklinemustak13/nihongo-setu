@@ -4,345 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nihongo Setu</title>
+<meta name="description" content="প্রথম あ থেকে JLPT N1 পর্যন্ত। প্রতিটা পাঠ আর পরীক্ষা বোঝানো হয়েছে আপনার সবচেয়ে সহজ ভাষায়।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: warm, encouraging teacher; plain words, nothing scary for beginners
-   IDEA: a bridge (সেতু) from Dhaka to Tokyo; green field of Bangladesh, red sun of both flags
-   PICTURE: big red sun holding あ, a flight arc Dhaka → Tokyo, river lines below
-   COLOUR and TYPE: BD green #00563f dominant, white support, flag red #e0253a accent; Zen Kaku Gothic New titles, Hind Siliguri body, Noto Sans JP for Japanese
-   LAYOUT: sticky header + scroll nav, green hero band, views by hash, cards in fluid grids */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1613);--ink:light-dark(#14211c,#e6efe9);--mut:light-dark(#4d5f58,#a5b8b0);--line:light-dark(#dde6e1,#22332d);--card:light-dark(#f4f8f6,#13211c);--g:#00563f;--g2:light-dark(#00563f,#4cc39a);--r:#e0253a;--ok:light-dark(#0a7a50,#5fd6a2);--bad:light-dark(#c4162b,#ff7a88)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
-.jp{font-family:"Noto Sans JP",sans-serif}
-h1,h2,h3{font-family:"Zen Kaku Gothic New","Hind Siliguri",sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
-a{color:var(--g2)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
-.logo i{width:30px;height:30px;border-radius:50%;background:var(--r);box-shadow:0 0 0 5px var(--g)}
-.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.langs button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;min-height:40px;cursor:pointer}
-.langs button[aria-pressed=true]{background:var(--g);color:#fff}
-nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px;max-width:1340px;margin:0 auto}
-nav a{flex:none;text-decoration:none;color:var(--mut);padding:8px 14px;border-radius:10px;font-weight:600;font-size:16px}
-nav a.on{color:var(--g2);background:var(--card)}
-button,.btn{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--r);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:600}
-.btn.solid{background:#fff;color:var(--g)}
-.hero{background:var(--g);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero p{font-size:19px;opacity:.92;max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.hero svg{width:100%;height:auto;max-height:420px;display:block}
-.arc{stroke-dasharray:4 10;animation:fly 3s linear infinite}
-@keyframes fly{to{stroke-dashoffset:-56}}
-@media(prefers-reduced-motion:reduce){.arc{animation:none}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
-.steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-weight:700}
-.lvl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.lvl div{border-radius:14px;padding:16px;color:#fff;background:var(--g)}
-.lvl b{display:block;font-size:30px;font-family:"Zen Kaku Gothic New",sans-serif}
-.lvl div:nth-child(2){background:#0b6a4f}.lvl div:nth-child(3){background:#2a7a3e}.lvl div:nth-child(4){background:#a0452f}.lvl div:nth-child(5){background:var(--r)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px}
-.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
-.note{color:var(--mut);font-size:14px}
-.word{font-size:40px;font-weight:700;line-height:1.1}
-.kana{color:var(--mut);font-size:19px}
-.rom{color:var(--r);font-size:15px}
-.mean{display:grid;gap:2px;margin:12px 0;padding:12px 0;border-block:1px solid var(--line)}
-.mean span{color:var(--mut);font-size:14px}
-.ex{font-size:19px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.sm{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:0 14px;min-height:44px;font-size:15px}
-.sm.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.card.known{opacity:.72}
-.pat{display:inline-block;background:var(--g);color:#fff;border-radius:10px;padding:6px 14px;font-size:22px;margin-bottom:10px}
-.lbl{font-size:14px;font-weight:700;color:var(--g2);margin:14px 0 2px}
-.warn{border-inline-start:4px solid var(--r);padding:8px 12px;background:var(--bg);border-radius:0 10px 10px 0}
-.q{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
-.opts{display:grid;gap:8px;margin-top:8px}
-.opt{text-align:start;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;font-size:17px}
-.opt.right{border-color:var(--ok);color:var(--ok);font-weight:700}
-.opt.wrong{border-color:var(--bad);color:var(--bad)}
-.fb{margin-top:8px;font-size:16px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
-.passage{font-size:20px;line-height:1.9;background:var(--bg);border-radius:12px;padding:14px;border:1px solid var(--line)}
-details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:var(--g2);min-height:32px}
-.exam{display:grid;gap:0}
-.exam dl{margin:0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0}
-.exam dt,.exam dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}
-.exam dt{font-weight:700;padding-inline-end:16px}
-.callout{background:var(--r);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:20px}
-.callout a{color:#fff}
-.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
-.faq details{border-top:1px solid var(--line);padding:12px 0;margin:0}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
-[hidden]{display:none!important}
-@media(max-width:800px){.lvl{grid-template-columns:repeat(2,minmax(0,1fr))}.lvl div:last-child{grid-column:1/-1}}
-@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:300px}.exam dl{grid-template-columns:minmax(0,1fr)}.exam dd{border-top:0;padding-top:0}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">মূল অংশে যান</a>
 <header>
   <div class="top">
-    <a class="logo" href="#home"><i></i><span>Nihongo Setu <span class="note" style="font-weight:500">· নিহোঙ্গো সেতু</span></span></a>
+    <a class="logo" href="index.html"><i aria-hidden="true"></i><span>Nihongo Setu <span class="note">· নিহোঙ্গো সেতু</span></span></a>
     <div class="langs" role="group" aria-label="Language">
-      <button id="l-en" data-l="en">🇬🇧 English</button>
-      <button id="l-bn" data-l="bn">🇧🇩 বাংলা</button>
+      <a class="lang" href="en/index.html" lang="en" hreflang="en">English</a><span class="lang on" aria-current="true">বাংলা</span>
     </div>
   </div>
-  <nav id="nav"></nav>
+  <nav aria-label="মেনু"><a href="index.html" class="on" aria-current="page">হোম</a><a href="n5.html">জেএলপিটি</a><a href="reading.html">রিডিং</a><a href="exams.html">পরীক্ষা</a><a href="study-in-japan.html">জাপানে পড়া</a><a href="motivation.html">অনুপ্রেরণা</a><a href="about.html">আমার কথা</a><a href="help.html">সাহায্য</a></nav>
 </header>
+<main id="main">
 
-<main>
-<section id="v-home">
-  <div class="band hero"><div class="wrap">
-    <div>
-      <h1 data-i="heroT"></h1>
-      <p data-i="heroP"></p>
-      <div class="cta"><a class="btn solid" href="#vocab" data-i="cta1"></a><a class="btn" href="#exams" data-i="cta2"></a></div>
-    </div>
-    <svg viewBox="0 0 420 340" role="img" aria-label="Dhaka to Tokyo">
-      <defs><radialGradient id="sun" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff5a6a"/><stop offset=".7" stop-color="#e0253a"/><stop offset="1" stop-color="#b3132a"/></radialGradient></defs>
-      <ellipse cx="226" cy="262" rx="120" ry="14" fill="#00382a"/>
-      <circle cx="226" cy="150" r="112" fill="url(#sun)"/>
-      <path d="M150 92a112 112 0 0 1 120-46" stroke="#ffb3bb" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
-      <text x="226" y="192" text-anchor="middle" font-family="Noto Sans JP" font-weight="700" font-size="120" fill="#fff">あ</text>
-      <path class="arc" d="M40 296 C 90 120, 300 40, 392 70" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="40" cy="296" r="8" fill="#fff"/><circle cx="392" cy="70" r="8" fill="#fff"/>
-      <text x="22" y="326" font-size="17" fill="#fff" font-family="Hind Siliguri">ঢাকা · Dhaka</text>
-      <text x="408" y="44" font-size="17" fill="#fff" text-anchor="end" font-family="Noto Sans JP">東京 · Tokyo</text>
-      <g stroke="#2f8a6c" stroke-width="3" fill="none" stroke-linecap="round"><path d="M120 300q20-8 40 0t40 0 40 0 40 0"/><path d="M160 318q20-8 40 0t40 0 40 0 40 0"/></g>
-    </svg>
-  </div></div>
-  <div class="band"><div class="wrap two">
-    <div><h2 data-i="startT"></h2><ol class="steps" id="steps" style="display:grid;gap:14px"></ol></div>
-    <div><h2 data-i="whoT"></h2><ul id="who" style="padding-inline-start:1.2em;display:grid;gap:6px"></ul></div>
-  </div></div>
-  <div class="band" style="padding-top:0"><div class="wrap">
-    <h2 data-i="lvlT"></h2><p class="note" data-i="lvlP"></p>
-    <div class="lvl" id="lvl"></div>
-  </div></div>
-</section>
-
-<section id="v-vocab" class="band" hidden><div class="wrap">
-  <h2 data-i="vocabT"></h2><p data-i="vocabP"></p>
-  <div class="tools">
-    <button class="chip" id="romBtn" aria-pressed="false" data-i="romaji"></button>
-    <button class="chip" id="hideBtn" aria-pressed="false" data-i="hideKnown"></button>
-    <span class="note" id="count"></span>
+<div class="intro" aria-hidden="true"><div class="intro-in"><span class="intro-logo">Nihongo Setu</span><span class="intro-kana jp">あ <i>→</i> অ</span><span class="intro-bar"><b></b></span><span class="intro-num"></span></div></div>
+<section class="band hero"><div class="wrap">
+  <div class="rise">
+    <p class="tagline">LEARN · BRIDGE · GROW</p>
+    <h1>ইংরেজি বা সহজ বাংলায় জাপানি শিখুন</h1>
+    <p>প্রথম あ থেকে JLPT N1 পর্যন্ত। প্রতিটা পাঠ আর পরীক্ষা বোঝানো হয়েছে আপনার সবচেয়ে সহজ ভাষায়।</p>
+    <div class="cta"><a class="btn solid" href="n5.html">শেখা শুরু করুন</a><a class="btn" href="exams.html">পরীক্ষার তথ্য</a></div>
   </div>
-  <div class="grid" id="cards"></div>
-  <p class="note" data-i="sample"></p>
+  <svg viewBox="0 0 640 420" role="img" aria-label="বাংলাদেশ থেকে জাপান: নদীর উপর সেতু, একপাশে নৌকা আর নারকেল গাছ, অন্যপাশে ফুজি পাহাড় আর প্যাগোডা" class="art herobd">
+<defs>
+ <clipPath id="hb-clip"><rect width="640" height="420" rx="28"/></clipPath>
+ <linearGradient id="hb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9c2"/><stop offset=".55" stop-color="#ffeedd"/><stop offset="1" stop-color="#fff7ee"/></linearGradient>
+ <radialGradient id="hb-sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".7" stop-color="#e0253a"/><stop offset="1" stop-color="#b8132a"/></radialGradient>
+ <radialGradient id="hb-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb1a1" stop-opacity=".7"/><stop offset="1" stop-color="#ffb1a1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hb-fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d86a8"/><stop offset="1" stop-color="#a9bcd3"/></linearGradient>
+ <linearGradient id="hb-bdland" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d9e5f"/><stop offset="1" stop-color="#1f6d44"/></linearGradient>
+ <linearGradient id="hb-jpland" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc59a"/><stop offset="1" stop-color="#4f9a6c"/></linearGradient>
+ <linearGradient id="hb-river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3e6"/><stop offset="1" stop-color="#5aa8c9"/></linearGradient>
+ <linearGradient id="hb-bridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0253a"/><stop offset="1" stop-color="#a5122a"/></linearGradient>
+</defs>
+<g clip-path="url(#hb-clip)">
+ <rect width="640" height="420" fill="url(#hb-sky)"/>
+ <circle cx="320" cy="150" r="150" fill="url(#hb-glow)"/>
+ <circle cx="320" cy="150" r="74" fill="url(#hb-sun)"/>
+ <g fill="#fff" opacity=".8"><path d="M40 96 q18 -16 40 -4 q14 -14 34 0 q16 0 18 12 h-92z"/><path d="M470 70 q16 -14 36 -4 q12 -12 30 0 q14 0 16 10 h-82z"/></g>
+ <!-- Japan side: Fuji, pagoda -->
+ <path d="M360 300 L500 150 Q512 140 524 150 L660 300Z" fill="url(#hb-fuji)"/>
+ <path d="M478 174 L500 150 Q512 140 524 150 L548 176 L534 186 L522 172 L510 190 L498 174 L488 184Z" fill="#fff"/>
+ <g transform="translate(548 176)">
+  <rect x="-3" y="-34" width="6" height="22" fill="#5b3a29"/>
+  <rect x="-12" y="-6" width="24" height="20" fill="#c94a3a"/><rect x="-8" y="-2" width="16" height="3" fill="#f3d9a8" opacity=".7"/><path d="M-28 -12 Q0 -18 28 -12 L22 -4 L-22 -4Z" fill="#3a2a24"/><rect x="-15" y="20" width="30" height="20" fill="#c94a3a"/><rect x="-11" y="24" width="22" height="3" fill="#f3d9a8" opacity=".7"/><path d="M-32 14 Q0 8 32 14 L26 22 L-26 22Z" fill="#3a2a24"/><rect x="-18" y="46" width="36" height="20" fill="#c94a3a"/><rect x="-14" y="50" width="28" height="3" fill="#f3d9a8" opacity=".7"/><path d="M-36 40 Q0 34 36 40 L30 48 L-30 48Z" fill="#3a2a24"/><rect x="-21" y="72" width="42" height="20" fill="#c94a3a"/><rect x="-17" y="76" width="34" height="3" fill="#f3d9a8" opacity=".7"/><path d="M-40 66 Q0 60 40 66 L34 74 L-34 74Z" fill="#3a2a24"/>
+ </g>
+ <path d="M340 300 Q460 250 660 262 L660 420 L340 420Z" fill="url(#hb-jpland)"/>
+ <g><circle cx="608.6" cy="268.1" r="13.9" fill="#fbd6e0"/><circle cx="597.2" cy="239.2" r="13.6" fill="#f7b6c8"/><circle cx="624.1" cy="251.4" r="13.3" fill="#f9c7d5"/><circle cx="603.0" cy="253.4" r="12.9" fill="#f3a3ba"/><circle cx="616.0" cy="231.9" r="22.8" fill="#fbd6e0"/><circle cx="620.2" cy="262.6" r="22.4" fill="#f7b6c8"/><circle cx="595.8" cy="246.8" r="22.1" fill="#f9c7d5"/><circle cx="618.4" cy="247.3" r="21.8" fill="#f3a3ba"/><circle cx="599.4" cy="267.5" r="21.4" fill="#fbd6e0"/><circle cx="602.8" cy="235.9" r="21.1" fill="#f7b6c8"/><circle cx="623.8" cy="255.1" r="20.7" fill="#f9c7d5"/><circle cx="600.5" cy="251.7" r="20.4" fill="#f3a3ba"/><circle cx="625.2" cy="233.6" r="20.1" fill="#fbd6e0"/><circle cx="613.6" cy="265.3" r="19.7" fill="#f7b6c8"/><path d="M610 300 L610 262" stroke="#6b3f2a" stroke-width="7" stroke-linecap="round"/></g>
+ <g><circle cx="407.0" cy="265.1" r="9.9" fill="#fbd6e0"/><circle cx="432.5" cy="271.2" r="9.7" fill="#f7b6c8"/><circle cx="414.1" cy="276.6" r="9.5" fill="#f9c7d5"/><circle cx="419.8" cy="257.7" r="9.2" fill="#f3a3ba"/><circle cx="431.4" cy="280.6" r="9.0" fill="#fbd6e0"/><circle cx="407.1" cy="271.3" r="8.8" fill="#f7b6c8"/><circle cx="427.3" cy="268.0" r="8.6" fill="#f9c7d5"/><circle cx="419.1" cy="275.8" r="8.4" fill="#f3a3ba"/><circle cx="410.7" cy="261.9" r="14.7" fill="#fbd6e0"/><circle cx="433.0" cy="274.4" r="14.5" fill="#f7b6c8"/><circle cx="411.5" cy="275.2" r="14.3" fill="#f9c7d5"/><circle cx="422.0" cy="268.1" r="14.1" fill="#f3a3ba"/><circle cx="426.9" cy="283.3" r="13.9" fill="#fbd6e0"/><circle cx="407.4" cy="268.0" r="13.6" fill="#f7b6c8"/><path d="M420 304 L420 282" stroke="#6b3f2a" stroke-width="5" stroke-linecap="round"/></g>
+ <!-- Bangladesh side: palms, hut -->
+ <path d="M-20 262 Q160 248 300 300 L300 420 L-20 420Z" fill="url(#hb-bdland)"/>
+ <g transform="translate(110 238)">
+  <path d="M-34 0 L0 -30 L34 0Z" fill="#c99a4b"/><path d="M-34 0 L0 -30 L34 0" stroke="#8a6326" stroke-width="2" fill="none"/>
+  <rect x="-26" y="0" width="52" height="30" fill="#e6c48a"/><rect x="-8" y="10" width="16" height="20" fill="#7a5124"/>
+ </g>
+ <g transform="translate(48 268) scale(1)"><path d="M0 0 Q6 -50 -4 -100" stroke="#7a5530" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-4 -100 q-38 -21 -54 -4" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q-15 -34 -21 -23" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q22 -32 31 -20" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q41 -16 58 3" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q41 4 58 33" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-2" cy="-96" r="5" fill="#6b4a22"/></g><g transform="translate(186 262) scale(0.85)"><path d="M0 0 Q6 -50 -4 -100" stroke="#7a5530" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-4 -100 q-38 -21 -54 -4" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q-15 -34 -21 -23" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q22 -32 31 -20" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q41 -16 58 3" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-4 -100 q41 4 58 33" stroke="#2f8a4f" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-2" cy="-96" r="5" fill="#6b4a22"/></g>
+ <!-- river -->
+ <path d="M190 420 Q250 330 300 312 Q330 302 360 306 Q420 320 470 420Z" fill="url(#hb-river)"/>
+ <g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M262 360 h26"/><path d="M330 340 h18"/><path d="M372 380 h30"/><path d="M300 396 h22"/></g>
+ <!-- nouka boat -->
+ <g transform="translate(262 372)">
+  <path d="M-40 0 Q0 18 40 0 Q36 -4 30 -6 L-30 -6 Q-36 -4 -40 0Z" fill="#6b3f22"/>
+  <path d="M-18 -6 Q0 -24 18 -6Z" fill="#d9a35a"/>
+  <path d="M4 -6 L4 -52" stroke="#5a3a20" stroke-width="3"/><path d="M6 -50 Q30 -34 8 -12Z" fill="#fff4e0"/>
+ </g>
+ <!-- bridge (setu) -->
+ <path d="M150 318 Q320 196 490 318" stroke="url(#hb-bridge)" stroke-width="14" fill="none" stroke-linecap="round"/>
+ <path d="M150 318 Q320 222 490 318" stroke="#7d0f20" stroke-width="5" fill="none"/>
+ <path d="M178.3 304.4 V303.3" stroke="#7d0f20" stroke-width="3"/><path d="M206.7 289.1 V291.3" stroke="#7d0f20" stroke-width="3"/><path d="M235.0 277.3 V282.0" stroke="#7d0f20" stroke-width="3"/><path d="M263.3 268.8 V275.3" stroke="#7d0f20" stroke-width="3"/><path d="M291.7 263.7 V271.3" stroke="#7d0f20" stroke-width="3"/><path d="M320.0 262.0 V270.0" stroke="#7d0f20" stroke-width="3"/><path d="M348.3 263.7 V271.3" stroke="#7d0f20" stroke-width="3"/><path d="M376.7 268.8 V275.3" stroke="#7d0f20" stroke-width="3"/><path d="M405.0 277.3 V282.0" stroke="#7d0f20" stroke-width="3"/><path d="M433.3 289.1 V291.3" stroke="#7d0f20" stroke-width="3"/><path d="M461.7 304.4 V303.3" stroke="#7d0f20" stroke-width="3"/>
+ <rect x="140" y="312" width="22" height="40" rx="3" fill="#a5122a"/><rect x="478" y="312" width="22" height="40" rx="3" fill="#a5122a"/>
+ <!-- flags -->
+ <g transform="translate(70 150)"><path d="M0 0 V110" stroke="#4a3a30" stroke-width="3"/><rect x="2" y="2" width="58" height="36" rx="2" fill="#006a4e"/><circle cx="27" cy="20" r="11" fill="#f42a41"/></g>
+ <g transform="translate(566 96)"><path d="M0 0 V70" stroke="#4a3a30" stroke-width="3"/><rect x="2" y="2" width="58" height="38" rx="2" fill="#fff" stroke="#e3dcd5"/><circle cx="31" cy="21" r="11" fill="#bc002d"/></g>
+ <!-- flight path -->
+ <path d="M98 140 C 180 40, 420 20, 544 90" stroke="#c4162b" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+ <g transform="translate(330 46) rotate(8)"><path d="M-16 0 L16 0 M0 0 L-6 -12 M0 0 L-6 12 M-14 0 L-18 -5 M-14 0 L-18 5" stroke="#1d2a25" stroke-width="4" stroke-linecap="round"/></g>
+ <!-- labels -->
+ <g font-weight="700">
+  <rect x="22" y="382" width="104" height="28" rx="14" fill="#fff" opacity=".92"/>
+  <text x="74" y="401" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="16" fill="#006a4e">বাংলাদেশ</text>
+  <rect x="534" y="382" width="84" height="28" rx="14" fill="#fff" opacity=".92"/>
+  <text x="576" y="401" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="16" fill="#bc002d">日本</text>
+ </g>
+</g>
+</svg>
 </div></section>
+<section class="band"><div class="wrap two">
+  <div><span class="eyebrow">START</span><h2>এখান থেকে শুরু করুন</h2><ol class="steps"><li>উপরে English বা বাংলা বেছে নিন।</li><li>প্রতিদিন কয়েকটা নতুন শব্দ শিখুন।</li><li>একটা Grammar পড়ুন, তারপর প্রশ্নগুলোর উত্তর দিন।</li><li>শোনা আর পড়া অনুশীলন করুন।</li><li>কোন পরীক্ষা দেবেন ঠিক করুন, তারিখ ঠিক করুন।</li></ol></div>
+  <div><span class="eyebrow">FOR YOU</span><h2>কাদের জন্য</h2><ul class="who"><li>যারা জাপানে পড়তে যেতে চান</li><li>জাপানি ভাষা স্কুলের ছাত্রছাত্রী</li><li>যারা JLPT N5–N1 দেবেন</li><li>যারা জাপানে চাকরি বা SSW-এর জন্য তৈরি হচ্ছেন</li><li>একদম নতুনরা। শুরু করতে কোনো জাপানি জানা লাগবে না।</li><li>যারা এখন জাপানে থাকেন</li></ul></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">LEVELS</span><h2>আপনার পথ: N5 থেকে N1</h2><p class="note">সময়গুলো মোটামুটি হিসাব। সবার জন্য একরকম না।</p>
+  <div class="lvl"><a href="n5.html"><b>N5</b>একদম শুরু। Hiragana, Katakana, সহজ শব্দ। মোটামুটি ৩–৬ মাস।</a><a href="n4.html"><b>N4</b>দৈনন্দিন সহজ কথা। SSW-এর জন্য যথেষ্ট।</a><a href="n3.html"><b>N3</b>মাঝামাঝি। জাপানে রোজকার জীবন সহজ হয়।</a><a href="n2.html"><b>N2</b>University আর বেশিরভাগ অফিসের চাকরি।</a><a href="n1.html"><b>N1</b>সবচেয়ে উঁচু। খবর, বই, ব্যবসার জাপানি।</a></div>
+</div></section>
+<section class="band values"><div class="wrap">
+  <span class="eyebrow">VALUES</span><h2>কেন নিহোঙ্গো সেতু?</h2>
+  <div class="vgrid3"><article class="vcard"><div class="vhead"><span class="vnum">01</span><div class="vicon"><svg viewBox="0 0 120 120" class="art icon" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#fff"/>
+<g stroke="#14211c" stroke-width="3" stroke-linejoin="round"><path d="M22 40 Q40 32 60 40 L60 88 Q40 80 22 88Z" fill="#cfe5dc"/><path d="M98 40 Q80 32 60 40 L60 88 Q80 80 98 88Z" fill="#fff"/></g>
+<text x="41" y="70" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="20" font-weight="700" fill="#00563f">あ</text>
+<text x="79" y="70" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="20" font-weight="700" fill="#c4162b">অ</text></svg></div></div><h3>সহজ বাংলায়</h3><p>প্রতিটা শব্দ, kanji আর Grammar সহজ বাংলা বা ইংরেজিতে বোঝানো। কোনো কঠিন শব্দ নেই, Romaji-র উপর নির্ভরতাও নেই।</p></article><article class="vcard"><div class="vhead"><span class="vnum">02</span><div class="vicon"><svg viewBox="0 0 120 120" class="art icon" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#fff"/>
+<g stroke="#14211c" stroke-width="3" stroke-linejoin="round"><rect x="34" y="26" width="52" height="68" rx="6" fill="#fff"/><rect x="48" y="20" width="24" height="12" rx="3" fill="#cfe5dc"/></g>
+<g stroke="#14211c" stroke-width="3" stroke-linecap="round"><path d="M44 50 L52 58 L66 42" stroke="#00563f" fill="none"/><path d="M44 72 H76"/><path d="M44 82 H68"/></g>
+<circle cx="84" cy="84" r="14" fill="#c4162b"/><text x="84" y="89" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">N5</text></svg></div></div><h3>পরীক্ষার জন্য তৈরি</h3><p>বইয়ের ক্রমে পাঠ, প্রতিটা লেভেলের অনুশীলন পরীক্ষা, আর JLPT, NAT, JFT-Basic সহ সব পরীক্ষার পরিষ্কার গাইড।</p></article><article class="vcard"><div class="vhead"><span class="vnum">03</span><div class="vicon"><svg viewBox="0 0 120 120" class="art icon" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#fff"/>
+<circle cx="60" cy="70" r="26" fill="#f7dfe0"/>
+<g stroke="#14211c" stroke-width="3" stroke-linejoin="round"><path d="M44 52 L50 52 L54 94 L40 94Z" fill="#c4162b"/><path d="M70 52 L76 52 L80 94 L66 94Z" fill="#c4162b"/><rect x="34" y="62" width="52" height="7" fill="#c4162b"/><path d="M26 40 Q60 52 94 40 L92 48 Q60 60 28 48Z" fill="#14211c"/></g></svg></div></div><h3>জাপানের জীবনের জন্য</h3><p>শুধু পরীক্ষা না: জাপানে নামার প্রথম দিন থেকে যেসব বাক্য, নিয়ম আর দৈনন্দিন টিপস লাগবে।</p></article></div>
+</div></section>
+<section class="band lcp"><div class="wrap">
+  <div class="lcp-box">
+    <p class="lcp-kicker">নিহোঙ্গো সেতু দিয়ে আপনি পারবেন</p>
+    <div class="lcp-row "><div class="bubble"><h3>ভাষা</h3><p>বুঝুন, বলুন, আর অন্যকে বোঝাতে পারুন।</p></div><div class="lcp-person"><svg viewBox="0 0 160 180" class="art person" aria-hidden="true">
+<circle cx="80" cy="96" r="76" fill="#eef5f1"/>
+<g stroke="#14211c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M30 178 Q34 120 80 112 Q126 120 130 178Z" fill="#cfe5dc"/>
+ <path d="M64 114 L80 140 L96 114" fill="#fff"/>
+ <circle cx="80" cy="72" r="28" fill="#fff"/>
+ <path d="M52 70 Q50 40 80 40 Q110 40 108 66 Q96 52 74 56 Q62 58 52 70Z" fill="#14211c"/>
+ <path d="M70 84 Q80 92 90 84" fill="none"/>
+ <rect x="94" y="128" width="40" height="30" rx="3" transform="rotate(-14 114 143)" fill="#fff"/>
+ <path d="M100 142 L126 136" transform="rotate(0)" fill="none"/>
+</g>
+<circle cx="70" cy="74" r="2.8" fill="#14211c"/><circle cx="90" cy="74" r="2.8" fill="#14211c"/></svg></div></div><div class="lcp-row rev"><div class="bubble"><h3>সংস্কৃতি</h3><p>জাপানের দৈনন্দিন জীবনের নিয়ম আর আদব-কায়দা জানুন।</p></div><div class="lcp-person"><svg viewBox="0 0 160 180" class="art person" aria-hidden="true">
+<circle cx="80" cy="96" r="76" fill="#eef5f1"/>
+<g stroke="#14211c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M28 178 Q32 124 80 116 Q128 124 132 178Z" fill="#cfe5dc"/>
+ <path d="M46 78 Q44 36 80 34 Q116 36 114 78 Q114 112 80 120 Q46 112 46 78Z" fill="#fff"/>
+ <circle cx="80" cy="76" r="22" fill="#fff"/>
+ <path d="M58 72 Q60 54 80 54 Q100 54 102 72" fill="none"/>
+ <path d="M72 88 Q80 95 88 88" fill="none"/>
+ <path d="M118 148 Q126 120 118 108" fill="none"/><circle cx="116" cy="102" r="8" fill="#fff"/>
+</g>
+<circle cx="72" cy="77" r="2.8" fill="#14211c"/><circle cx="88" cy="77" r="2.8" fill="#14211c"/></svg></div></div><div class="lcp-row "><div class="bubble"><h3>মানুষ</h3><p>বন্ধু বানান, কাজ খুঁজুন, আর নিজেকে আপন মনে করুন।</p></div><div class="lcp-person"><svg viewBox="0 0 160 180" class="art person" aria-hidden="true">
+<circle cx="80" cy="96" r="76" fill="#eef5f1"/>
+<g stroke="#14211c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M50 66 Q46 40 80 38 Q114 40 110 66 L114 120 Q100 112 98 92 L62 92 Q60 112 46 120Z" fill="#14211c"/>
+ <path d="M36 178 Q40 124 80 118 Q120 124 124 178Z" fill="#cfe5dc"/>
+ <path d="M66 118 L80 146 L94 118" fill="#fff"/>
+ <circle cx="80" cy="76" r="24" fill="#fff"/>
+ <path d="M58 70 Q70 52 102 62" fill="none"/>
+ <path d="M71 88 Q80 96 89 88" fill="none"/>
+ <path d="M40 150 Q28 120 34 98" fill="none"/><circle cx="34" cy="92" r="9" fill="#fff"/>
+ <path d="M120 150 Q132 120 126 98" fill="none"/><circle cx="126" cy="92" r="9" fill="#fff"/>
+</g>
+<circle cx="72" cy="78" r="2.8" fill="#14211c"/><circle cx="88" cy="78" r="2.8" fill="#14211c"/></svg></div></div>
+  </div>
+  <div class="lcp-torii"><svg viewBox="0 0 400 300" role="img" aria-label="তোরি গেট আর চেরি ফুল" class="art torii">
+<defs>
+ <radialGradient id="tg-sun" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#ffe3d6"/><stop offset="1" stop-color="#f6b9b9"/></radialGradient>
+ <linearGradient id="tg-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8122a"/><stop offset=".45" stop-color="#e0253a"/><stop offset="1" stop-color="#b3152d"/></linearGradient>
+ <linearGradient id="tg-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3a35"/><stop offset="1" stop-color="#111a17"/></linearGradient>
+</defs>
+<circle cx="200" cy="170" r="118" fill="url(#tg-sun)"/>
+<g><circle cx="71.1" cy="110.6" r="16.0" fill="#f3a3ba"/><circle cx="44.2" cy="92.1" r="15.6" fill="#fbd6e0"/><circle cx="69.2" cy="93.3" r="15.2" fill="#f7b6c8"/><circle cx="47.1" cy="115.9" r="26.8" fill="#f9c7d5"/><circle cx="52.5" cy="79.8" r="26.4" fill="#f3a3ba"/><circle cx="75.3" cy="102.1" r="26.0" fill="#fbd6e0"/><circle cx="49.5" cy="97.7" r="25.6" fill="#f7b6c8"/><circle cx="78.1" cy="77.5" r="25.2" fill="#f9c7d5"/><circle cx="63.5" cy="113.5" r="24.8" fill="#f3a3ba"/><circle cx="45.8" cy="87.8" r="24.4" fill="#fbd6e0"/><circle cx="71.6" cy="95.6" r="24.0" fill="#f7b6c8"/><circle cx="37.0" cy="112.4" r="23.6" fill="#f9c7d5"/><circle cx="60.9" cy="77.8" r="23.2" fill="#f3a3ba"/><circle cx="72.5" cy="106.2" r="22.8" fill="#fbd6e0"/><circle cx="336.9" cy="124.3" r="15.5" fill="#f9c7d5"/><circle cx="362.8" cy="98.3" r="15.1" fill="#f3a3ba"/><circle cx="359.4" cy="138.0" r="14.8" fill="#fbd6e0"/><circle cx="331.2" cy="113.1" r="14.4" fill="#f7b6c8"/><circle cx="364.6" cy="117.3" r="14.0" fill="#f9c7d5"/><circle cx="345.2" cy="125.3" r="13.7" fill="#f3a3ba"/><circle cx="345.1" cy="100.6" r="24.1" fill="#fbd6e0"/><circle cx="367.4" cy="129.4" r="23.8" fill="#f7b6c8"/><circle cx="334.2" cy="121.0" r="23.4" fill="#f9c7d5"/><circle cx="356.6" cy="115.0" r="23.0" fill="#f3a3ba"/><circle cx="350.0" cy="140.2" r="22.7" fill="#fbd6e0"/><circle cx="334.7" cy="108.3" r="22.3" fill="#f7b6c8"/><circle cx="366.5" cy="121.0" r="22.0" fill="#f9c7d5"/><circle cx="341.7" cy="124.4" r="21.6" fill="#f3a3ba"/></g>
+<path d="M128 116 L146 116 L156 290 L116 290Z" fill="url(#tg-red)"/>
+<path d="M254 116 L272 116 L284 290 L244 290Z" fill="url(#tg-red)"/>
+<rect x="104" y="246" width="58" height="12" rx="2" fill="#111a17"/><rect x="238" y="246" width="58" height="12" rx="2" fill="#111a17"/>
+<rect x="72" y="150" width="256" height="16" rx="2" fill="url(#tg-red)"/>
+<path d="M44 96 Q200 118 356 96 L348 114 Q200 134 52 114Z" fill="url(#tg-red)"/>
+<path d="M16 70 Q200 102 384 70 L378 88 Q200 116 22 88Z" fill="url(#tg-roof)"/>
+<path d="M30 74 Q200 102 370 74" stroke="#fff" stroke-opacity=".18" stroke-width="2" fill="none"/>
+<rect x="184" y="108" width="32" height="44" rx="3" fill="#111a17"/>
+<text x="200" y="138" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="20" fill="#fff">あ</text>
+<g transform="translate(90 40) rotate(10) scale(1.1)"><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(0)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(72)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(144)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(216)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(288)"/><circle r="3" fill="#e8577a"/></g><g transform="translate(300 52) rotate(40) scale(0.9)"><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(0)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(72)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(144)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(216)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(288)"/><circle r="3" fill="#e8577a"/></g><g transform="translate(180 30) rotate(70) scale(0.8)"><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(0)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(72)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(144)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(216)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(288)"/><circle r="3" fill="#e8577a"/></g><g transform="translate(340 200) rotate(20) scale(1)"><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(0)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(72)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(144)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(216)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(288)"/><circle r="3" fill="#e8577a"/></g><g transform="translate(50 200) rotate(50) scale(0.9)"><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(0)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(72)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(144)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(216)"/><path d="M0 0 C-7 -6 -7 -15 -2 -18 L0 -15 L2 -18 C7 -15 7 -6 0 0Z" fill="#f9c2d1" transform="rotate(288)"/><circle r="3" fill="#e8577a"/></g>
+<ellipse cx="200" cy="292" rx="150" ry="6" fill="#000" opacity=".12"/>
+</svg></div>
+  <h2 class="lcp-cta">জাপানের জীবনকে আরও সুন্দর করুন।</h2>
+  <p style="text-align:center"><a class="btn big" href="n5-kana.html">বিনামূল্যে শেখা শুরু করুন →</a></p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><a class="card promo" href="study-in-japan.html"><span><b>বাংলাদেশ থেকে জাপান: পুরো পথ</b><br>বেশিরভাগ ছাত্রছাত্রী প্রথমে জাপানি ভাষা স্কুলে ভর্তি হয়, তারপর university বা vocational school-এ (senmon gakko) যায়।</span><span class="arrow" aria-hidden="true">→</span></a></div></section>
 
-<section id="v-grammar" class="band" hidden><div class="wrap">
-  <h2 data-i="gramT"></h2><p data-i="gramP"></p>
-  <div class="two" id="gram"></div>
-</div></section>
-
-<section id="v-practice" class="band" hidden><div class="wrap">
-  <h2 data-i="pracT"></h2><p data-i="pracP"></p>
-  <div class="two" id="prac"></div>
-</div></section>
-
-<section id="v-exams" class="band" hidden><div class="wrap">
-  <h2 data-i="examT"></h2><p data-i="examP"></p>
-  <div class="callout"><b data-i="newsT"></b> <span data-i="newsP"></span></div>
-  <div id="exams" style="display:grid;gap:20px"></div>
-</div></section>
-
-<section id="v-help" class="band" hidden><div class="wrap" style="max-width:820px">
-  <h2 data-i="helpT"></h2>
-  <div class="faq" id="faq"></div>
-</div></section>
 </main>
-
-<footer class="band"><div class="wrap" data-i="foot"></div></footer>
-
-<script>
-{
-const T={
-home:{en:"Home",bn:"হোম"},vocab:{en:"Vocabulary",bn:"শব্দ"},grammar:{en:"Grammar",bn:"Grammar"},practice:{en:"Listening & Reading",bn:"শোনা ও পড়া"},exams:{en:"Exams",bn:"পরীক্ষা"},help:{en:"Help",bn:"সাহায্য"},
-heroT:{en:"Learn Japanese in English or simple Bangla",bn:"ইংরেজি বা সহজ বাংলায় জাপানি শিখুন"},
-heroP:{en:"From your first あ to JLPT N1. Every lesson and every exam is explained in the language you understand best.",bn:"প্রথম あ থেকে JLPT N1 পর্যন্ত। প্রতিটা পাঠ আর পরীক্ষা বোঝানো হয়েছে আপনার সবচেয়ে সহজ ভাষায়।"},
-cta1:{en:"Start learning",bn:"শেখা শুরু করুন"},cta2:{en:"Exam guide",bn:"পরীক্ষার তথ্য"},
-startT:{en:"Start here",bn:"এখান থেকে শুরু করুন"},whoT:{en:"Who this is for",bn:"কাদের জন্য"},
-lvlT:{en:"Your path: N5 to N1",bn:"আপনার পথ: N5 থেকে N1"},lvlP:{en:"Study times are rough guides for a regular learner.",bn:"সময়গুলো মোটামুটি হিসাব। সবার জন্য একরকম না।"},
-vocabT:{en:"Vocabulary cards",bn:"শব্দের কার্ড"},vocabP:{en:"Read the word, listen, then read the example. Tap “I know this” when you are sure.",bn:"শব্দটা পড়ুন, শুনুন, তারপর উদাহরণ পড়ুন। ভালোভাবে মনে থাকলে “আমি জানি” চাপুন।"},
-romaji:{en:"Show Romaji",bn:"Romaji দেখান"},hideKnown:{en:"Hide words I know",bn:"জানা শব্দ লুকান"},
-sample:{en:"Sample N5 lessons. More words and levels can be added.",bn:"এগুলো N5-এর নমুনা পাঠ। আরও শব্দ ও লেভেল যোগ করা যাবে।"},
-gramT:{en:"Grammar lessons",bn:"Grammar পাঠ"},gramP:{en:"Each point: the pattern, a short explanation, an example, common mistakes, and practice.",bn:"প্রতিটা পাঠে আছে: Pattern, ছোট ব্যাখ্যা, উদাহরণ, সাধারণ ভুল আর অনুশীলন।"},
-pracT:{en:"Listening & reading",bn:"শোনা ও পড়া"},pracP:{en:"Press Play to hear the Japanese. Open the transcript only if you need it.",bn:"Play চাপলে জাপানি শুনবেন। দরকার হলে তবেই লেখাটা খুলুন।"},
-examT:{en:"Japanese exams, explained simply",bn:"জাপানি ভাষার পরীক্ষা, সহজ করে"},examP:{en:"Which test do you need? Read each one below.",bn:"আপনার কোন পরীক্ষা লাগবে? নিচে একটা একটা করে পড়ুন।"},
-newsT:{en:"New from August 2026:",bn:"আগস্ট ২০২৬ থেকে নতুন নিয়ম:"},
-newsP:{en:"For Japanese language school applications, JFT-Basic A1 or higher now counts the same as JLPT N5 or higher (Embassy of Japan in Bangladesh).",bn:"জাপানের ভাষা স্কুলে আবেদন করতে JFT-Basic A1 বা তার বেশি থাকলে সেটা JLPT N5-এর মতোই ধরা হবে (বাংলাদেশে জাপান দূতাবাস)।"},
-helpT:{en:"Help",bn:"সাহায্য"},
-play:{en:"▶ Play",bn:"▶ Play"},listen:{en:"Listen",bn:"শুনুন"},know:{en:"I know this",bn:"আমি জানি"},known:{en:"Known ✓",bn:"জানি ✓"},
-trans:{en:"Show transcript",bn:"লেখাটা দেখুন"},expl:{en:"Show explanation",bn:"ব্যাখ্যা দেখুন"},
-right:{en:"Correct!",bn:"ঠিক হয়েছে!"},wrong:{en:"Not quite. Try again.",bn:"হয়নি। আবার চেষ্টা করুন।"},
-meanW:{en:"Meaning",bn:"অর্থ"},exL:{en:"Example",bn:"উদাহরণ"},
-gExp:{en:"Explanation",bn:"সহজ ব্যাখ্যা"},gEx:{en:"Example",bn:"উদাহরণ"},gMis:{en:"Common mistake",bn:"সাধারণ ভুল"},gPr:{en:"Practice",bn:"অনুশীলন"},
-lis:{en:"Listening",bn:"শোনা"},rea:{en:"Reading",bn:"পড়া"},
-noVoice:{en:"Audio is not available in this browser.",bn:"এই browser-এ শব্দ চালানো যাচ্ছে না।"},
-learned:{en:"known",bn:"টা জানা"},
-foot:{en:"Nihongo Setu · Exam information checked November 2026. Dates, fees and rules can change, so always confirm on the official websites.",bn:"নিহোঙ্গো সেতু · পরীক্ষার তথ্য নভেম্বর ২০২৬-এ মিলিয়ে দেখা। তারিখ, ফি আর নিয়ম বদলাতে পারে, তাই সবসময় official website-এ মিলিয়ে নিন।"}
-};
-const STEPS=[{en:"Choose English or বাংলা at the top. We will remember it.",bn:"উপরে English বা বাংলা বেছে নিন। পরের বারও এটাই থাকবে।"},{en:"Learn a few new words every day.",bn:"প্রতিদিন কয়েকটা নতুন শব্দ শিখুন।"},{en:"Read one grammar point, then answer its questions.",bn:"একটা Grammar পড়ুন, তারপর প্রশ্নগুলোর উত্তর দিন।"},{en:"Practice listening and reading.",bn:"শোনা আর পড়া অনুশীলন করুন।"},{en:"Pick your exam and plan your date.",bn:"কোন পরীক্ষা দেবেন ঠিক করুন, তারিখ ঠিক করুন।"}];
-const WHO=[{en:"Bangladeshi students who want to study in Japan",bn:"যারা জাপানে পড়তে যেতে চান"},{en:"Japanese language school students",bn:"জাপানি ভাষা স্কুলের ছাত্রছাত্রী"},{en:"Students preparing for JLPT N5–N1",bn:"যারা JLPT N5–N1 দেবেন"},{en:"People preparing to work in Japan or for SSW",bn:"যারা জাপানে চাকরি বা SSW-এর জন্য তৈরি হচ্ছেন"},{en:"Complete beginners. No Japanese needed to start.",bn:"একদম নতুনরা। শুরু করতে কোনো জাপানি জানা লাগবে না।"},{en:"International students already living in Japan",bn:"যারা এখন জাপানে থাকেন"}];
-const LV=[["N5",{en:"Beginner. Hiragana, katakana, first words. About 3–6 months.",bn:"একদম শুরু। Hiragana, Katakana, সহজ শব্দ। মোটামুটি ৩–৬ মাস।"}],["N4",{en:"Simple daily conversation. Enough for SSW.",bn:"দৈনন্দিন সহজ কথা। SSW-এর জন্য যথেষ্ট।"}],["N3",{en:"Middle level. Everyday Japan life gets easier.",bn:"মাঝামাঝি। জাপানে রোজকার জীবন সহজ হয়।"}],["N2",{en:"University and most office jobs.",bn:"University আর বেশিরভাগ অফিসের চাকরি।"}],["N1",{en:"Advanced. News, books, business Japanese.",bn:"সবচেয়ে উঁচু। খবর, বই, ব্যবসার জাপানি।"}]];
-const V=[
-["学生","がくせい","gakusei",{en:"student",bn:"ছাত্র / ছাত্রী"},"私は学生です。","わたしは がくせいです。",{en:"I am a student.",bn:"আমি একজন ছাত্র।"}],
-["学校","がっこう","gakkou",{en:"school",bn:"স্কুল"},"学校は駅の近くです。","がっこうは えきの ちかくです。",{en:"The school is near the station.",bn:"স্কুলটা স্টেশনের কাছে।"}],
-["先生","せんせい","sensei",{en:"teacher",bn:"শিক্ষক (স্যার / ম্যাডাম)"},"田中先生はやさしいです。","たなかせんせいは やさしいです。",{en:"Tanaka sensei is kind.",bn:"তানাকা স্যার খুব ভালো মনের মানুষ।"}],
-["水","みず","mizu",{en:"water",bn:"পানি"},"水をください。","みずを ください。",{en:"Water, please.",bn:"একটু পানি দিন।"}],
-["食べる","たべる","taberu",{en:"to eat",bn:"খাওয়া"},"毎朝パンを食べます。","まいあさ ぱんを たべます。",{en:"I eat bread every morning.",bn:"আমি প্রতিদিন সকালে রুটি খাই।"}],
-["行く","いく","iku",{en:"to go",bn:"যাওয়া"},"来月、日本へ行きます。","らいげつ、にほんへ いきます。",{en:"I will go to Japan next month.",bn:"আমি সামনের মাসে জাপানে যাব।"}],
-["駅","えき","eki",{en:"station",bn:"স্টেশন"},"駅はどこですか。","えきは どこですか。",{en:"Where is the station?",bn:"স্টেশন কোথায়?"}],
-["電車","でんしゃ","densha",{en:"train",bn:"ট্রেন"},"電車で学校へ行きます。","でんしゃで がっこうへ いきます。",{en:"I go to school by train.",bn:"আমি ট্রেনে করে স্কুলে যাই।"}],
-["アルバイト","あるばいと","arubaito",{en:"part-time job",bn:"পার্ট-টাইম কাজ"},"週に三日アルバイトをします。","しゅうに みっか あるばいとを します。",{en:"I work part-time three days a week.",bn:"আমি সপ্তাহে তিন দিন পার্ট-টাইম কাজ করি।"}],
-["高い","たかい","takai",{en:"expensive; tall",bn:"দামি; উঁচু"},"このかばんは高いです。","この かばんは たかいです。",{en:"This bag is expensive.",bn:"এই ব্যাগটার দাম অনেক।"}],
-["安い","やすい","yasui",{en:"cheap",bn:"সস্তা"},"百円ショップは安いです。","ひゃくえん しょっぷは やすいです。",{en:"100-yen shops are cheap.",bn:"১০০ ইয়েনের দোকানে জিনিস সস্তা।"}],
-["分かる","わかる","wakaru",{en:"to understand",bn:"বোঝা"},"日本語が少し分かります。","にほんごが すこし わかります。",{en:"I understand a little Japanese.",bn:"আমি একটু একটু জাপানি বুঝি।"}]];
-const G=[
-{p:"Vて ＋ から",e:{en:"Use this when you finish one action first, then do another.",bn:"একটা কাজ শেষ করে তারপর আরেকটা কাজ করলে এটা ব্যবহার হয়।"},j:"手を洗ってから、ご飯を食べます。",h:"てを あらってから、ごはんを たべます。",m:{en:"I wash my hands, then I eat.",bn:"আমি হাত ধুয়ে তারপর খাই।"},x:{en:"Use the te-form before から. 洗うから (dictionary form) means “because I wash”, which is different.",bn:"から-র আগে verb-এর て form লাগবে। 洗うから লিখলে মানে হয় “কারণ ধুই”। সেটা আলাদা কথা।"},
-q:[{q:"宿題を＿＿から、テレビを見ます。",o:["します","して","した"],a:1,f:{en:"して is the te-form of します.",bn:"します-এর て form হলো して।"}},{q:"シャワーを浴びてから寝ます。",o:[{en:"I sleep after taking a shower.",bn:"গোসল করে তারপর ঘুমাই।"},{en:"I take a shower after sleeping.",bn:"ঘুম থেকে উঠে গোসল করি।"},{en:"I sleep because I shower.",bn:"গোসল করি বলে ঘুমাই।"}],a:0,f:{en:"The action before てから happens first.",bn:"てから-র আগের কাজটা আগে হয়।"}}]},
-{p:"Vます ＋ たいです",e:{en:"Say what you want to do. Remove ます from the verb and add たいです.",bn:"আপনি কী করতে চান, সেটা বলতে। Verb থেকে ます বাদ দিয়ে たいです লাগান।"},j:"日本で働きたいです。",h:"にほんで はたらきたいです。",m:{en:"I want to work in Japan.",bn:"আমি জাপানে কাজ করতে চাই।"},x:{en:"たい is for your own wish. Don't use it directly for other people: 先生は帰りたいです sounds wrong.",bn:"たい শুধু নিজের ইচ্ছার কথা বলতে। অন্য কারো ইচ্ছা এভাবে সরাসরি বলা হয় না। 先生は帰りたいです শুনতে ভুল লাগে।"},
-q:[{q:"すしを＿＿たいです。",o:["食べ","食べる","食べて"],a:0,f:{en:"食べます → remove ます → 食べ + たい.",bn:"食べます থেকে ます বাদ দিলে 食べ, তারপর たい।"}},{q:"どこへ行きたいですか。",o:[{en:"Where do you want to go?",bn:"কোথায় যেতে চান?"},{en:"Where did you go?",bn:"কোথায় গিয়েছিলেন?"},{en:"Where are you now?",bn:"এখন কোথায় আছেন?"}],a:0,f:{en:"行きたい = want to go.",bn:"行きたい মানে যেতে চাওয়া।"}}]},
-{p:"Vない ＋ でください",e:{en:"Ask someone politely not to do something.",bn:"কাউকে ভদ্রভাবে কোনো কাজ না করতে বলার জন্য।"},j:"ここで写真を撮らないでください。",h:"ここで しゃしんを とらないでください。",m:{en:"Please don't take photos here.",bn:"এখানে ছবি তুলবেন না।"},x:{en:"Don't mix it up with てください. 撮ってください = “please take”. 撮らないでください = “please don't take”.",bn:"てください-র সাথে গুলিয়ে ফেলবেন না। 撮ってください মানে “ছবি তুলুন”, আর 撮らないでください মানে “ছবি তুলবেন না”।"},
-q:[{q:"電車の中で電話を＿＿。",o:["しないでください","してください","しません"],a:0,f:{en:"On Japanese trains, phone calls are not polite.",bn:"জাপানের ট্রেনে ফোনে কথা বলা ভালো চোখে দেখা হয় না।"}},{q:"遅れないでください。",o:[{en:"Please don't be late.",bn:"দেরি করবেন না।"},{en:"Please be late.",bn:"দেরি করে আসুন।"},{en:"I am not late.",bn:"আমার দেরি হয়নি।"}],a:0,f:{en:"遅れる = to be late. ない + でください = please don't.",bn:"遅れる মানে দেরি করা। ないでください মানে “করবেন না”।"}}]}];
-const P=[
-{t:"lis",i:{en:"Listen. Where will the person go tomorrow?",bn:"শুনুন। লোকটা কাল কোথায় যাবে?"},say:"すみません。あしたの あさ、びょういんへ いきます。だから、がっこうを やすみます。",tr:"すみません。明日の朝、病院へ行きます。だから、学校を休みます。",o:[{en:"School",bn:"স্কুল"},{en:"Hospital",bn:"হাসপাতাল"},{en:"Station",bn:"স্টেশন"}],a:1,x:{en:"He says 病院へ行きます, “I will go to the hospital”, so he will miss school (学校を休みます).",bn:"সে বলেছে 病院へ行きます, মানে “হাসপাতালে যাব”। তাই স্কুলে যাবে না (学校を休みます)।"}},
-{t:"lis",i:{en:"Listen at the shop. How much will the person pay in total?",bn:"দোকানের কথা শুনুন। লোকটা মোট কত দেবে?"},say:"この りんごは ひとつ ひゃくえんです。じゃあ、みっつ ください。",tr:"このりんごは一つ百円です。じゃあ、三つください。",o:["100円","300円","3円"],a:1,x:{en:"One apple is 100 yen. He wants three (三つ). 100 × 3 = 300 yen.",bn:"একটা আপেল ১০০ ইয়েন। সে চেয়েছে তিনটা (三つ)। ১০০ × ৩ = ৩০০ ইয়েন।"}},
-{t:"rea",i:{en:"Read. What does Rafi do on weekends?",bn:"পড়ুন। রাফি ছুটির দিনে কী করে?"},jp:"私はラフィです。バングラデシュのダッカから来ました。今、東京の日本語学校で勉強しています。週末はコンビニでアルバイトをします。",tr:"わたしは らふぃです。ばんぐらでしゅの だっかから きました。いま、とうきょうの にほんごがっこうで べんきょうしています。しゅうまつは こんびにで あるばいとを します。",o:[{en:"He studies at school",bn:"স্কুলে পড়ে"},{en:"He works part-time at a convenience store",bn:"কনভিনিয়েন্স স্টোরে পার্ট-টাইম কাজ করে"},{en:"He goes back to Dhaka",bn:"ঢাকায় ফিরে যায়"}],a:1,x:{en:"週末 = weekend. コンビニでアルバイト = part-time job at a convenience store.",bn:"週末 মানে সপ্তাহের ছুটির দিন। コンビニでアルバイト মানে কনভিনিয়েন্স স্টোরে পার্ট-টাইম কাজ।"}},
-{t:"rea",i:{en:"Read this notice from an apartment. When do you put out burnable trash?",bn:"বাসার নোটিশটা পড়ুন। পোড়ানো যায় এমন ময়লা কবে ফেলবেন?"},jp:"ごみの日：燃えるごみは月曜日と木曜日です。朝8時までに出してください。",tr:"ごみの ひ：もえるごみは げつようびと もくようびです。あさ 8じまでに だしてください。",o:[{en:"Monday and Thursday, before 8 a.m.",bn:"সোমবার আর বৃহস্পতিবার, সকাল ৮টার আগে"},{en:"Every day",bn:"প্রতিদিন"},{en:"Monday and Thursday, after 8 p.m.",bn:"সোমবার আর বৃহস্পতিবার, রাত ৮টার পরে"}],a:0,x:{en:"月曜日 = Monday, 木曜日 = Thursday. 8時までに = by 8 o'clock.",bn:"月曜日 = সোমবার, 木曜日 = বৃহস্পতিবার। 8時までに মানে “৮টার আগে”।"}}];
-const QH={what:{en:"What is this exam?",bn:"এই পরীক্ষা কী?"},why:{en:"Why take it?",bn:"কেন এই পরীক্ষা দিতে হয়?"},who:{en:"Who can take it?",bn:"কারা দিতে পারে?"},use:{en:"What is the certificate used for?",bn:"কোন কাজে এই certificate লাগে?"},hard:{en:"How hard is it?",bn:"পরীক্ষা কতটা কঠিন?"},parts:{en:"What are the sections?",bn:"পরীক্ষার কোন কোন অংশ থাকে?"},reg:{en:"How to register",bn:"কীভাবে registration করবেন?"},where:{en:"Where and when (Bangladesh / Japan)",bn:"কোথায় ও কখন (বাংলাদেশ / জাপান)"}};
-const E=[
-{n:"JLPT",s:{en:"Japanese-Language Proficiency Test",bn:"Japanese-Language Proficiency Test"},l:[["jlpt.jp","https://www.jlpt.jp/e/"]],d:{
-what:{en:"The best-known Japanese test in the world. It checks how well you read and listen. Levels go from N5 (easiest) to N1 (hardest). Run by the Japan Foundation and JEES.",bn:"জাপানি ভাষার সবচেয়ে পরিচিত পরীক্ষা। আপনি কতটা পড়ে আর শুনে বোঝেন, সেটা দেখে। লেভেল N5 (সবচেয়ে সহজ) থেকে N1 (সবচেয়ে কঠিন)। Japan Foundation আর JEES এই পরীক্ষা নেয়।"},
-why:{en:"Schools, companies and immigration in Japan know this certificate best.",bn:"জাপানের স্কুল, কোম্পানি আর immigration এই certificate সবচেয়ে বেশি চেনে।"},
-who:{en:"Anyone whose first language is not Japanese.",bn:"যাদের মাতৃভাষা জাপানি না, সবাই।"},
-use:{en:"Language school admission (N5 or higher), university, jobs, and SSW (N4 or higher meets the Japanese rule).",bn:"ভাষা স্কুলে ভর্তি (N5 বা বেশি), university, চাকরি, আর SSW (N4 বা বেশি হলে ভাষার শর্ত পূরণ হয়)।"},
-hard:{en:"N5 is fine for beginners after a few months. N3 is middle level. N1 is hard even for students living in Japan. You must pass the total score and a minimum in each section.",bn:"কয়েক মাস পড়লে N5 পারা যায়। N3 মাঝামাঝি। N1 জাপানে থাকা ছাত্রদের জন্যও কঠিন। মোট নম্বর আর প্রতিটা অংশে নির্দিষ্ট নম্বর, দুটোই পেতে হবে।"},
-parts:{en:"N5–N4: Vocabulary · Grammar & Reading · Listening. N3–N1: Language knowledge & Reading · Listening. Multiple choice on paper.",bn:"N5–N4: শব্দ · Grammar ও পড়া · শোনা। N3–N1: ভাষার জ্ঞান ও পড়া · শোনা। কাগজে MCQ পরীক্ষা।"},
-reg:{en:"Bangladesh: apply through JUAAB, which runs the JLPT in Dhaka with the Japan Foundation and the Embassy of Japan. Japan: apply online on the official JLPT site during the registration period.",bn:"বাংলাদেশে: JUAAB-এর মাধ্যমে আবেদন করুন। তারা Japan Foundation আর জাপান দূতাবাসের সাথে ঢাকায় JLPT নেয়। জাপানে: registration-এর সময় official JLPT site-এ online-এ আবেদন করুন।"},
-where:{en:"Twice a year, in July and December. Bangladesh: Dhaka (JUAAB, 28 Indira Road, Farmgate, 02-914-5288). Japan: many cities.",bn:"বছরে দুইবার, জুলাই আর ডিসেম্বরে। বাংলাদেশে: ঢাকা (JUAAB, ২৮ ইন্দিরা রোড, ফার্মগেট, 02-914-5288)। জাপানে: অনেক শহরে।"}}},
-{n:"NAT-TEST",s:{en:"Japanese Language NAT-TEST",bn:"Japanese Language NAT-TEST"},l:[["nat-test.com","https://www.nat-test.com/en/"]],d:{
-what:{en:"A Japanese test in the same style as the JLPT, with 5 levels: 5 (easiest) to 1 (hardest). Level 5 is like N5.",bn:"JLPT-এর মতোই একটা জাপানি পরীক্ষা। ৫টা লেভেল: ৫ (সহজ) থেকে ১ (কঠিন)। লেভেল ৫ মোটামুটি N5-এর মতো।"},
-why:{en:"It is held 6 times a year, so you can get a certificate sooner than waiting for the JLPT.",bn:"বছরে ৬ বার হয়। তাই JLPT-এর জন্য অপেক্ষা না করে আগেই certificate পাওয়া যায়।"},
-who:{en:"Anyone whose first language is not Japanese.",bn:"যাদের মাতৃভাষা জাপানি না, সবাই।"},
-use:{en:"Admission to many Japanese language schools, and checking your level before the JLPT.",bn:"অনেক জাপানি ভাষা স্কুলে ভর্তির জন্য, আর JLPT-এর আগে নিজের লেভেল দেখে নিতে।"},
-hard:{en:"About the same as the JLPT level. To pass, you need more than 25% in each section and around 60% in total.",bn:"JLPT-এর সমান লেভেলের মতোই। পাস করতে প্রতিটা অংশে ২৫%-এর বেশি আর মোটে প্রায় ৬০% লাগে।"},
-parts:{en:"Like the JLPT: vocabulary, grammar & reading, listening.",bn:"JLPT-এর মতো: শব্দ, Grammar ও পড়া, শোনা।"},
-reg:{en:"Apply at a Bangladesh test center before its deadline. One Dhaka center lists the fee as BDT 4,000. On test day, bring the same original ID you applied with (NID, passport or birth registration).",bn:"শেষ তারিখের আগে বাংলাদেশের test center-এ আবেদন করুন। ঢাকার একটা center ফি লিখেছে ৪,০০০ টাকা। পরীক্ষার দিন যে ID দিয়ে আবেদন করেছেন, সেটার আসল কপি আনবেন (NID, passport বা জন্ম নিবন্ধন)।"},
-where:{en:"Bangladesh: Dhaka test center, and Khulna University since 2026 (the first center outside Dhaka). Check the official site for the current list before you pay.",bn:"বাংলাদেশে: ঢাকার test center, আর ২০২৬ থেকে খুলনা বিশ্ববিদ্যালয় (ঢাকার বাইরে প্রথম center)। টাকা দেওয়ার আগে official site-এ এখনকার তালিকা দেখে নিন।"}}},
-{n:"JFT-Basic",s:{en:"Japan Foundation Test for Basic Japanese",bn:"Japan Foundation Test for Basic Japanese"},l:[["jpf.go.jp/jft-basic","https://www.jpf.go.jp/jft-basic/e/"]],d:{
-what:{en:"A computer test by the Japan Foundation. It checks the Japanese you need for daily life and work in Japan, at level A1 or A2.",bn:"Japan Foundation-এর computer-এ দেওয়া পরীক্ষা। জাপানে রোজকার জীবন আর কাজের জন্য যতটুকু জাপানি লাগে, সেটা দেখে। লেভেল A1 বা A2।"},
-why:{en:"It is the main Japanese test for the SSW (Specified Skilled Worker) visa. 200 points or more means A2, which meets the SSW rule.",bn:"SSW (Specified Skilled Worker) visa-র জন্য এটাই প্রধান পরীক্ষা। ২০০ বা বেশি নম্বর মানে A2, এতে SSW-এর শর্ত পূরণ হয়।"},
-who:{en:"People whose first language is not Japanese. To take it inside Japan, you need a Japanese residence status.",bn:"যাদের মাতৃভাষা জাপানি না। জাপানে বসে দিতে চাইলে জাপানের residence status লাগবে।"},
-use:{en:"SSW work visa. From August 2026, A1 or higher also counts like JLPT N5 for language school applications.",bn:"SSW কাজের visa। আগস্ট ২০২৬ থেকে A1 বা বেশি থাকলে ভাষা স্কুলে আবেদনের জন্য JLPT N5-এর মতো ধরা হয়।"},
-hard:{en:"Easier than the JLPT for most people, because it tests practical, daily Japanese. Your result shows on screen right after the test.",bn:"বেশিরভাগ মানুষের কাছে JLPT-এর চেয়ে সহজ লাগে, কারণ এটা রোজকার কাজের জাপানি দেখে। পরীক্ষা শেষ হলেই screen-এ ফলাফল দেখা যায়।"},
-parts:{en:"Script & vocabulary · Conversation & expression · Listening · Reading. All on a computer with headphones.",bn:"লেখা ও শব্দ · কথা ও প্রকাশ · শোনা · পড়া। সব computer-এ, headphone দিয়ে।"},
-reg:{en:"Make a Prometric ID on Prometric's website, choose a date and center, then pay. You must wait 45 days between tests. After you score 200+, you cannot take it again.",bn:"Prometric-এর website-এ Prometric ID খুলুন, তারিখ আর center বেছে নিন, তারপর টাকা দিন। দুইবার পরীক্ষার মাঝে ৪৫ দিন অপেক্ষা করতে হয়। ২০০+ পেলে আর দেওয়া যায় না।"},
-where:{en:"Bangladesh: Prometric test center in Dhaka, many dates each year. Japan: many cities, fee ¥10,000.",bn:"বাংলাদেশে: ঢাকার Prometric test center, বছরে অনেক তারিখ। জাপানে: অনেক শহরে, ফি ১০,০০০ ইয়েন।"}}}];
-const F=[
-[{en:"Do I need good English?",bn:"ভালো ইংরেজি জানা লাগবে?"},{en:"No. Switch to বাংলা at the top and every button, lesson and guide changes to simple Bangla.",bn:"না। উপরে বাংলা চাপুন। সব button, পাঠ আর গাইড সহজ বাংলায় চলে আসবে।"}],
-[{en:"Why is Romaji hidden?",bn:"Romaji লুকানো কেন?"},{en:"Reading hiragana from the start makes you faster. You can still turn Romaji on in Vocabulary.",bn:"শুরু থেকেই hiragana পড়লে তাড়াতাড়ি শিখবেন। চাইলে শব্দ পাতায় Romaji চালু করা যায়।"}],
-[{en:"Is my progress saved?",bn:"আমার অগ্রগতি কি save হয়?"},{en:"Your language and the words you marked are saved in this browser only. A new phone or browser starts fresh.",bn:"আপনার ভাষা আর “জানি” চাপা শব্দগুলো শুধু এই browser-এ save থাকে। নতুন phone বা browser-এ আবার নতুন করে শুরু হবে।"}],
-[{en:"The Play button makes no sound.",bn:"Play চাপলে শব্দ হয় না।"},{en:"Audio uses your device's Japanese voice. Turn up the volume, or try Chrome or Safari.",bn:"শব্দ আসে আপনার device-এর জাপানি voice থেকে। volume বাড়ান, অথবা Chrome বা Safari-তে চেষ্টা করুন।"}],
-[{en:"Which exam should I take first?",bn:"প্রথমে কোন পরীক্ষা দেব?"},{en:"Going to a language school: JLPT N5, NAT-TEST level 5, or JFT-Basic A1. Going to work on SSW: JFT-Basic (A2) or JLPT N4.",bn:"ভাষা স্কুলে যেতে চাইলে: JLPT N5, NAT-TEST লেভেল ৫, বা JFT-Basic A1। SSW-তে কাজে যেতে চাইলে: JFT-Basic (A2) বা JLPT N4।"}]];
-
-const VIEWS=["home","vocab","grammar","practice","exams","help"];
-const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let L=ls.get("ns-lang")||((navigator.language||"").startsWith("bn")?"bn":"en");
-let rom=false,hide=false;let K={};try{K=JSON.parse(ls.get("ns-known")||"{}")}catch(e){}
-const tx=o=>typeof o==="string"?o:o[L];
-const $=s=>document.querySelector(s);
-
-function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alertBox()}}
-function alertBox(){const n=$("#count");if(n)n.textContent=tx(T.noVoice)}
-
-function quiz(q,id,jpq){
-  return `<div class="q" data-a="${q.a}" id="${id}">${q.q?`<div class="${jpq?"jp ex":""}">${q.q}</div>`:""}<div class="opts">${q.o.map((o,i)=>`<button class="opt ${typeof o==="string"?"jp":""}" data-i="${i}">${tx(o)}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`;
-}
-function renderVocab(){
-  const list=V.filter(v=>!(hide&&K[v[0]]));
-  $("#cards").innerHTML=list.map(v=>`<article class="card ${K[v[0]]?"known":""}">
-    <div class="word jp" lang="ja">${v[0]}</div><div class="kana jp" lang="ja">${v[1]}</div>${rom?`<div class="rom">${v[2]}</div>`:""}
-    <div class="mean"><span>${tx(T.meanW)}</span><b>${tx(v[3])}</b></div>
-    <div class="lbl">${tx(T.exL)}</div><div class="ex jp" lang="ja">${v[4]}</div><div class="kana jp" lang="ja" style="font-size:16px">${v[5]}</div><div>${tx(v[6])}</div>
-    <div class="row"><button class="sm" data-say="${v[5]}">🔊 ${tx(T.listen)}</button><button class="sm ${K[v[0]]?"done":""}" data-know="${v[0]}">${tx(K[v[0]]?T.known:T.know)}</button></div></article>`).join("");
-  const n=Object.keys(K).filter(k=>K[k]).length;
-  $("#count").textContent=L==="bn"?`${V.length}টার মধ্যে ${n}${tx(T.learned)}`:`${n} of ${V.length} ${tx(T.learned)}`;
-  $("#romBtn").setAttribute("aria-pressed",rom);$("#hideBtn").setAttribute("aria-pressed",hide);
-}
-function renderGram(){
-  $("#gram").innerHTML=G.map((g,gi)=>`<article class="card"><div class="pat jp" lang="ja">${g.p}</div>
-    <div class="lbl">${tx(T.gExp)}</div><div>${tx(g.e)}</div>
-    <div class="lbl">${tx(T.gEx)}</div><div class="ex jp" lang="ja">${g.j}</div><div class="kana jp" lang="ja">${g.h}</div><div>${tx(g.m)}</div>
-    <div class="row"><button class="sm" data-say="${g.h}">🔊 ${tx(T.listen)}</button></div>
-    <div class="lbl">${tx(T.gMis)}</div><div class="warn">${tx(g.x)}</div>
-    <div class="lbl">${tx(T.gPr)}</div>${g.q.map((q,qi)=>quiz({...q},`g${gi}${qi}`,true)).join("")}</article>`).join("");
-  G.forEach((g,gi)=>g.q.forEach((q,qi)=>{$(`#g${gi}${qi}`).dataset.f=JSON.stringify(q.f)}));
-}
-function renderPrac(){
-  $("#prac").innerHTML=P.map((p,i)=>`<article class="card"><div class="pat" style="font-size:16px">${tx(T[p.t])}</div>
-    <h3>${tx(p.i)}</h3>
-    ${p.say?`<button class="sm" data-say="${p.say}" style="min-height:52px;padding:0 24px;font-weight:700">${tx(T.play)}</button>`:`<div class="passage jp" lang="ja">${p.jp}</div>`}
-    <details><summary>${tx(T.trans)}</summary><div class="passage jp" lang="ja" style="margin-top:8px;font-size:17px">${p.tr}</div></details>
-    ${quiz({o:p.o,a:p.a},"p"+i)}
-    <details><summary>${tx(T.expl)}</summary><p>${tx(p.x)}</p></details></article>`).join("");
-}
-function renderExams(){
-  $("#exams").innerHTML=E.map(e=>`<article class="card exam"><h3 style="font-size:28px;margin:0">${e.n}</h3><p class="note" style="margin:0 0 10px">${tx(e.s)}</p>
-    <dl>${Object.keys(QH).map(k=>`<dt>${tx(QH[k])}</dt><dd>${tx(e.d[k])}</dd>`).join("")}</dl>
-    <div class="links">${e.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${L==="bn"?"Official website":"Official website"}: ${l[0]}</a>`).join("")}</div></article>`).join("");
-}
-function renderStatic(){
-  document.documentElement.lang=L;
-  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(T[k])el.textContent=T[k][L]});
-  $("#nav").innerHTML=VIEWS.map(v=>`<a href="#${v}" data-v="${v}">${tx(T[v])}</a>`).join("");
-  $("#steps").innerHTML=STEPS.map(s=>`<li>${tx(s)}</li>`).join("");
-  $("#who").innerHTML=WHO.map(s=>`<li>${tx(s)}</li>`).join("");
-  $("#lvl").innerHTML=LV.map(l=>`<div><b>${l[0]}</b>${tx(l[1])}</div>`).join("");
-  $("#faq").innerHTML=F.map(f=>`<details><summary>${tx(f[0])}</summary><p>${tx(f[1])}</p></details>`).join("");
-  ["en","bn"].forEach(x=>$("#l-"+x).setAttribute("aria-pressed",x===L));
-}
-function renderAll(){renderStatic();renderVocab();renderGram();renderPrac();renderExams();route()}
-function route(){
-  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"home";
-  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
-  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
-}
-document.addEventListener("click",ev=>{
-  const b=ev.target.closest("button");if(!b)return;
-  if(b.dataset.l){L=b.dataset.l;ls.set("ns-lang",L);renderAll();return}
-  if(b.dataset.say){say(b.dataset.say);return}
-  if(b.dataset.know){const k=b.dataset.know;K[k]=!K[k];ls.set("ns-known",JSON.stringify(K));renderVocab();return}
-  if(b.id==="romBtn"){rom=!rom;renderVocab();return}
-  if(b.id==="hideBtn"){hide=!hide;renderVocab();return}
-  if(b.classList.contains("opt")){
-    const q=b.closest(".q"),ok=+b.dataset.i===+q.dataset.a,fb=q.querySelector(".fb");
-    q.querySelectorAll(".opt").forEach(o=>o.classList.remove("wrong"));
-    b.classList.add(ok?"right":"wrong");
-    let extra="";try{if(ok&&q.dataset.f)extra=" "+tx(JSON.parse(q.dataset.f))}catch(e){}
-    fb.textContent=(ok?tx(T.right):tx(T.wrong))+extra;fb.style.color=ok?"var(--ok)":"var(--bad)";
-  }
-});
-addEventListener("hashchange",()=>{route();scrollTo(0,0)});
-renderAll();
-}
-</script>
+<footer class="band"><div class="wrap">নিহোঙ্গো সেতু · পরীক্ষার তথ্য নভেম্বর ২০২৬-এ মিলিয়ে দেখা। তারিখ, ফি আর নিয়ম বদলাতে পারে, তাই সবসময় official website-এ মিলিয়ে নিন।</div></footer>
 </body>
 </html>
