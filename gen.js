@@ -424,7 +424,7 @@ function jlptExam(L,lv,i){
     let head="";
     const pi=PER.findIndex(g=>g.includes(p.sec));
     if(p.sec!==curSec){curSec=p.sec;
-      if(PER[pi][0]===p.sec) head+=`<div class="extimer" data-p="${pi}" data-sec="${cfg.time[pi]*60}"><div><span class="eyebrow">${L==="bn"?`অংশ ${pi+1} / ${PER.length}`:`Part ${pi+1} of ${PER.length}`}</span><b>${PER[pi].map(x=>esc(t(SECS[x]))).join(" + ")}</b><small>${L==="bn"?`সময়: ${cfg.time[pi]} মিনিট`:`Time: ${cfg.time[pi]} min`}</small></div><span class="extime">${String(cfg.time[pi]).padStart(2,"0")}:00</span><button type="button" class="btn2" data-tstart>${L==="bn"?"টাইমার শুরু":"Start timer"}</button></div>`;
+      if(PER[pi][0]===p.sec) head+=`${pi>0?"</section>":""}<section class="expart" data-p="${pi}"><div class="extimer" data-p="${pi}" data-sec="${cfg.time[pi]*60}"><div><span class="eyebrow">${L==="bn"?`অংশ ${pi+1} / ${PER.length}`:`Part ${pi+1} of ${PER.length}`}</span><b>${PER[pi].map(x=>esc(t(SECS[x]))).join(" + ")}</b><small>${L==="bn"?`সময়: ${cfg.time[pi]} মিনিট`:`Time: ${cfg.time[pi]} min`}</small></div><span class="extime">${String(cfg.time[pi]).padStart(2,"0")}:00</span></div>`;
       head+=`<h2 class="exsec"><span class="jp" lang="ja">${SECJ[p.sec]}</span> · ${esc(t(SECN[p.sec]))}</h2>`;}
     const intro=`<div class="exmon"><b>もんだい${p.no}</b> <span class="jp" lang="ja">${esc(p.ins.replace(/^もんだい\s*\d+\s*[：:]\s*/,""))}</span></div>`+
       (p.text?`<div class="expass jp" lang="ja">${rich(p.text)}</div>`:"");
@@ -434,19 +434,18 @@ function jlptExam(L,lv,i){
         return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}"><div class="exn">${n}</div><div><div class="exscript jp" lang="ja">${br(sc)}</div><p class="jp" lang="ja"><b>${esc(q)}</b></p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}
       const [q,o0,a0,e]=it;const {o,a}=shuf(o0,a0,n*31+i*97+lv.charCodeAt(1));key.push([n,o[a],e,a]);
       return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}"><div class="exn">${n}</div><div><p class="jp exqt" lang="ja">${rich(q)}</p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}).join("");
-    return head+intro+qs;}).join("");
+    return head+intro+qs;}).join("")+"</section>";
   const groups=cfg.sec.map((g,gi)=>({g,cnt:exSecCount(ex,g),max:cfg.max[gi],pass:cfg.pass[gi]}));
   const scoreT=`<table class="extbl"><tr><th>${L==="bn"?"অংশ":"Section"}</th><th>${L==="bn"?"প্রশ্ন":"Questions"}</th><th>${L==="bn"?"পূর্ণ নম্বর":"Max"}</th><th>${L==="bn"?"ন্যূনতম":"Min."}</th></tr>${groups.map(x=>`<tr><td>${x.g.map(s=>esc(t(SECN[s]))).join(" + ")}</td><td>${x.cnt}</td><td>${x.max}</td><td>${x.pass}</td></tr>`).join("")}<tr><td><b>${L==="bn"?"মোট":"Total"}</b></td><td>${exQ(ex)}</td><td>180</td><td>${cfg.total}</td></tr></table>`;
   return `<section class="band"><div class="wrap narrow">
   <p class="note"><a href="jlpt-tests.html">← ${L==="bn"?"সব মক টেস্ট":"All mock tests"}</a></p>
   <span class="eyebrow">JLPT ${UP(lv)}</span>
   <h1 class="h2">${UP(lv)}【模擬試験】${i}</h1>
-  <div class="callout">${L==="bn"?`সময়: ${cfg.time.join(" + ")} মিনিট। প্রতিটা প্রশ্নে আপনার উত্তরে ক্লিক করুন। শেষে "ফলাফল দেখুন" চাপলে প্রতিটা অংশের নম্বর, মোট নম্বর আর পাস/ফেল দেখাবে। প্রতিটা অংশের শুরুতে "টাইমার শুরু" চাপুন; সময় শেষ হলে ওই অংশের উত্তর আর বদলানো যাবে না, আসল পরীক্ষার মতো। আপনার উত্তর এই ব্রাউজারে সেভ থাকে।`:`Time: ${cfg.time.join(" + ")} min. Tap your answer for each question. Press "See my score" at the end to get section scores, the total and pass/fail. Press "Start timer" at the start of each part; when time runs out, that part's answers lock, like the real test. Your answers are saved in this browser.`}</div>
-  ${scoreT}
+  <div class="callout">${L==="bn"?`সময়: ${cfg.time.join(" + ")} মিনিট, ${PER.length}টা অংশে। পেজ খুললেই প্রথম অংশের টাইমার শুরু হয়। উত্তরে ক্লিক করুন; অংশ শেষ হলে "পরের অংশ" চাপুন (সময় শেষ হলে নিজে থেকেই পরের অংশে যাবে)। আগের অংশে আর ফেরা যাবে না, আসল পরীক্ষার মতো। শেষ অংশের পরে "ফলাফল দেখুন"।`:`Time: ${cfg.time.join(" + ")} min in ${PER.length} parts. The part 1 timer starts when the page opens. Tap your answers; press "Next part" when done (it moves on by itself when time runs out). You can't go back to an earlier part, like the real test. After the last part, press "See my score".`}</div>
   <div class="exam-run" data-exam="${lv}-${i}" data-max="${cfg.max.join(",")}" data-pass="${cfg.pass.join(",")}" data-total="${cfg.total}" data-names="${esc(cfg.sec.map(g=>g.map(x=>t(SECS[x])).join(" + ")).join("|"))}">
   ${body}
   <div class="exresult" hidden aria-live="polite"></div>
-  <div class="exbar" hidden><span class="exprog"></span><span class="exclock" hidden></span><button type="button" class="btn2 ghost" data-reset>${L==="bn"?"আবার শুরু":"Reset"}</button><button type="button" class="btn2" data-submit>${L==="bn"?"ফলাফল দেখুন":"See my score"}</button></div>
+  <div class="exbar" hidden><span class="exprog"></span><span class="exclock" hidden></span><button type="button" class="btn2 ghost" data-reset>${L==="bn"?"আবার শুরু":"Reset"}</button><button type="button" class="btn2" data-next>${L==="bn"?"পরের অংশ →":"Next part →"}</button><button type="button" class="btn2" data-submit>${L==="bn"?"ফলাফল দেখুন":"See my score"}</button></div>
   </div>
   <h2 class="exsec">${L==="bn"?"নম্বর হিসাব":"Scoring"}</h2>
   <p>${L==="bn"?"প্রতিটা অংশে: (সঠিক উত্তর ÷ মোট প্রশ্ন) × পূর্ণ নম্বর। যেমন উপরের টেবিলে দেখানো। আসল পরীক্ষায় নম্বর আলাদা পদ্ধতিতে হিসাব হয়, তাই এটা আনুমানিক।":"For each section: (correct ÷ questions) × max points, as in the table above. The real JLPT uses scaled scoring, so this is an estimate."}</p>

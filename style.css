@@ -391,3 +391,8 @@ button.btn2{border:0;cursor:pointer;font:inherit;font-weight:600}button.btn2.gho
 @media (prefers-reduced-motion:reduce){.exclock.low{animation:none}}
 .exq.locked .opts>li{opacity:.55;cursor:not-allowed}
 @media (prefers-color-scheme:dark){.extimer.running{background:#16382b;color:#e8f5ee}.extimer.running small{color:#a5b8b0}.extime{color:#7fd3ae}}
+.exam-run.js .expart:not(.cur){display:none}
+.extimer .extime{margin-inline-start:auto}
+.exbar .btn2{white-space:nowrap}
+.extimer .eyebrow{letter-spacing:0;font-family:"Hind Siliguri",sans-serif;font-weight:700}
+@media(max-width:600px){.exbar .exprog{flex-basis:auto;flex:1 1 auto}.exbar .exclock{order:-1;flex-basis:100%;text-align:center}.exbar .btn2{flex:1 1 40%}}
