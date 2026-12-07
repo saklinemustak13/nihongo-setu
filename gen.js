@@ -132,7 +132,7 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
   }
 }
 Object.assign(T,{
-  levels:{en:"JLPT",bn:"জেএলপিটি"},reading:{en:"Reading",bn:"রিডিং"},about:{en:"About",bn:"আমার কথা"},
+  levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading",bn:"রিডিং"},about:{en:"About",bn:"আমার কথা"},
   kanjiW:{en:"Kanji",bn:"Kanji"},testW:{en:"Practice test",bn:"অনুশীলন পরীক্ষা"},
   on:{en:"On reading",bn:"On reading"},kun:{en:"Kun reading",bn:"Kun reading"},word:{en:"Word",bn:"শব্দ"},
   readLib:{en:"JLPT reading passages",bn:"JLPT পড়ার অনুশীলন"},
@@ -419,17 +419,21 @@ function jlptExam(L,lv,i){
   let n=0; const key=[];
   const opts=(o,a)=>`<ol class="opts exopts" data-a="${a}">${o.map(x=>`<li class="jp" lang="ja">${esc(x)}</li>`).join("")}</ol>`;
   let curSec="";
+  const PER=cfg.time.length===3?[["moji"],["bunpo","dokkai"],["choukai"]]:[["moji","bunpo","dokkai"],["choukai"]];
   const body=ex.parts.map(p=>{
     let head="";
-    if(p.sec!==curSec){curSec=p.sec;head=`<h2 class="exsec"><span class="jp" lang="ja">${SECJ[p.sec]}</span> · ${esc(t(SECN[p.sec]))}</h2>`;}
+    const pi=PER.findIndex(g=>g.includes(p.sec));
+    if(p.sec!==curSec){curSec=p.sec;
+      if(PER[pi][0]===p.sec) head+=`<div class="extimer" data-p="${pi}" data-sec="${cfg.time[pi]*60}"><div><span class="eyebrow">${L==="bn"?`অংশ ${pi+1} / ${PER.length}`:`Part ${pi+1} of ${PER.length}`}</span><b>${PER[pi].map(x=>esc(t(SECS[x]))).join(" + ")}</b><small>${L==="bn"?`সময়: ${cfg.time[pi]} মিনিট`:`Time: ${cfg.time[pi]} min`}</small></div><span class="extime">${String(cfg.time[pi]).padStart(2,"0")}:00</span><button type="button" class="btn2" data-tstart>${L==="bn"?"টাইমার শুরু":"Start timer"}</button></div>`;
+      head+=`<h2 class="exsec"><span class="jp" lang="ja">${SECJ[p.sec]}</span> · ${esc(t(SECN[p.sec]))}</h2>`;}
     const intro=`<div class="exmon"><b>もんだい${p.no}</b> <span class="jp" lang="ja">${esc(p.ins.replace(/^もんだい\s*\d+\s*[：:]\s*/,""))}</span></div>`+
       (p.text?`<div class="expass jp" lang="ja">${rich(p.text)}</div>`:"");
     const gi=cfg.sec.findIndex(g=>g.includes(p.sec));
     const qs=p.items.map(it=>{n++;
       if(p.type==="listen"){const [sc,q,o0,a0,e]=it;const {o,a}=shuf(o0,a0,n*31+i*97+lv.charCodeAt(1));key.push([n,o[a],e,a]);
-        return `<div class="exq" data-g="${gi}" data-n="${n}"><div class="exn">${n}</div><div><div class="exscript jp" lang="ja">${br(sc)}</div><p class="jp" lang="ja"><b>${esc(q)}</b></p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}
+        return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}"><div class="exn">${n}</div><div><div class="exscript jp" lang="ja">${br(sc)}</div><p class="jp" lang="ja"><b>${esc(q)}</b></p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}
       const [q,o0,a0,e]=it;const {o,a}=shuf(o0,a0,n*31+i*97+lv.charCodeAt(1));key.push([n,o[a],e,a]);
-      return `<div class="exq" data-g="${gi}" data-n="${n}"><div class="exn">${n}</div><div><p class="jp exqt" lang="ja">${rich(q)}</p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}).join("");
+      return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}"><div class="exn">${n}</div><div><p class="jp exqt" lang="ja">${rich(q)}</p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}).join("");
     return head+intro+qs;}).join("");
   const groups=cfg.sec.map((g,gi)=>({g,cnt:exSecCount(ex,g),max:cfg.max[gi],pass:cfg.pass[gi]}));
   const scoreT=`<table class="extbl"><tr><th>${L==="bn"?"অংশ":"Section"}</th><th>${L==="bn"?"প্রশ্ন":"Questions"}</th><th>${L==="bn"?"পূর্ণ নম্বর":"Max"}</th><th>${L==="bn"?"ন্যূনতম":"Min."}</th></tr>${groups.map(x=>`<tr><td>${x.g.map(s=>esc(t(SECN[s]))).join(" + ")}</td><td>${x.cnt}</td><td>${x.max}</td><td>${x.pass}</td></tr>`).join("")}<tr><td><b>${L==="bn"?"মোট":"Total"}</b></td><td>${exQ(ex)}</td><td>180</td><td>${cfg.total}</td></tr></table>`;
@@ -437,12 +441,12 @@ function jlptExam(L,lv,i){
   <p class="note"><a href="jlpt-tests.html">← ${L==="bn"?"সব মক টেস্ট":"All mock tests"}</a></p>
   <span class="eyebrow">JLPT ${UP(lv)}</span>
   <h1 class="h2">${UP(lv)}【模擬試験】${i}</h1>
-  <div class="callout">${L==="bn"?`সময়: ${cfg.time.join(" + ")} মিনিট। প্রতিটা প্রশ্নে আপনার উত্তরে ক্লিক করুন। শেষে "ফলাফল দেখুন" চাপলে প্রতিটা অংশের নম্বর, মোট নম্বর আর পাস/ফেল দেখাবে। আপনার উত্তর এই ব্রাউজারে সেভ থাকে, পরে এসে আবার শুরু করতে পারবেন।`:`Time: ${cfg.time.join(" + ")} min. Tap your answer for each question. Press "See my score" at the end to get section scores, the total and pass/fail. Your answers are saved in this browser, so you can come back later.`}</div>
+  <div class="callout">${L==="bn"?`সময়: ${cfg.time.join(" + ")} মিনিট। প্রতিটা প্রশ্নে আপনার উত্তরে ক্লিক করুন। শেষে "ফলাফল দেখুন" চাপলে প্রতিটা অংশের নম্বর, মোট নম্বর আর পাস/ফেল দেখাবে। প্রতিটা অংশের শুরুতে "টাইমার শুরু" চাপুন; সময় শেষ হলে ওই অংশের উত্তর আর বদলানো যাবে না, আসল পরীক্ষার মতো। আপনার উত্তর এই ব্রাউজারে সেভ থাকে।`:`Time: ${cfg.time.join(" + ")} min. Tap your answer for each question. Press "See my score" at the end to get section scores, the total and pass/fail. Press "Start timer" at the start of each part; when time runs out, that part's answers lock, like the real test. Your answers are saved in this browser.`}</div>
   ${scoreT}
   <div class="exam-run" data-exam="${lv}-${i}" data-max="${cfg.max.join(",")}" data-pass="${cfg.pass.join(",")}" data-total="${cfg.total}" data-names="${esc(cfg.sec.map(g=>g.map(x=>t(SECS[x])).join(" + ")).join("|"))}">
   ${body}
   <div class="exresult" hidden aria-live="polite"></div>
-  <div class="exbar" hidden><span class="exprog"></span><button type="button" class="btn2 ghost" data-reset>${L==="bn"?"আবার শুরু":"Reset"}</button><button type="button" class="btn2" data-submit>${L==="bn"?"ফলাফল দেখুন":"See my score"}</button></div>
+  <div class="exbar" hidden><span class="exprog"></span><span class="exclock" hidden></span><button type="button" class="btn2 ghost" data-reset>${L==="bn"?"আবার শুরু":"Reset"}</button><button type="button" class="btn2" data-submit>${L==="bn"?"ফলাফল দেখুন":"See my score"}</button></div>
   </div>
   <h2 class="exsec">${L==="bn"?"নম্বর হিসাব":"Scoring"}</h2>
   <p>${L==="bn"?"প্রতিটা অংশে: (সঠিক উত্তর ÷ মোট প্রশ্ন) × পূর্ণ নম্বর। যেমন উপরের টেবিলে দেখানো। আসল পরীক্ষায় নম্বর আলাদা পদ্ধতিতে হিসাব হয়, তাই এটা আনুমানিক।":"For each section: (correct ÷ questions) × max points, as in the table above. The real JLPT uses scaled scoring, so this is an estimate."}</p>

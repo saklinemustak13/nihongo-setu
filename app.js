@@ -88,23 +88,58 @@ $$(".exam-run").forEach(function(run){
     var n = q.dataset.n;
     $$("ol.opts > li", q).forEach(function(li, i){
       makeChoosable(li, function(){
-        if (st.done) return;
+        if (st.done || q.classList.contains("locked")) return;
         if (st.a[n] === i) delete st.a[n]; else st.a[n] = i;
         store.set(KEY, st); paint();
       });
     });
   });
+  /* section timers (one per real JLPT period) */
+  var boxes = $$(".extimer", run), clock = bar.querySelector(".exclock"), tick = null, cur = -1;
+  st.t = st.t || {};
+  function mmss(s){ return num(String(Math.floor(s / 60)).padStart(2, "0")) + ":" + num(String(s % 60).padStart(2, "0")); }
+  function tinfo(i){ var b = boxes[i]; if (!st.t[i]) st.t[i] = { left: +b.dataset.sec, end: false }; return st.t[i]; }
+  function drawT(){
+    boxes.forEach(function(b, i){
+      var ti = tinfo(i), btn = b.querySelector("[data-tstart]");
+      b.querySelector(".extime").textContent = mmss(ti.left);
+      b.classList.toggle("running", i === cur);
+      b.classList.toggle("over", ti.end);
+      btn.hidden = ti.end || st.done;
+      btn.textContent = i === cur ? tr("বিরতি", "Pause") : (ti.left < +b.dataset.sec ? tr("আবার চালু", "Resume") : tr("টাইমার শুরু", "Start timer"));
+    });
+    qs.forEach(function(q){ var ti = st.t[q.dataset.p]; q.classList.toggle("locked", !!(ti && ti.end) && !st.done); });
+    if (cur >= 0){ clock.hidden = false; clock.textContent = "⏱ " + tr("অংশ ", "Part ") + num(cur + 1) + " · " + mmss(tinfo(cur).left); clock.classList.toggle("low", tinfo(cur).left <= 300); }
+    else clock.hidden = true;
+  }
+  function stop(){ if (tick) clearInterval(tick); tick = null; cur = -1; drawT(); }
+  function start(i){
+    stop(); cur = i;
+    tick = setInterval(function(){
+      var ti = tinfo(cur); ti.left = Math.max(0, ti.left - 1);
+      if (ti.left === 0){
+        ti.end = true; var done = cur; stop(); store.set(KEY, st);
+        clock.hidden = false; clock.textContent = tr("অংশ " + num(done + 1) + "-এর সময় শেষ!", "Time is up for part " + (done + 1) + "!");
+        var nx = boxes[done + 1]; if (nx) nx.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else { if (ti.left % 5 === 0) store.set(KEY, st); drawT(); }
+    }, 1000);
+    drawT();
+  }
+  boxes.forEach(function(b, i){
+    b.querySelector("[data-tstart]").addEventListener("click", function(){ if (cur === i){ stop(); store.set(KEY, st); } else start(i); });
+  });
   bar.querySelector("[data-submit]").addEventListener("click", function(){
+    stop();
     st.done = true; store.set(KEY, st); paint();
     var s = score(), old = store.get(LAST) || {};
     store.set(LAST, { last: s.total, ok: s.ok, best: Math.max(old.best || 0, s.total), tries: (old.tries || 0) + 1, at: Date.now() });
     res.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   bar.querySelector("[data-reset]").addEventListener("click", function(){
-    st = { a: {}, done: false }; store.del(KEY); paint();
+    stop(); st = { a: {}, done: false, t: {} }; store.del(KEY); paint(); drawT();
     run.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  paint();
+  paint(); drawT();
 });
 
 /* 3. Mock-test list: show last/best score */
