@@ -59,8 +59,55 @@ function sayBtn(text, cls){
 }
 document.addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("button.say");
-  if (b) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say); }
+  if (b) { e.preventDefault(); e.stopPropagation(); stopDlg(); say(b.dataset.say); }
+  var p = e.target.closest && e.target.closest("button.play[data-dlg]");
+  if (p) { e.preventDefault(); playDlg(p); }
 });
+
+/* ---------- v1.2: listening dialogues (line by line, a different voice/pitch per speaker) ---------- */
+var VP = { F: 1.25, F2: 1.1, M: 0.78, M2: 0.92, N: 1 }, playing = null;
+function dlgVoices(){
+  var vs = synth.getVoices().filter(function(v){ return /^ja(-|_|$)/i.test(v.lang); });
+  var fem = vs.filter(function(v){ return /kyoko|haruka|ayumi|nanami|mizuki|sayaka|o-ren|female|女性/i.test(v.name); })[0];
+  var mal = vs.filter(function(v){ return /otoya|ichiro|keita|hattori|daichi|naoki|(^|[^e])male|男性/i.test(v.name); })[0];
+  var f = fem || jaVoice || vs[0] || null;
+  var m = mal || vs.filter(function(v){ return v !== f; })[0] || f;
+  return { F: f, F2: f, M: m, M2: m, N: jaVoice || f };
+}
+function dlgLabel(btn, on){
+  var sp = btn.querySelector("span[data-on]");
+  btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false");
+  if (sp) sp.textContent = on ? sp.dataset.on : sp.dataset.off;
+}
+function stopDlg(){
+  if (!playing) return;
+  var b = playing.btn; playing = null; dlgLabel(b, false);
+  if (synth) synth.cancel();
+}
+function playDlg(btn){
+  if (!synth) { toast(tr("এই ব্রাউজারে শব্দ শোনার সুবিধা নেই। Chrome, Edge বা Safari দিয়ে চেষ্টা করুন, অথবা স্ক্রিপ্ট পড়ুন।", "This browser cannot play speech. Try Chrome, Edge or Safari, or read the script.")); return; }
+  if (playing && playing.btn === btn) { stopDlg(); return; }
+  stopDlg(); synth.cancel();
+  if (!jaVoice) pickVoice();
+  if (!jaVoice && !warned) { warned = true; toast(tr("এই ডিভাইসে জাপানি ভয়েস পাওয়া যায়নি। সেটিংসে Japanese voice যোগ করলে আরও ভালো শোনাবে।", "No Japanese voice found on this device. Adding a Japanese voice in your settings will make it sound right.")); }
+  var lines = [], rate = +btn.dataset.rate || 1, V = dlgVoices(), cur = { btn: btn }, i = 0;
+  try { JSON.parse(btn.dataset.dlg).forEach(function(l){ // split long lines so Chrome does not cut them off
+    (String(l[1]).match(/[^。？！]+[。？！]?/g) || []).forEach(function(part, k, all){ lines.push([l[0], part, k === all.length - 1]); });
+  }); } catch (e) { return; }
+  playing = cur; dlgLabel(btn, true);
+  (function next(){
+    if (playing !== cur) return;
+    if (i >= lines.length) { stopDlg(); return; }
+    var l = lines[i++], u = new SpeechSynthesisUtterance(l[1].replace(/[〜~（）()［］\[\]・]/g, " "));
+    u.lang = "ja-JP"; u.rate = rate; u.pitch = VP[l[0]] || 1;
+    if (V[l[0]]) u.voice = V[l[0]];
+    var done = false, go = function(){ if (done) return; done = true; setTimeout(next, l[2] ? (l[0] === "N" ? 800 : 400) : 120); };
+    u.onend = go;
+    u.onerror = function(e){ if (e && (e.error === "interrupted" || e.error === "canceled")) return; go(); };
+    synth.speak(u);
+  })();
+}
+window.addEventListener("pagehide", function(){ stopDlg(); });
 if (synth) {
   // vocabulary cards: say the reading; examples: say the sentence
   $$(".vw").forEach(function(p){

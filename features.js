@@ -115,6 +115,9 @@ function describe(L, file, fallback, counts){
     if (kind.startsWith("lesson")) return bn ? `JLPT ${lv} পাঠ: grammar, নতুন শব্দ আর ছোট পরীক্ষা, সহজ বাংলায়।` : `JLPT ${lv} lessons: grammar, new words and a quick check, in English and Bangla.`;
   }
   if (/^jlpt-n\d-\d/.test(file)) return bn ? "সময় মেনে পূর্ণ JLPT মক টেস্ট, অংশভিত্তিক নম্বর আর পাস/ফেল ফলাফল।" : "Full timed JLPT mock test with section scores and a pass/fail result.";
+  if (file==="reading.html") return bn ? "JLPT পড়া ও শোনার অনুশীলন, N5 থেকে N1: প্রশ্নের ধরন, নিজস্ব লেখা আর কথোপকথন, সহজ বাংলায় ব্যাখ্যা।" : "JLPT reading and listening practice, N5 to N1: question types, original passages and conversations, explained simply.";
+  let rl = file.match(/^(reading|listening)-(n[1-5])\.html$/);
+  if (rl) { const lv=UP(rl[2]); return rl[1]==="reading" ? (bn ? `JLPT ${lv} পড়া: প্রশ্নের ধরন, সময়ের পরামর্শ আর উত্তরসহ অনুশীলনের লেখা।` : `JLPT ${lv} reading: question types, timing advice and practice passages with answers.`) : (bn ? `JLPT ${lv} শোনা: প্রশ্নের ধরন আর শোনা যায় এমন কথোপকথন, স্ক্রিপ্ট আর বাংলা ব্যাখ্যাসহ।` : `JLPT ${lv} listening: question types and practice conversations you can play, with script and explanations.`); }
   if (/^reading-/.test(file)) return bn ? "JLPT পড়ার অনুশীলন: ছোট লেখা, প্রশ্ন আর উত্তর।" : "JLPT reading practice: a short passage with a question and answer.";
   if (file==="search.html") return T.searchP[L];
   if (file==="flashcards.html") return T.cardsP[L];
