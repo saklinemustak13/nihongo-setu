@@ -113,7 +113,7 @@ where:{en:"Japan: many test sites and dates each year (you cannot choose your ex
 const F=[
 [{en:"Do I need good English?",bn:"ভালো ইংরেজি জানা লাগবে?"},{en:"No. Tap বাংলা at the top and every page changes to simple Bangla.",bn:"না। উপরে বাংলা চাপুন। সব পাতা সহজ বাংলায় চলে আসবে।"}],
 [{en:"Why is there no Romaji?",bn:"Romaji নেই কেন?"},{en:"Reading hiragana from the start makes you faster. Every word shows its hiragana reading.",bn:"শুরু থেকেই hiragana পড়লে তাড়াতাড়ি শিখবেন। প্রতিটা শব্দের সাথে hiragana দেওয়া আছে।"}],
-[{en:"Is there audio?",bn:"শব্দ (audio) আছে?"},{en:"Yes. Words, examples and the listening practice under “Reading & Listening” are read by your device's own Japanese voice. If you hear nothing, add a Japanese voice in your phone or computer settings.",bn:"হ্যাঁ। শব্দ, উদাহরণ আর “পড়া ও শোনা”-র শোনার অনুশীলন আপনার ডিভাইসের নিজস্ব জাপানি ভয়েসে শোনা যায়। কিছু শোনা না গেলে ফোন বা কম্পিউটারের সেটিংসে Japanese voice যোগ করুন।"}],
+[{en:"Is there audio?",bn:"শব্দ (audio) আছে?"},{en:"Yes. Words, examples and the listening practice under “Reading & Listening” are read by your device's own Japanese voice. If you hear nothing, add a Japanese voice in your phone or computer settings.",bn:"হ্যাঁ। শব্দ, উদাহরণ আর “রিডিং ও লিসেনিং”-এর লিসেনিং অনুশীলন আপনার ডিভাইসের নিজস্ব জাপানি ভয়েসে শোনা যায়। কিছু শোনা না গেলে ফোন বা কম্পিউটারের সেটিংসে Japanese voice যোগ করুন।"}],
 [{en:"Which exam should I take first?",bn:"প্রথমে কোন পরীক্ষা দেব?"},{en:"Going to a language school: JLPT N5, NAT-TEST level 5, or JFT-Basic A1. Going to work on SSW: JFT-Basic (A2) or JLPT N4.",bn:"ভাষা স্কুলে যেতে চাইলে: JLPT N5, NAT-TEST লেভেল ৫, বা JFT-Basic A1। SSW-তে কাজে যেতে চাইলে: JFT-Basic (A2) বা JLPT N4।"}]];
 
 const LEVELS = ["n5","n4","n3","n2","n1"];
@@ -133,7 +133,7 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
   }
 }
 Object.assign(T,{
-  levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading & Listening",bn:"পড়া ও শোনা"},about:{en:"About",bn:"আমার কথা"},
+  levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading & Listening",bn:"রিডিং ও লিসেনিং"},about:{en:"About",bn:"আমার কথা"},
   kanjiW:{en:"Kanji",bn:"Kanji"},testW:{en:"Practice test",bn:"অনুশীলন পরীক্ষা"},
   on:{en:"On reading",bn:"On reading"},kun:{en:"Kun reading",bn:"Kun reading"},word:{en:"Word",bn:"শব্দ"},
   readLib:{en:"JLPT reading passages",bn:"JLPT পড়ার অনুশীলন"},
@@ -566,7 +566,7 @@ for (const lv of LEVELS){
   D[lv].reading.forEach(r=>{ if(!r.k) r.k="tanbun"; });
   RLX.RMORE[lv].forEach(p=>{ D[lv].reading.push({k:p.k,t:p.t,jp:p.jp,q:p.q,o:p.o.map(({en,bn})=>({en,bn})),a:0,x:p.x}); RJ[lv].push([p.jq,p.o.map(x=>x.jp)]); });
 }
-Object.assign(T,{readPart:{en:"Reading",bn:"পড়া"},lisPart:{en:"Listening",bn:"শোনা"},
+Object.assign(T,{readPart:{en:"Reading",bn:"রিডিং"},lisPart:{en:"Listening",bn:"লিসেনিং"},
  rlP:{en:"Practise the two JLPT skills that decide most scores. Each level has a short guide to the real question types, practice with answers and simple explanations, and tips for daily study.",bn:"JLPT-তে বেশিরভাগ নম্বর আসে এই দুই অংশ থেকে। প্রতিটা লেভেলে আছে আসল প্রশ্নের ধরনের ছোট গাইড, উত্তর আর সহজ ব্যাখ্যাসহ অনুশীলন, আর প্রতিদিনের পড়ার টিপস।"},
  rdP:{en:"Short original passages, from notices and messages to opinion essays. Read, answer, then check the explanation.",bn:"নোটিশ, মেসেজ থেকে মতামতের প্রবন্ধ পর্যন্ত নিজস্ব লেখা। পড়ুন, উত্তর দিন, তারপর ব্যাখ্যা মিলিয়ে নিন।"},
  lsP:{en:"Original conversations read aloud by your device's Japanese voice, with two different voices for the two speakers. Listen first, answer, then open the script.",bn:"নিজস্ব কথোপকথন, আপনার ডিভাইসের জাপানি ভয়েসে পড়া হয়; দুজন বক্তার জন্য দুই রকম কণ্ঠ। আগে শুনুন, উত্তর দিন, তারপর স্ক্রিপ্ট খুলুন।"},
@@ -731,8 +731,8 @@ for (const lv of LEVELS){
   PAGESET.push(["levels",`${lv}-kanji.html`,UP(lv)+" Kanji",L=>lvKanji(L,lv)]);
   PAGESET.push(["levels",`${lv}-grammar.html`,UP(lv)+" Grammar",L=>lvGrammar(L,lv)]);
   PAGESET.push(["levels",`${lv}-test.html`,UP(lv)+" Practice test",L=>lvTest(L,lv)]);
-  PAGESET.push(["reading",`reading-${lv}.html`,{en:`${UP(lv)} Reading`,bn:`${UP(lv)} পড়া`},L=>readingLevel(L,lv)]);
-  PAGESET.push(["reading",`listening-${lv}.html`,{en:`${UP(lv)} Listening`,bn:`${UP(lv)} শোনা`},L=>listeningLevel(L,lv)]);
+  PAGESET.push(["reading",`reading-${lv}.html`,{en:`${UP(lv)} Reading`,bn:`${UP(lv)} রিডিং`},L=>readingLevel(L,lv)]);
+  PAGESET.push(["reading",`listening-${lv}.html`,{en:`${UP(lv)} Listening`,bn:`${UP(lv)} লিসেনিং`},L=>listeningLevel(L,lv)]);
   D[lv].reading.forEach((r,i)=>PAGESET.push(["reading",`reading-${lv}-${i+1}.html`,`${UP(lv)} ${r.t.en}`,L=>readingPage(L,lv,i)]));
 }
 for (const [k,f,ti,fn] of FX.PAGES) PAGESET.push([k,f,ti,fn]);
@@ -751,7 +751,7 @@ fs.copyFileSync(path.join(__dirname,"learn.js"), path.join(OUT,"learn.js"));
 { // v1.1 extras: study data for search/flashcards, sitemap, manifest, service worker
   const pages = [];
   for (const lv of Object.keys(LS)) LS[lv].list.forEach((l,i)=>pages.push([`${UP(lv)} · ${T.lessonW.en} ${i+LS[lv].start}: ${l.t.en}`,`${UP(lv)} · ${T.lessonW.bn} ${i+LS[lv].start}: ${l.t.bn}`,`${lv}-lesson-${i+LS[lv].start}.html`]));
-  for (const lv of LEVELS){ pages.push([`${UP(lv)} · Reading: question types & passages`,`${UP(lv)} · পড়া: প্রশ্নের ধরন ও অনুশীলন`,`reading-${lv}.html`]); pages.push([`${UP(lv)} · Listening practice`,`${UP(lv)} · শোনার অনুশীলন`,`listening-${lv}.html`]); }
+  for (const lv of LEVELS){ pages.push([`${UP(lv)} · Reading: question types & passages`,`${UP(lv)} · পড়া: প্রশ্নের ধরন ও অনুশীলন`,`reading-${lv}.html`]); pages.push([`${UP(lv)} · Listening practice`,`${UP(lv)} · লিসেনিং অনুশীলন`,`listening-${lv}.html`]); }
   for (const lv of LEVELS) D[lv].reading.forEach((r,i)=>pages.push([`${UP(lv)} · ${r.t.en}`,`${UP(lv)} · ${r.t.bn||r.t.en}`,`reading-${lv}-${i+1}.html`]));
   FX.writeExtras(OUT, PAGESET.map(p=>p[1]), FX.studyData(D, SPLITV, pages), ["og.png","icon-192.png","icon-512.png","apple-touch-icon.png"]);
 }
