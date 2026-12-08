@@ -118,6 +118,7 @@ const F=[
 
 const LEVELS = ["n5","n4","n3","n2","n1"];
 const A = Object.assign({}, require("./art.js"), require("./art2.js"));
+const FX = require("./features.js"); // v1.1: search, flashcards, progress, SEO, offline
 const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
 { // N3 & N2: categorized vocab (word, reading, bn, en, example, example-bn) and grammar groups
   const CATS={
@@ -247,7 +248,7 @@ function shell(L, key, file, ptitle, body){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(t(T.heroP))}">
+${FX.head(L, file, title, t(T.heroP), COUNTS)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
@@ -258,6 +259,7 @@ function shell(L, key, file, ptitle, body){
 <header>
   <div class="top">
     <a class="logo" href="index.html"><i aria-hidden="true"></i><span>Nihongo Setu <span class="note">· নিহোঙ্গো সেতু</span></span></a>
+    ${FX.headerTools(L, key)}
     <div class="langs" role="group" aria-label="Language">
       ${L==="en"?`<span class="lang on" aria-current="true">English</span><a class="lang" href="${other}" lang="bn" hreflang="bn">বাংলা</a>`:`<a class="lang" href="${other}" lang="en" hreflang="en">English</a><span class="lang on" aria-current="true">বাংলা</span>`}
     </div>
@@ -270,8 +272,9 @@ ${subtabs}
 ${body}
 ${key!=="motivation"?motiCard(L,file):""}
 </main>
-<footer class="band"><div class="wrap">${esc(t(T.foot))}</div></footer>
+<footer class="band"><div class="wrap">${esc(t(T.foot))} · v${FX.VERSION}</div></footer>
 <script src="${L==="en"?"../":""}app.js" defer></script>
+<script src="${L==="en"?"../":""}learn.js" defer></script>
 </body>
 </html>
 `;
@@ -497,7 +500,7 @@ function lvVocab(L, lv){
   const t=o=>o[L], d=D[lv];
   const card=v=>vcard(L,v);
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"vocab")}
-  <h1 class="h2">${UP(lv)} · ${esc(t(T.vocab))} <span class="count">${d.vocab.length}</span></h1><p>${esc(t(T.vocabP2))}</p>
+  <h1 class="h2">${UP(lv)} · ${esc(t(T.vocab))} <span class="count">${d.vocab.length}</span></h1><p>${esc(t(T.vocabP2))}</p>${FX.cardsCta(L,lv,null)}
   ${(()=>{
     if(!d.vocabGroups) return `<div class="grid">${d.vocab.map(card).join("")}</div>`;
     if(SPLITV.has(lv)) return `<div class="exgrid">${d.vocabGroups.map((g,i)=>`<a class="card vtopic" href="${lv}-vocab-${i+1}.html"><span class="eyebrow">${String(i+1).padStart(2,"0")}</span><h3>${esc(t(g.topic))}</h3><p class="note">${g.words.length} ${L==="bn"?"শব্দ":"words"} →</p></a>`).join("")}</div>`;
@@ -509,7 +512,7 @@ function lvVocabTopic(L, lv, i){
   const t=o=>o[L], d=D[lv], g=d.vocabGroups[i], n=d.vocabGroups.length;
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"vocab")}
   <p class="note"><a href="${lv}-vocab.html">← ${UP(lv)} ${esc(t(T.vocab))}</a></p>
-  <h1 class="h2"><span class="eyebrow">${String(i+1).padStart(2,"0")}</span> ${esc(t(g.topic))} <span class="count">${g.words.length}</span></h1>
+  <h1 class="h2"><span class="eyebrow">${String(i+1).padStart(2,"0")}</span> ${esc(t(g.topic))} <span class="count">${g.words.length}</span></h1>${FX.cardsCta(L,lv,i)}
   <div class="grid vgrid">${g.words.map(v=>vcard(L,v)).join("")}</div>
   <p class="links" style="margin-top:28px">${i>0?`<a class="btn" href="${lv}-vocab-${i}.html">← ${esc(t(d.vocabGroups[i-1].topic))}</a>`:""} ${i<n-1?`<a class="btn solid" href="${lv}-vocab-${i+2}.html">${esc(t(d.vocabGroups[i+1].topic))} →</a>`:""}</p>
 </div></section>`;
@@ -645,6 +648,8 @@ for (const lv of LEVELS){
   PAGESET.push(["levels",`${lv}-test.html`,UP(lv)+" Practice test",L=>lvTest(L,lv)]);
   D[lv].reading.forEach((r,i)=>PAGESET.push(["reading",`reading-${lv}-${i+1}.html`,`${UP(lv)} ${r.t.en}`,L=>readingPage(L,lv,i)]));
 }
+for (const [k,f,ti,fn] of FX.PAGES) PAGESET.push([k,f,ti,fn]);
+const COUNTS = Object.fromEntries(LEVELS.map(lv=>[lv,{words:D[lv].vocab.length}]));
 fs.rmSync(OUT,{recursive:true,force:true});
 for (const L of ["bn","en"]) for (const [k,f,ti,fn] of PAGESET) {
   const dir = L==="bn"?OUT:path.join(OUT,"en");
@@ -655,4 +660,11 @@ for (const L of ["bn","en"]) for (const [k,f,ti,fn] of PAGESET) {
 fs.copyFileSync(path.join(__dirname,"style.css"), path.join(OUT,"style.css"));
 fs.writeFileSync(path.join(OUT,"app.js"), "window.NSQ="+JSON.stringify(MQ.quotes)+";\n"+fs.readFileSync(path.join(__dirname,"app.js"),"utf8"));
 fs.mkdirSync(path.join(OUT,"images"),{recursive:true});fs.copyFileSync(path.join(__dirname,"site_assets/sakline.jpg"), path.join(OUT,"images/sakline.jpg"));
+fs.copyFileSync(path.join(__dirname,"learn.js"), path.join(OUT,"learn.js"));
+{ // v1.1 extras: study data for search/flashcards, sitemap, manifest, service worker
+  const pages = [];
+  for (const lv of Object.keys(LS)) LS[lv].list.forEach((l,i)=>pages.push([`${UP(lv)} · ${T.lessonW.en} ${i+LS[lv].start}: ${l.t.en}`,`${UP(lv)} · ${T.lessonW.bn} ${i+LS[lv].start}: ${l.t.bn}`,`${lv}-lesson-${i+LS[lv].start}.html`]));
+  for (const lv of LEVELS) D[lv].reading.forEach((r,i)=>pages.push([`${UP(lv)} · ${r.t.en}`,`${UP(lv)} · ${r.t.bn||r.t.en}`,`reading-${lv}-${i+1}.html`]));
+  FX.writeExtras(OUT, PAGESET.map(p=>p[1]), FX.studyData(D, SPLITV, pages), ["og.png","icon-192.png","icon-512.png","apple-touch-icon.png"]);
+}
 console.log("ok");
