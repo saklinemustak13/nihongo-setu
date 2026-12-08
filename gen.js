@@ -252,6 +252,7 @@ ${FX.head(L, file, title, t(T.heroP), COUNTS)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("ns-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="${L==="en"?"../":""}style.css">
 </head>
 <body>
@@ -743,7 +744,7 @@ for (const L of ["bn","en"]) for (const [k,f,ti,fn] of PAGESET) {
   const title = typeof ti==="string"?ti:(ti?ti[L]:"");
   fs.writeFileSync(path.join(dir,f), shell(L,k,f,title,fn(L)));
 }
-fs.copyFileSync(path.join(__dirname,"style.css"), path.join(OUT,"style.css"));
+fs.writeFileSync(path.join(OUT,"style.css"), themeCSS(fs.readFileSync(path.join(__dirname,"style.css"),"utf8")));
 fs.writeFileSync(path.join(OUT,"app.js"), "window.NSQ="+JSON.stringify(MQ.quotes)+";\n"+fs.readFileSync(path.join(__dirname,"app.js"),"utf8"));
 fs.mkdirSync(path.join(OUT,"images"),{recursive:true});fs.copyFileSync(path.join(__dirname,"site_assets/sakline.jpg"), path.join(OUT,"images/sakline.jpg"));
 fs.copyFileSync(path.join(__dirname,"learn.js"), path.join(OUT,"learn.js"));
@@ -755,3 +756,20 @@ fs.copyFileSync(path.join(__dirname,"learn.js"), path.join(OUT,"learn.js"));
   FX.writeExtras(OUT, PAGESET.map(p=>p[1]), FX.studyData(D, SPLITV, pages), ["og.png","icon-192.png","icon-512.png","apple-touch-icon.png"]);
 }
 console.log("ok");
+
+// Light/dark switch: every "@media (prefers-color-scheme:dark){...}" block in style.css is turned into
+// (a) the same rules for system-dark visitors who have not picked "light", and (b) a copy for anyone who picked "dark".
+function themeCSS(css){
+  const re=/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{/g; let out="", last=0, m;
+  const pre=(sel,root)=>sel.split(",").map(x=>{x=x.trim(); if(/^(:root|html)\b/.test(x)) return x.replace(/^(:root|html)/,root); return root+" "+x;}).join(",");
+  while((m=re.exec(css))){
+    let i=re.lastIndex, d=1; while(d&&i<css.length){ if(css[i]==="{")d++; else if(css[i]==="}")d--; i++; }
+    const body=css.slice(re.lastIndex,i-1), rules=[]; let j=0;
+    while(j<body.length){ const o=body.indexOf("{",j); if(o<0)break; let k=o+1,dd=1; while(dd&&k<body.length){ if(body[k]==="{")dd++; else if(body[k]==="}")dd--; k++; }
+      rules.push([body.slice(j,o).trim(),body.slice(o,k)]); j=k; }
+    const sys=rules.map(([sel,b])=>pre(sel,':root:not([data-theme="light"])')+b).join("");
+    const pick=rules.map(([sel,b])=>pre(sel,':root[data-theme="dark"]')+b).join("");
+    out+=css.slice(last,m.index)+"@media (prefers-color-scheme:dark){"+sys+"}"+pick; last=re.lastIndex=i;
+  }
+  return out+css.slice(last)+':root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}';
+}

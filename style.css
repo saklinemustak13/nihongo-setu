@@ -491,3 +491,9 @@ details.script summary{cursor:pointer;font-weight:600;padding:10px 0}
 @media(max-width:600px){button.play{width:100%;justify-content:center}.rtype-h .jp{font-size:19px}.rlpart .lvpick a{min-height:64px;padding:8px 4px}.rlpart .lvpick a b{font-size:20px}}
 .eyebrow.rl-eb{letter-spacing:.05em;font-family:"Hind Siliguri",sans-serif;font-weight:700}
 .dlg h3{text-wrap:wrap;word-break:keep-all;overflow-wrap:anywhere}
+/* light/dark toggle button (moon in light mode, sun in dark mode) */
+button.hicon.themebtn{border:0;background:transparent;cursor:pointer;font:inherit;color:inherit}
+.themebtn .ic-sun{display:none}
+:root[data-theme="dark"] .themebtn .ic-sun{display:block}:root[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media (prefers-color-scheme:dark){.themebtn .ic-sun{display:block}.themebtn .ic-moon{display:none}}
+:root[data-theme="light"] .themebtn .ic-sun{display:none}:root[data-theme="light"] .themebtn .ic-moon{display:block}

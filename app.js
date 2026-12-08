@@ -196,3 +196,16 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   });
 }
 })();
+
+/* Light / dark mode switch (header button). Saved per browser; default follows the device. */
+(function(){
+  var root = document.documentElement;
+  function isDark(){ var t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme-toggle]"), function(b){
+    b.addEventListener("click", function(){
+      var next = isDark() ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ns-theme", next); } catch(e){}
+    });
+  });
+})();
