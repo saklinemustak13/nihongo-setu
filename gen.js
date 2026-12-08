@@ -113,7 +113,7 @@ where:{en:"Japan: many test sites and dates each year (you cannot choose your ex
 const F=[
 [{en:"Do I need good English?",bn:"ভালো ইংরেজি জানা লাগবে?"},{en:"No. Tap বাংলা at the top and every page changes to simple Bangla.",bn:"না। উপরে বাংলা চাপুন। সব পাতা সহজ বাংলায় চলে আসবে।"}],
 [{en:"Why is there no Romaji?",bn:"Romaji নেই কেন?"},{en:"Reading hiragana from the start makes you faster. Every word shows its hiragana reading.",bn:"শুরু থেকেই hiragana পড়লে তাড়াতাড়ি শিখবেন। প্রতিটা শব্দের সাথে hiragana দেওয়া আছে।"}],
-[{en:"Is there audio?",bn:"শব্দ (audio) আছে?"},{en:"Not yet. Audio for words and listening practice is coming soon.",bn:"এখনো না। শব্দ আর শোনার অনুশীলনের audio শিগগিরই আসছে।"}],
+[{en:"Is there audio?",bn:"শব্দ (audio) আছে?"},{en:"Yes. Words, examples and the listening practice under “Reading & Listening” are read by your device's own Japanese voice. If you hear nothing, add a Japanese voice in your phone or computer settings.",bn:"হ্যাঁ। শব্দ, উদাহরণ আর “পড়া ও শোনা”-র শোনার অনুশীলন আপনার ডিভাইসের নিজস্ব জাপানি ভয়েসে শোনা যায়। কিছু শোনা না গেলে ফোন বা কম্পিউটারের সেটিংসে Japanese voice যোগ করুন।"}],
 [{en:"Which exam should I take first?",bn:"প্রথমে কোন পরীক্ষা দেব?"},{en:"Going to a language school: JLPT N5, NAT-TEST level 5, or JFT-Basic A1. Going to work on SSW: JFT-Basic (A2) or JLPT N4.",bn:"ভাষা স্কুলে যেতে চাইলে: JLPT N5, NAT-TEST লেভেল ৫, বা JFT-Basic A1। SSW-তে কাজে যেতে চাইলে: JFT-Basic (A2) বা JLPT N4।"}]];
 
 const LEVELS = ["n5","n4","n3","n2","n1"];
@@ -133,7 +133,7 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
   }
 }
 Object.assign(T,{
-  levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading",bn:"রিডিং"},about:{en:"About",bn:"আমার কথা"},
+  levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading & Listening",bn:"পড়া ও শোনা"},about:{en:"About",bn:"আমার কথা"},
   kanjiW:{en:"Kanji",bn:"Kanji"},testW:{en:"Practice test",bn:"অনুশীলন পরীক্ষা"},
   on:{en:"On reading",bn:"On reading"},kun:{en:"Kun reading",bn:"Kun reading"},word:{en:"Word",bn:"শব্দ"},
   readLib:{en:"JLPT reading passages",bn:"JLPT পড়ার অনুশীলন"},
@@ -475,9 +475,10 @@ Object.assign(T,{kana:{en:"Kana",bn:"Kana (অক্ষর)"},phrases:{en:"Phras
  phrasesP:{en:"Phrases you will use from your first day in Japan: at school, at work and in daily life.",bn:"জাপানে প্রথম দিন থেকেই যেসব বাক্য লাগবে: স্কুলে, কাজে আর দৈনন্দিন জীবনে।"},
  tipsT:{en:"How to study",bn:"কীভাবে পড়বেন"}});
 const subFor = lv => lv==="n5" ? [["kana","kana"],["phrases","phrases"],["lessons","lessons"],...SUB] : LS[lv] ? [["lessons","lessons"],...SUB] : SUB;
+const LVSUB={n5:{bn:"শুরু",en:"Beginner"},n4:{bn:"প্রাথমিক",en:"Elementary"},n3:{bn:"মাঝারি",en:"Intermediate"},n2:{bn:"উচ্চ-মাঝারি",en:"Upper-intermediate"},n1:{bn:"উচ্চ",en:"Advanced"}};
 function levelTabs(L, lv, cur){
   const t = o=>o[L];
-  const SUB={n5:{bn:"শুরু",en:"Beginner"},n4:{bn:"প্রাথমিক",en:"Elementary"},n3:{bn:"মাঝারি",en:"Intermediate"},n2:{bn:"উচ্চ-মাঝারি",en:"Upper-intermediate"},n1:{bn:"উচ্চ",en:"Advanced"}};
+  const SUB=LVSUB;
   const pick = `<div class="lvpick" role="navigation" aria-label="JLPT">${LEVELS.map(l=>`<a href="${cur==="hub"||(cur==="lessons"&&!LS[l])||((cur==="kana"||cur==="phrases")&&l!=="n5")?l:l+"-"+cur}.html"${l===lv?' class="on" aria-current="true"':""}><b>${UP(l)}</b><small>${esc(t(SUB[l]))}</small></a>`).join("")}</div>`;
   return `${pick}<div class="tabs">${subFor(lv).map(([k,lab])=>`<a href="${lv}-${k}.html"${cur===k?' class="on" aria-current="page"':""}>${esc(t(T[lab]))}</a>`).join("")}</div>`;
 }
@@ -490,7 +491,7 @@ function hub(L, lv){
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"hub")}
   <h1 class="h2">JLPT ${UP(lv)}</h1><p>${esc(t(d.intro))}</p>
   <div class="grid">${cards.map(([k,lab,n])=>`<a class="card tile" href="${lv}-${k}.html"><b>${esc(t(lab))}</b><span>${n}</span></a>`).join("")}
-  <a class="card tile" href="reading.html#${lv}"><b>${esc(t(T.reading))}</b><span>${d.reading.length}</span></a></div>
+  <a class="card tile" href="reading-${lv}.html"><b>${esc(t(T.reading))}</b><span>${d.reading.length}</span></a></div>
   ${lv==="n5"?`<h2 style="margin-top:34px">${esc(t(T.tipsT))}</h2><ol class="steps">${X.tips.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ol>`:""}
 </div></section>`;
 }
@@ -542,7 +543,7 @@ function lvTest(L, lv){
   <ol class="test">${d.test.map((q,i)=>{const s=shuf(q.o,q.a,i+lv.charCodeAt(1)*7);return `<li class="card"><div class="jp ex" lang="ja">${q.q}</div>
     <ol class="opts" type="A" data-a="${s.a}">${s.o.map(o=>`<li class="jp">${esc(o)}</li>`).join("")}</ol>
     <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${"ABCD"[s.a]}. <span class="jp">${esc(s.o[s.a])}</span></b> — ${esc(L==="en"?q.en:q.bn)}</p></details></li>`}).join("")}</ol>
-  <p><a class="btn2" href="reading.html#${lv}">${esc(t(T.next))}: ${esc(t(T.reading))} ${UP(lv)} →</a></p>
+  <p><a class="btn2" href="reading-${lv}.html">${esc(t(T.next))}: ${esc(t(T.reading))} ${UP(lv)} →</a></p>
 </div></section>`;
 }
 const RJ={
@@ -558,11 +559,94 @@ n2:[["このお知らせは 何を すすめていますか。",["早めに 書�
 ["文章では どんな 問題が 書かれていますか。",["仕事と 生活の 区別が 曖昧になり、働きすぎてしまう","通勤時間が 長くなる","家族と 過ごす時間が 減る"]]],
 n1:[["筆者は 何が 必要だと 述べていますか。",["受け入れ体制の 抜本的な 見直し","外国人材を 減らすこと","今の 措置を 変えないこと"]],
 ["筆者によると、学習者ならではの 喜びとは 何ですか。",["聞き取れる言葉が 増えたことに 気づく瞬間","近道を 見つけること","週に 一度だけ 学ぶこと"]]]};
-function readingLib(L){
+// ---------- v1.2: Reading & Listening (reading.html hub, reading-nX / listening-nX level pages) ----------
+const RLX = require("./data/readlisten.js");
+for (const lv of LEVELS){
+  D[lv].reading.forEach(r=>{ if(!r.k) r.k="tanbun"; });
+  RLX.RMORE[lv].forEach(p=>{ D[lv].reading.push({k:p.k,t:p.t,jp:p.jp,q:p.q,o:p.o.map(({en,bn})=>({en,bn})),a:0,x:p.x}); RJ[lv].push([p.jq,p.o.map(x=>x.jp)]); });
+}
+Object.assign(T,{readPart:{en:"Reading",bn:"পড়া"},lisPart:{en:"Listening",bn:"শোনা"},
+ rlP:{en:"Practise the two JLPT skills that decide most scores. Each level has a short guide to the real question types, practice with answers and simple explanations, and tips for daily study.",bn:"JLPT-তে বেশিরভাগ নম্বর আসে এই দুই অংশ থেকে। প্রতিটা লেভেলে আছে আসল প্রশ্নের ধরনের ছোট গাইড, উত্তর আর সহজ ব্যাখ্যাসহ অনুশীলন, আর প্রতিদিনের পড়ার টিপস।"},
+ rdP:{en:"Short original passages, from notices and messages to opinion essays. Read, answer, then check the explanation.",bn:"নোটিশ, মেসেজ থেকে মতামতের প্রবন্ধ পর্যন্ত নিজস্ব লেখা। পড়ুন, উত্তর দিন, তারপর ব্যাখ্যা মিলিয়ে নিন।"},
+ lsP:{en:"Original conversations read aloud by your device's Japanese voice, with two different voices for the two speakers. Listen first, answer, then open the script.",bn:"নিজস্ব কথোপকথন, আপনার ডিভাইসের জাপানি ভয়েসে পড়া হয়; দুজন বক্তার জন্য দুই রকম কণ্ঠ। আগে শুনুন, উত্তর দিন, তারপর স্ক্রিপ্ট খুলুন।"},
+ voiceNote:{en:"Sound comes from your browser's Japanese text-to-speech, so it sounds a little robotic. If you hear nothing, add a Japanese voice in your device settings (Chrome, Edge and Safari work best).",bn:"শব্দটা আসে আপনার ব্রাউজারের জাপানি text-to-speech থেকে, তাই একটু যান্ত্রিক শোনায়। কিছু শোনা না গেলে ডিভাইসের সেটিংসে Japanese voice যোগ করুন (Chrome, Edge আর Safari সবচেয়ে ভালো চলে)।"},
+ typesT:{en:"JLPT {lv} {part} question types",bn:"JLPT {lv} {part}: প্রশ্নের ধরন"},
+ howW:{en:"How to answer",bn:"কীভাবে উত্তর দেবেন"},whatW:{en:"What it is",bn:"কী থাকে"},
+ perQ:{en:"Aim for about {m} min per question.",bn:"প্রতি প্রশ্নে মোটামুটি {m} মিনিট।"},
+ passT:{en:"Practice passages",bn:"অনুশীলনের লেখা"},dlgT:{en:"Practice conversations",bn:"অনুশীলনের কথোপকথন"},
+ rTipsT:{en:"How to practise reading",bn:"পড়ার অনুশীলন কীভাবে করবেন"},lTipsT:{en:"How to practise listening",bn:"শোনার অনুশীলন কীভাবে করবেন"},
+ play:{en:"Listen",bn:"শুনুন"},script:{en:"Show script",bn:"স্ক্রিপ্ট দেখুন"},
+ heardOnly:{en:"In the real exam these options are only heard, not printed. Try to answer by listening before you read them.",bn:"আসল পরীক্ষায় এই অপশনগুলো ছাপা থাকে না, শুধু শোনা যায়। পড়ার আগে শুনে উত্তর দেওয়ার চেষ্টা করুন।"},
+ inLevel:{en:"{n} in this level",bn:"এই লেভেলে {n}টা"}});
+const bnNum = n=>String(n).replace(/\d/g,c=>"০১২৩৪৫৬৭৮৯"[c]);
+const numL = (L,n)=>L==="bn"?bnNum(n):String(n);
+function rlPick(L, part, lv){
+  return `<div class="lvpick" role="navigation" aria-label="JLPT">${LEVELS.map(l=>`<a href="${part}-${l}.html"${l===lv?' class="on" aria-current="true"':""}><b>${UP(l)}</b><small>${esc(LVSUB[l][L])}</small></a>`).join("")}</div>`;
+}
+function rlTabs(L, part, lv){
+  const n={reading:D[lv].reading.length,listening:RLX.LIS[lv].length};
+  return `<div class="tabs">${[["reading",T.readPart],["listening",T.lisPart]].map(([p,lab])=>`<a href="${p}-${lv}.html"${p===part?' class="on" aria-current="page"':""}>${esc(lab[L])} <span class="tabn">${numL(L,n[p])}</span></a>`).join("")}</div>`;
+}
+function typeCards(L, list, defs, part, lv){
   const t=o=>o[L];
+  return `<h2 class="rlh">${esc(t(T.typesT).replace("{lv}",UP(lv)).replace("{part}",t(part==="reading"?T.readPart:T.lisPart)))}</h2>
+  <div class="grid rtypes">${list.map(it=>{const [k,m]=Array.isArray(it)?it:[it,null], d=defs[k];
+    return `<article class="card rtype"><p class="rtype-h"><span class="jp" lang="ja">${d.jp}</span><small>${esc(d[L])}</small></p>
+    <p><span class="lbl">${esc(t(T.whatW))}</span><br>${esc(t(d.what))}</p><p><span class="lbl">${esc(t(T.howW))}</span><br>${esc(t(d.how))}</p>
+    <p class="rtime">${esc(m?t(T.perQ).replace("{m}",L==="bn"?bnNum(m):m):t(d.time))}</p></article>`;}).join("")}</div>`;
+}
+const tipsBlock=(L,title,tips)=>`<section class="rltips"><h2 class="rlh">${esc(title[L])}</h2><ol class="steps">${tips.map(x=>`<li>${esc(x[L])}</li>`).join("")}</ol></section>`;
+function readingHub(L){
+  const t=o=>o[L];
+  const part=(p,jp,lab,desc,count)=>`<article class="card rlpart"><span class="eyebrow">${jp}</span><h2>${esc(t(lab))}</h2><p>${esc(t(desc))}</p><p class="note">${esc(L==="bn"?`মোট ${bnNum(count)}টা`:`${count} in total`)}</p>
+    <div class="lvpick" role="navigation" aria-label="${esc(t(lab))}">${LEVELS.map(l=>`<a href="${p}-${l}.html"><b>${UP(l)}</b><small>${esc(LVSUB[l][L])}</small></a>`).join("")}</div></article>`;
   return `<section class="band"><div class="wrap">
-  <h1 class="h2">${esc(t(T.readLib))}</h1><p>${esc(t(T.readLibP))}</p>
-  ${LEVELS.map(lv=>`<section class="rlv" id="${lv}"><h2>${UP(lv)}</h2><ul class="lessons">${D[lv].reading.map((r,i)=>`<li><a href="reading-${lv}-${i+1}.html"><span class="lessonno">${UP(lv)} ${esc(t(T.lesson))} ${i+1}</span><b>${esc(t(r.t))}</b></a></li>`).join("")}</ul></section>`).join("")}
+  <h1 class="h2">${esc(t(T.reading))}</h1><p>${esc(t(T.rlP))}</p>
+  <div class="two rlhub">${part("reading","読解 · READING",T.readPart,T.rdP,LEVELS.reduce((a,l)=>a+D[l].reading.length,0))}${part("listening","聴解 · LISTENING",T.lisPart,T.lsP,LEVELS.reduce((a,l)=>a+RLX.LIS[l].length,0))}</div>
+</div></section>
+<script>if(/^#n[1-5]$/.test(location.hash))location.replace("reading-"+location.hash.slice(1)+".html");</script>`;
+}
+function readingLevel(L, lv){
+  const t=o=>o[L], R=D[lv].reading;
+  return `<section class="band"><div class="wrap">
+  <p class="eyebrow rl-eb">${esc(t(T.reading))}</p>${rlPick(L,"reading",lv)}${rlTabs(L,"reading",lv)}
+  <h1 class="h2">${UP(lv)} · ${esc(t(T.readPart))} <span class="count">${numL(L,R.length)}</span></h1><p>${esc(t(T.rdP))}</p>
+  ${typeCards(L,RLX.RL[lv],RLX.RT,"reading",lv)}
+  <h2 class="rlh">${esc(t(T.passT))}</h2>
+  <ul class="lessons">${R.map((r,i)=>`<li><a href="reading-${lv}-${i+1}.html"><span class="lessonno">${UP(lv)} ${esc(t(T.lesson))} ${i+1} · <span class="jp" lang="ja">${RLX.RT[r.k].jp}</span></span><b>${esc(t(r.t))}</b></a></li>`).join("")}</ul>
+  ${tipsBlock(L,T.rTipsT,RLX.RTIPS)}
+  <p class="pager"><a class="btn2" href="listening-${lv}.html">${esc(t(T.next))}: ${esc(t(T.lisPart))} ${UP(lv)} →</a></p>
+</div></section>`;
+}
+const SPK={F:"女",F2:"女",M:"男",M2:"男",N:""};
+const RATE={n5:0.85,n4:0.9,n3:0.95,n2:1,n1:1};
+const KANA_NUM=["いち","に","さん","よん"];
+function dlgCard(L, lv, g, i){
+  const t=o=>o[L], s=shuf(g.o,0,i*7+lv.charCodeAt(1)*3+11), ask=["kadai","point","tougou"].includes(g.k);
+  const audio=[...(g.s?[["N",g.s]]:[]),...g.d.map(x=>[x[0],x[1]]),...(ask||g.k==="gaiyou"?[["N",g.q]]:[]),...(g.ro?s.o.map((x,j)=>["N",KANA_NUM[j]+"。"+x.jp]):[])];
+  const line=x=>`<p><b>${esc(x[2]||SPK[x[0]])}${(x[2]||SPK[x[0]])?"：":""}</b><span class="jp" lang="ja">${esc(x[1])}</span></p>`;
+  return `<li class="card dlg" id="l${i+1}">
+  <p class="dlg-h"><span class="eyebrow">${String(i+1).padStart(2,"0")}</span><span class="pat tag jp" lang="ja">${RLX.LT[g.k].jp}</span><small>${esc(RLX.LT[g.k][L])}</small></p>
+  <p class="qtr">${esc(t(g.qt))}</p>
+  <p><button type="button" class="play" data-dlg="${esc(JSON.stringify(audio))}" data-rate="${RATE[lv]}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-stop" d="M7 7h10v10H7z" fill="currentColor"/></svg><span data-on="${esc(L==="bn"?"থামান":"Stop")}" data-off="${esc(t(T.play))}">${esc(t(T.play))}</span></button></p>
+  ${ask||g.k==="gaiyou"?`<h3 class="jp" lang="ja">${esc(g.q)}</h3>`:""}
+  ${g.ro?`<p class="note heard">${esc(t(T.heardOnly))}</p>`:""}
+  <ol class="opts num" data-a="${s.a}">${s.o.map(x=>`<li><span><span class="jp" lang="ja">${esc(x.jp)}</span><br><small class="qtr">${esc(x[L])}</small></span></li>`).join("")}</ol>
+  <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${s.a+1}. <span class="jp" lang="ja">${esc(s.o[s.a].jp)}</span></b></p><p>${esc(t(g.x))}</p></details>
+  <details class="script"><summary>${esc(t(T.script))}</summary><div class="scr">${g.s?`<p class="scr-n jp" lang="ja">${esc(g.s)}</p>`:""}${g.d.map(line).join("")}${ask||g.k==="gaiyou"?`<p class="scr-n jp" lang="ja">${esc(g.q)}</p>`:""}${g.ro?`<p class="scr-n jp" lang="ja">${s.o.map((x,j)=>`${j+1}. ${esc(x.jp)}`).join("<br>")}</p>`:""}</div></details>
+</li>`;
+}
+function listeningLevel(L, lv){
+  const t=o=>o[L], G=RLX.LIS[lv];
+  return `<section class="band"><div class="wrap">
+  <p class="eyebrow rl-eb">${esc(t(T.reading))}</p>${rlPick(L,"listening",lv)}${rlTabs(L,"listening",lv)}
+  <h1 class="h2">${UP(lv)} · ${esc(t(T.lisPart))} <span class="count">${numL(L,G.length)}</span></h1><p>${esc(t(T.lsP))}</p>
+  <p class="callout soft">${esc(t(T.voiceNote))}</p>
+  ${typeCards(L,RLX.LL[lv],RLX.LT,"listening",lv)}
+  <h2 class="rlh">${esc(t(T.dlgT))}</h2>
+  <ol class="test dlgs">${G.map((g,i)=>dlgCard(L,lv,g,i)).join("")}</ol>
+  ${tipsBlock(L,T.lTipsT,RLX.LTIPS)}
+  <p class="pager"><a class="btn2 ghost" href="reading-${lv}.html">← ${esc(t(T.readPart))} ${UP(lv)}</a><a class="btn2" href="${lv}-test.html">${UP(lv)} ${esc(t(T.testW))} →</a></p>
 </div></section>`;
 }
 function readingPage(L, lv, i){
@@ -570,14 +654,14 @@ function readingPage(L, lv, i){
   const jq=RJ[lv][i]; const s=shuf(r.o.map((o,k)=>({tr:o,jp:jq[1][k]})),r.a,i+3+lv.charCodeAt(1));
   const n=D[lv].reading.length;
   return `<section class="band"><div class="wrap narrow">
-  <p><a href="reading.html#${lv}">← ${esc(t(T.back))}: ${esc(t(T.readLib))}</a></p>
-  <p class="lessonno">${UP(lv)} ${esc(t(T.lesson))} ${i+1}</p>
+  <p><a href="reading-${lv}.html">← ${esc(t(T.back))}: ${UP(lv)} ${esc(t(T.readPart))}</a></p>
+  <p class="lessonno">${UP(lv)} ${esc(t(T.lesson))} ${i+1} · <span class="jp" lang="ja">${RLX.RT[r.k].jp}</span></p>
   <h1 class="h2">${esc(t(r.t))}</h1>
   <div class="passage jp" lang="ja">${r.jp}</div>
   <div class="card q"><div class="lbl">${esc(t(T.question))}</div><h3 class="jp" lang="ja">${esc(jq[0])}</h3><p class="qtr">${esc(t(r.q))}</p>
-  <ol class="opts" type="A" data-a="${s.a}">${s.o.map(o=>`<li><span class="jp" lang="ja">${esc(o.jp)}</span><br><small class="qtr">${esc(t(o.tr))}</small></li>`).join("")}</ol>
+  <ol class="opts" type="A" data-a="${s.a}">${s.o.map(o=>`<li><span><span class="jp" lang="ja">${esc(o.jp)}</span><br><small class="qtr">${esc(t(o.tr))}</small></span></li>`).join("")}</ol>
   <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${"ABC"[s.a]}. <span class="jp">${esc(s.o[s.a].jp)}</span></b></p><p>${esc(t(r.x))}</p></details></div>
-  <p>${i+1<n?`<a class="btn2" href="reading-${lv}-${i+2}.html">${esc(t(T.next))}: ${UP(lv)} ${esc(t(T.lesson))} ${i+2} →</a>`:`<a class="btn2" href="${lv}-test.html">${UP(lv)} ${esc(t(T.testW))} →</a>`}</p>
+  <p>${i+1<n?`<a class="btn2" href="reading-${lv}-${i+2}.html">${esc(t(T.next))}: ${UP(lv)} ${esc(t(T.lesson))} ${i+2} →</a>`:`<a class="btn2" href="listening-${lv}.html">${esc(t(T.next))}: ${esc(t(T.lisPart))} ${UP(lv)} →</a>`}</p>
 </div></section>`;
 }
 function about(L){
@@ -633,7 +717,7 @@ function phrasesPage(L){
   <div class="grid">${g.items.map(p=>`<article class="card"><div class="ex jp" lang="ja" style="font-size:22px;font-weight:700">${p.jp}</div>${p.jp!==p.kana?`<div class="kana jp" lang="ja">${p.kana}</div>`:""}<div class="mean"><b>${esc(L==="en"?p.en:p.bn)}</b>${L==="bn"?`<span>${esc(p.en)}</span>`:""}</div></article>`).join("")}</div></section>`).join("")}
 </div></section>`;
 }
-const PAGESET = [["exams","jlpt-tests.html",{en:"JLPT mock tests",bn:"জেএলপিটি মক টেস্ট"},jlptIndex],["motivation","motivation.html",T.motivation,motivationPage],["levels","n5-kana.html","Hiragana & Katakana",L=>kanaPage(L)],["levels","n5-phrases.html","N5 Phrases",L=>phrasesPage(L)],["home","index.html","",home],["exams","exams.html",T.exams,exams],["help","help.html",T.help,help],["reading","reading.html",T.reading,readingLib],["about","about.html",T.about,about],["japan","study-in-japan.html",T.japan,studyJapan]];
+const PAGESET = [["exams","jlpt-tests.html",{en:"JLPT mock tests",bn:"জেএলপিটি মক টেস্ট"},jlptIndex],["motivation","motivation.html",T.motivation,motivationPage],["levels","n5-kana.html","Hiragana & Katakana",L=>kanaPage(L)],["levels","n5-phrases.html","N5 Phrases",L=>phrasesPage(L)],["home","index.html","",home],["exams","exams.html",T.exams,exams],["help","help.html",T.help,help],["reading","reading.html",T.reading,readingHub],["about","about.html",T.about,about],["japan","study-in-japan.html",T.japan,studyJapan]];
 for (const lv of Object.keys(LS)){
   PAGESET.push(["levels",`${lv}-lessons.html`,`${UP(lv)} Lessons`,L=>lessonsIndex(L,lv)]);
   LS[lv].list.forEach((l,i)=>PAGESET.push(["levels",`${lv}-lesson-${i+LS[lv].start}.html`,`${UP(lv)} Lesson ${i+LS[lv].start} ${l.t.en}`,L=>lessonPage(L,lv,i)]));
@@ -646,6 +730,8 @@ for (const lv of LEVELS){
   PAGESET.push(["levels",`${lv}-kanji.html`,UP(lv)+" Kanji",L=>lvKanji(L,lv)]);
   PAGESET.push(["levels",`${lv}-grammar.html`,UP(lv)+" Grammar",L=>lvGrammar(L,lv)]);
   PAGESET.push(["levels",`${lv}-test.html`,UP(lv)+" Practice test",L=>lvTest(L,lv)]);
+  PAGESET.push(["reading",`reading-${lv}.html`,{en:`${UP(lv)} Reading`,bn:`${UP(lv)} পড়া`},L=>readingLevel(L,lv)]);
+  PAGESET.push(["reading",`listening-${lv}.html`,{en:`${UP(lv)} Listening`,bn:`${UP(lv)} শোনা`},L=>listeningLevel(L,lv)]);
   D[lv].reading.forEach((r,i)=>PAGESET.push(["reading",`reading-${lv}-${i+1}.html`,`${UP(lv)} ${r.t.en}`,L=>readingPage(L,lv,i)]));
 }
 for (const [k,f,ti,fn] of FX.PAGES) PAGESET.push([k,f,ti,fn]);
@@ -664,6 +750,7 @@ fs.copyFileSync(path.join(__dirname,"learn.js"), path.join(OUT,"learn.js"));
 { // v1.1 extras: study data for search/flashcards, sitemap, manifest, service worker
   const pages = [];
   for (const lv of Object.keys(LS)) LS[lv].list.forEach((l,i)=>pages.push([`${UP(lv)} · ${T.lessonW.en} ${i+LS[lv].start}: ${l.t.en}`,`${UP(lv)} · ${T.lessonW.bn} ${i+LS[lv].start}: ${l.t.bn}`,`${lv}-lesson-${i+LS[lv].start}.html`]));
+  for (const lv of LEVELS){ pages.push([`${UP(lv)} · Reading: question types & passages`,`${UP(lv)} · পড়া: প্রশ্নের ধরন ও অনুশীলন`,`reading-${lv}.html`]); pages.push([`${UP(lv)} · Listening practice`,`${UP(lv)} · শোনার অনুশীলন`,`listening-${lv}.html`]); }
   for (const lv of LEVELS) D[lv].reading.forEach((r,i)=>pages.push([`${UP(lv)} · ${r.t.en}`,`${UP(lv)} · ${r.t.bn||r.t.en}`,`reading-${lv}-${i+1}.html`]));
   FX.writeExtras(OUT, PAGESET.map(p=>p[1]), FX.studyData(D, SPLITV, pages), ["og.png","icon-192.png","icon-512.png","apple-touch-icon.png"]);
 }

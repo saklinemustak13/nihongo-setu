@@ -11,7 +11,7 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 | Path | What it is |
 |---|---|
 | `gen.js` | Site generator: page templates and routing |
-| `data/` | Vocabulary, grammar, lessons, reading, JLPT mock tests, motivation quotes |
+| `data/` | Vocabulary, grammar, lessons, reading, JLPT mock tests, motivation quotes; `readlisten.js`: Reading & Listening guides, extra passages and listening dialogues |
 | `features.js` | Build: search/flashcard data, search, flashcards and progress pages, SEO tags, sitemap, manifest, service worker |
 | `app.js` | Browser JavaScript: mock-test scoring, practice answers, motivation slider, animations |
 | `learn.js` | Browser JavaScript: listen buttons, search, flashcards (spaced review), progress, offline |

@@ -451,3 +451,43 @@ button.say:hover{border-color:var(--g2)}button.say:active{transform:scale(.92)}
 .pg-bar i{display:block;height:100%;background:var(--g2);border-radius:999px}
 .pg h2{margin-top:30px}
 .pg-tbl{width:100%}
+
+/* ---------- v1.2: Reading & Listening ---------- */
+.rlhub{align-items:stretch}
+.rlpart h2{margin:0 0 6px}.rlpart .lvpick{margin:14px 0 0}
+.rlpart .lvpick a{min-height:72px;padding:10px 12px}.rlpart .lvpick a b{font-size:24px}
+.tabn{font-size:.8em;opacity:.75;margin-inline-start:6px;font-weight:700}
+.rlh{margin-top:36px}
+.rtypes{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.rtype p{margin:0 0 10px}
+.rtype-h{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rtype-h .jp{font-size:21px;font-weight:700;color:var(--g2)}
+.rtype-h small{color:var(--mut);font-weight:600}
+.rtime{font-weight:600;color:var(--ink);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:4px 0 0!important}
+.rtime::before{content:"⏱ "}
+.lessons .lessonno .jp{font-weight:700}
+.rltips{margin-top:8px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.dlgs{list-style:none;padding:0;display:grid;gap:16px}
+.dlg{min-width:0}
+.dlg-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 6px}
+.dlg-h .eyebrow{margin:0;letter-spacing:.1em}
+.dlg-h .pat{margin:0}.dlg-h small{color:var(--mut);font-weight:600}
+.dlg h3{margin:6px 0 4px;font-size:19px;line-height:1.6}
+.dlg .heard{font-size:14px;margin:4px 0}
+button.play{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px 0 16px;border-radius:999px;border:0;background:#00563f;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;transition:transform .1s,background .2s}
+button.play svg{width:22px;height:22px}
+button.play .i-stop,button.play.on .i-play{display:none}button.play.on .i-stop{display:inline}
+button.play.on{background:#c4162b}
+button.play:active{transform:scale(.97)}
+button.play:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.opts.num>li::before{content:counter(op) "."}
+details.script{margin-top:10px}
+details.script summary{cursor:pointer;font-weight:600;padding:10px 0}
+.scr{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.scr p{margin:0 0 8px;line-height:1.8}.scr p:last-child{margin:0}
+.scr b{color:var(--g2);margin-inline-end:4px}
+.scr-n{color:var(--mut);font-style:normal}
+@media(max-width:600px){button.play{width:100%;justify-content:center}.rtype-h .jp{font-size:19px}.rlpart .lvpick a{min-height:64px;padding:8px 4px}.rlpart .lvpick a b{font-size:20px}}
+.eyebrow.rl-eb{letter-spacing:.05em;font-family:"Hind Siliguri",sans-serif;font-weight:700}
+.dlg h3{text-wrap:wrap;word-break:keep-all;overflow-wrap:anywhere}

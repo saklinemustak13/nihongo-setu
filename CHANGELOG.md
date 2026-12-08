@@ -2,6 +2,20 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## v1.2 — 2026-12
+
+New
+- **Reading & Listening** (menu: “পড়া ও শোনা” / “Reading & Listening”, still at `reading.html`): a hub page with two parts, each with its own N5–N1 level pages (`reading-n5.html` … , `listening-n5.html` …) using the site's level picker and tabs. Old links like `reading.html#n3` forward to the new level page.
+- **Reading guides**: for each level, the JLPT reading question types that appear there (内容理解 短文/中文/長文, 統合理解, 主張理解, 情報検索), what they look like, how to answer, and time per question.
+- **18 new original reading passages** with questions, answers and Bangla/English explanations: N5 +2, N4 +4, N3 +4, N2 +4, N1 +4. Every level now has 6. Each passage shows its question type.
+- **Listening practice**: 30 original conversations (6 per level) covering 課題理解, ポイント理解, 概要理解, 発話表現 (N5–N3), 即時応答 and 統合理解 (N2–N1). Each has a play/stop button (the device's Japanese voice, a different voice or pitch per speaker, the question read like the real test), tap-to-answer options, a hidden script and a Bangla/English explanation.
+- **Listening guides** per level and **practice tips** for both parts (shadowing, dictation, timing, reading aloud).
+
+Improved
+- Help: the “Is there audio?” answer now describes the listen buttons and listening practice.
+- Reading passage options no longer squeeze side by side on phones.
+- Search and sitemap include the new level pages; page descriptions for the new pages.
+
 ## v1.1 — 2026-12
 
 New
