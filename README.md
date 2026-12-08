@@ -12,9 +12,13 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 |---|---|
 | `gen.js` | Site generator: page templates and routing |
 | `data/` | Vocabulary, grammar, lessons, reading, JLPT mock tests, motivation quotes |
+| `features.js` | Build: search/flashcard data, search, flashcards and progress pages, SEO tags, sitemap, manifest, service worker |
 | `app.js` | Browser JavaScript: mock-test scoring, practice answers, motivation slider, animations |
+| `learn.js` | Browser JavaScript: listen buttons, search, flashcards (spaced review), progress, offline |
 | `style.css` | All styles (light and dark mode) |
 | `art.js`, `art2.js` | Original SVG illustrations |
+| `site_assets/` | Photo, app icons and share image |
+| `CHANGELOG.md` | Version history |
 | `.github/workflows/pages.yml` | Build and deploy |
 
 ## Run locally
@@ -22,6 +26,10 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 ```
 npm run build
 ```
-Then open `site/index.html`.
+Then serve `site/` (for example `npx serve site`) and open it. Search and flashcards load `data/study.json`, so they need a local server, not `file://`.
+
+## SEO note
+
+The sitemap is at `/nihongo-setu/sitemap.xml`. On a GitHub project site, search engines do not read a `robots.txt` inside the project folder, so submit the sitemap in Google Search Console instead.
 
 All content is original. JLPT is a registered exam of the Japan Foundation and JEES; this site is not affiliated with them.

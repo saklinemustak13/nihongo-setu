@@ -396,3 +396,58 @@ button.btn2{border:0;cursor:pointer;font:inherit;font-weight:600}button.btn2.gho
 .exbar .btn2{white-space:nowrap}
 .extimer .eyebrow{letter-spacing:0;font-family:"Hind Siliguri",sans-serif;font-weight:700}
 @media(max-width:600px){.exbar .exprog{flex-basis:auto;flex:1 1 auto}.exbar .exclock{order:-1;flex-basis:100%;text-align:center}.exbar .btn2{flex:1 1 40%}}
+
+/* ---------- v1.1: header tools, audio, search, flashcards, progress ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.htools{display:flex;gap:2px}
+.hicon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--mut)}
+.hicon svg{width:22px;height:22px}
+.hicon:hover,.hicon.on{color:var(--g2);background:var(--card)}
+@media (max-width:520px){.logo .note{display:none}.top{gap:6px}.hicon{width:40px}}
+button.say{display:inline-grid;place-items:center;width:36px;height:36px;margin-inline-start:6px;vertical-align:middle;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--g2);cursor:pointer;padding:0;transition:transform .15s,border-color .2s}
+button.say svg{width:18px;height:18px}
+button.say.sm{width:30px;height:30px}button.say.sm svg{width:15px;height:15px}
+button.say:hover{border-color:var(--g2)}button.say:active{transform:scale(.92)}
+.ns-toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:20;transition:transform .3s;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.ns-toast.show{transform:translate(-50%,0)}
+.fc-cta{margin:6px 0 22px}
+.fc-cta .btn2,.fc-actions .btn2{gap:10px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.fc-cta svg{width:20px;height:20px}
+.btn2.ghost{cursor:pointer;font:inherit;font-weight:600}
+/* search */
+.nsx-in{width:100%;min-height:56px;font:inherit;font-size:19px;padding:0 18px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.nsx-in:focus{border-color:var(--g2);outline:none}
+.nsx-lv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.nsx-lv button,.fc-lv button{font:inherit;font-weight:600;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.nsx-lv button.on,.fc-lv button.on{background:#00563f;border-color:#00563f;color:#fff}
+.nsx-res{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.nsx-item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.nsx-item a{flex:1;text-decoration:none;color:var(--ink);display:grid;gap:2px}
+.nsx-item a:hover .nsx-h{color:var(--g2)}
+.nsx-h{font-size:20px;font-weight:600}.nsx-h .kana{font-size:15px;color:var(--mut);font-weight:400}
+.nsx-b{font-size:15px}
+.nsx-meta{display:grid;gap:4px;justify-items:end;font-size:12px;color:var(--mut)}
+.nsx-lv-tag{background:#c4162b;color:#fff;border-radius:6px;padding:0 6px;font-weight:700}
+/* flashcards */
+.fc-pick{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:8px 0 10px}
+.fc-pick .lvpick{margin:0;flex-basis:100%}
+.fc-lab{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}
+.fc-lab select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:42px;padding:0 10px;max-width:60vw}
+.fc-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,44px);text-align:center;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.fc-word{font-size:clamp(44px,11vw,76px);line-height:1.15;margin:0}
+.fc-kana{font-size:24px;color:var(--mut);margin:4px 0 0}
+.fc-mean{font-size:20px;margin:8px 0 0}.fc-mean span{color:var(--mut);font-size:16px}
+.fc-ex{margin:10px 0 0;font-size:17px}
+.fc-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.fc-actions .btn2{min-width:140px;justify-content:center}
+.fc-big{font-size:48px;margin:0}
+/* progress */
+.pg-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:10px 0 26px}
+.pg-top .card{display:grid;gap:2px;text-align:center}
+.pg-n{font-family:"Zen Kaku Gothic New",sans-serif;font-size:38px;color:var(--g2);line-height:1.1}
+.pg-row{margin:0 0 18px}
+.pg-lv{display:flex;justify-content:space-between;align-items:baseline;font-size:18px}
+.pg-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.pg-bar i{display:block;height:100%;background:var(--g2);border-radius:999px}
+.pg h2{margin-top:30px}
+.pg-tbl{width:100%}
