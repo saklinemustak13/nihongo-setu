@@ -4,7 +4,7 @@ const path = require("path");
 const OUT = path.join(__dirname, "site");
 
 const T = {
-  home:{en:"Home",bn:"হোম"},vocab:{en:"Vocabulary",bn:"শব্দ"},grammar:{en:"Grammar",bn:"Grammar"},practice:{en:"Listening & Reading",bn:"শোনা ও পড়া"},exams:{en:"Exams",bn:"পরীক্ষা"},help:{en:"Help",bn:"সাহায্য"},
+  home:{en:"Home",bn:"হোম"},vocab:{en:"Vocabulary",bn:"শব্দ"},grammar:{en:"Grammar",bn:"গ্রামার"},practice:{en:"Listening & Reading",bn:"শোনা ও পড়া"},exams:{en:"Exams",bn:"পরীক্ষা"},help:{en:"Help",bn:"সাহায্য"},
   heroT:{en:"Learn Japanese in English or simple Bangla",bn:"ইংরেজি বা সহজ বাংলায় জাপানি শিখুন"},
   heroP:{en:"From your first あ to JLPT N1. Every lesson and every exam is explained in the language you understand best.",bn:"প্রথম あ থেকে JLPT N1 পর্যন্ত। প্রতিটা পাঠ আর পরীক্ষা বোঝানো হয়েছে আপনার সবচেয়ে সহজ ভাষায়।"},
   cta1:{en:"Start learning",bn:"শেখা শুরু করুন"},cta2:{en:"Exam guide",bn:"পরীক্ষার তথ্য"},
@@ -147,7 +147,7 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
 }
 Object.assign(T,{
   levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading & Listening",bn:"রিডিং ও লিসেনিং"},about:{en:"About",bn:"আমার কথা"},
-  kanjiW:{en:"Kanji",bn:"Kanji"},testW:{en:"Practice test",bn:"অনুশীলন পরীক্ষা"},
+  kanjiW:{en:"Kanji",bn:"কানজি"},testW:{en:"Practice test",bn:"অনুশীলন পরীক্ষা"},
   on:{en:"On reading",bn:"On reading"},kun:{en:"Kun reading",bn:"Kun reading"},word:{en:"Word",bn:"শব্দ"},
   readLib:{en:"JLPT reading passages",bn:"JLPT পড়ার অনুশীলন"},
   readLibP:{en:"Short original passages for each level, with a question and answer. Start with your level and move up.",bn:"প্রতিটা লেভেলের জন্য ছোট নিজস্ব লেখা, সাথে প্রশ্ন আর উত্তর। নিজের লেভেল থেকে শুরু করে উপরে যান।"},
@@ -551,7 +551,7 @@ function shuf(opts, a, seed){
 const UP = s=>s.toUpperCase();
 const SUB = [["vocab","vocab"],["kanji","kanjiW"],["grammar","grammar"],["test","testW"]];
 const X = require("./data/n5extra.js");
-Object.assign(T,{kana:{en:"Kana",bn:"Kana (অক্ষর)"},phrases:{en:"Phrases",bn:"দরকারি বাক্য"},
+Object.assign(T,{kana:{en:"Kana",bn:"বর্ণমালা"},phrases:{en:"Phrases",bn:"দরকারি বাক্য"},
  kanaP:{en:"Japanese uses two sound alphabets. Hiragana is for Japanese words and grammar; katakana is for foreign words like コンビニ and バングラデシュ. Each character is one sound. The small letters under each one show the sound only to help you start. Stop using them as soon as you can.",bn:"জাপানিতে দুইটা শব্দ-বর্ণমালা আছে। Hiragana জাপানি শব্দ আর Grammar-এর জন্য; Katakana বিদেশি শব্দের জন্য, যেমন コンビニ, バングラデシュ। প্রতিটা অক্ষর একটা শব্দ। নিচের ছোট লেখা শুধু শুরুতে উচ্চারণ বোঝার জন্য। যত তাড়াতাড়ি পারেন, ওগুলো ছাড়া পড়ার অভ্যাস করুন।"},
  basicK:{en:"Basic sounds",bn:"মূল অক্ষর"},voicedK:{en:"With ゛ and ゜ (voiced sounds)",bn:"゛ আর ゜ সহ (নরম/ভারী শব্দ)"},comboK:{en:"Combined sounds (small ゃ ゅ ょ)",bn:"যুক্ত শব্দ (ছোট ゃ ゅ ょ)"},
  kanaTips:{en:"Two small rules: a small っ doubles the next sound (きって = kitte). A long sound adds a vowel in hiragana (おかあさん) and a ー in katakana (コーヒー).",bn:"দুইটা ছোট নিয়ম: ছোট っ পরের শব্দকে দ্বিগুণ করে (きって = kitte)। লম্বা শব্দে hiragana-য় স্বরবর্ণ যোগ হয় (おかあさん), আর katakana-য় ー (コーヒー)।"},
@@ -604,7 +604,7 @@ function lvVocabTopic(L, lv, i){
 function lvKanji(L, lv){
   const t=o=>o[L], d=D[lv];
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"kanji")}
-  <h1 class="h2">${UP(lv)} · Kanji <span class="count">${d.kanji.length}</span></h1><p>${esc(t(T.kanjiP))}</p>
+  <h1 class="h2">${UP(lv)} · ${esc(t(T.kanjiW))} <span class="count">${d.kanji.length}</span></h1><p>${esc(t(T.kanjiP))}</p>
   ${(()=>{const card=k=>`<article class="card kanji"><div class="big jp" lang="ja">${k[0]}</div>
     <dl><dt>${esc(t(T.meanW))}</dt><dd>${esc(L==="en"?k[3]:k[4])}</dd><dt>${esc(t(T.on))}</dt><dd class="jp" lang="ja">${k[1]}</dd><dt>${esc(t(T.kun))}</dt><dd class="jp" lang="ja">${k[2]}</dd><dt>${esc(t(T.word))}</dt><dd class="jp" lang="ja">${k[5]}</dd></dl></article>`;
     if(d.kanji.length<=60) return `<div class="grid">${d.kanji.map(card).join("")}</div>`;
@@ -616,7 +616,7 @@ function lvKanji(L, lv){
 function lvGrammar(L, lv){
   const t=o=>o[L], d=D[lv];
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"grammar")}
-  <h1 class="h2">${UP(lv)} · Grammar <span class="count">${d.grammar.length}</span></h1><p>${esc(t(T.gramP2))}</p>
+  <h1 class="h2">${UP(lv)} · ${esc(t(T.grammar))} <span class="count">${d.grammar.length}</span></h1><p>${esc(t(T.gramP2))}</p>
   ${d.grammarGroups?(()=>{let n=0;return `<div class="toc" role="navigation" aria-label="Topics">${d.grammarGroups.map((g,i)=>`<a href="#g${i+1}">${esc(t(g))} <span>${g.items.length}</span></a>`).join("")}</div>`+
     d.grammarGroups.map((g,i)=>`<details class="topic fold" id="g${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${esc(t(g))} <span class="count">${g.items.length}</span></h2></summary><div class="two">${g.items.map(x=>`<article class="card"><p class="gh"><span class="eyebrow">${String(++n).padStart(3,"0")}</span><br><span class="pat jp" lang="ja">${x[0]}</span></p><p><span class="lbl">${esc(t(T.gExp))}</span><br><b>${esc(L==="en"?x[2]:x[1])}</b><br><span class="kana">${esc(L==="en"?x[1]:x[2])}</span></p><p><span class="lbl">${esc(t(T.gEx))}</span><br><span class="ex jp" lang="ja">${x[3]}</span><br>${esc(x[4])}</p>${x[5]?`<p class="vsim"><span>${L==="bn"?"কাছাকাছি":"Similar"}</span>${esc(x[5])}</p>`:""}</article>`).join("")}</div></details>`).join("");})():`<div class="two">${d.grammar.map((g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div>
     <div class="lbl">${esc(t(T.gExp))}</div><div>${esc(L==="en"?g.en:g.bn)}</div>

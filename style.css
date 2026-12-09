@@ -584,3 +584,13 @@ details.fold{border-bottom:1px solid var(--line);padding-bottom:6px}
 /* motivation box in dark mode */
 @media (prefers-color-scheme:dark){.moti{background:#22191d;border-color:#7a3a50;color:#f3e6ea}.moti a{color:#ff8fa3}.moti .moti-q,.moti b{color:#f3e6ea}}
 .nv{flex:none}@media(max-width:999px){.allmenu{order:-1;margin-inline-start:0}}
+/* mock test bar: fixed to the bottom of the screen */
+.exbar{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:16px 16px 0 0;z-index:15;padding:8px max(4vw,12px) calc(8px + env(safe-area-inset-bottom));max-width:none}
+.exam-run{padding-bottom:120px}
+body:has(.exam-run) .totop{bottom:130px}
+@media(max-width:600px){.exbar{gap:6px}.exbar .exclock{padding:2px 10px;font-size:14px}.exbar .exprog{font-size:13px}.exbar .btn2{min-height:38px;font-size:15px}}
+/* All topics button: same height and line as the other menu items */
+nav.mainnav>a,nav.mainnav .nv>a{display:flex;align-items:center;height:40px;box-sizing:border-box}
+.allmenu>summary{height:40px;box-sizing:border-box;padding:0 12px;border-width:1.5px;font-size:16px;line-height:1}
+.allmenu>summary span{line-height:1}
+.allmenu{margin:0!important;align-self:center}

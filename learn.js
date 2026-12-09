@@ -151,7 +151,7 @@ function initSearch(box){
     if (e.m) { var i = e.m.indexOf(q); if (i >= 0) { var before = i === 0 || /[\s|;,(\/]/.test(e.m[i - 1]); s = Math.max(s, before ? 50 : 25); } }
     return s ? s + (e.t === "w" ? 3 : e.t === "g" ? 2 : 0) : 0;
   }
-  var TAG = { w: tr("শব্দ", "Word"), k: "Kanji", g: "Grammar", p: tr("পাঠ", "Lesson") };
+  var TAG = { w: tr("শব্দ", "Word"), k: tr("কানজি", "Kanji"), g: tr("গ্রামার", "Grammar"), p: tr("পাঠ", "Lesson") };
   function row(e){
     var lvTag = e.lv !== "all" ? '<span class="nsx-lv-tag">' + e.lv.toUpperCase() + "</span>" : "";
     var head, body;
