@@ -2,6 +2,20 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## v1.4 — 2026-12
+
+New
+- **Furigana scanner** (`scanner.html`, menu “সব বিষয়” → ফুরিগানা স্ক্যানার, and a new header icon): take a photo of Japanese text (camera, gallery, drag-and-drop or paste on a computer) or paste/type the text.
+  - **Reads the photo in the browser** (Tesseract.js, horizontal 横書き or vertical 縦書き). Big photos are scaled down first; a rotate button helps with sideways photos. Progress is shown in %. The text goes into an editable box so OCR mistakes can be fixed; extra spaces between Japanese characters are removed.
+  - **Furigana**: hiragana over the kanji only (same rules as the site's reading pages), show/hide, copy as “漢字（かんじ）” text, listen with the device's Japanese voice.
+  - **Word meanings**: each word in dictionary form with reading, Bangla and English meaning and N5–N1 tag from the site's own word lists; unknown words show the reading, “অভিধানে নেই” and the meaning of each kanji when known.
+  - **Whole-text translation** into Bangla (or English) with the free MyMemory service, only when the button is pressed, marked “যন্ত্র-অনুবাদ, ভুল থাকতে পারে”; friendly messages when the daily limit is used up or the service fails; “Open in Google Translate” link always there.
+  - The photo never leaves the device. After the first use the furigana dictionary also works offline.
+
+Improved
+- Furigana rules moved to `furi-core.js` (shared by the build tool and the scanner). New rule: 四時/七時/九時 read よじ/しちじ/くじ. Existing `data/furigana.json` is unchanged.
+- Header icons are a little narrower on phones so five icons still fit on one line.
+
 ## v1.3 — 2026-12
 
 Exams section (পরীক্ষা) review. Exam facts checked against the official sites on 9 December 2026 (sources in `reports/2026-12-09-exams.md`).

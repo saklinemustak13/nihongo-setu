@@ -594,3 +594,52 @@ nav.mainnav>a,nav.mainnav .nv>a{display:flex;align-items:center;height:40px;box-
 .allmenu>summary{height:40px;box-sizing:border-box;padding:0 12px;border-width:1.5px;font-size:16px;line-height:1}
 .allmenu>summary span{line-height:1}
 .allmenu{margin:0!important;align-self:center}
+/* v1.4 furigana scanner */
+.sc{display:grid;gap:18px;margin:18px 0}
+.sc-step{padding:clamp(16px,4vw,24px)}
+.sc-step:hover{transform:none}
+.sc-h{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:22px}
+.sc-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#00563f;color:#fff;font-size:17px;flex:none}
+.sc-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.sc-btns .btn2{gap:8px;cursor:pointer}
+.sc-drop{border:2px dashed var(--line);border-radius:14px;padding:14px;transition:border-color .2s,background .2s}
+.sc-drop.over{border-color:var(--g2);background:var(--bg)}
+.sc-drop .sc-btns{margin:4px 0}
+.sc-drop label.btn2:focus-within,.sc-drop input:focus-visible+label{outline:3px solid #f2a900;outline-offset:2px}
+#scFile:focus-visible~.sc-btns label[for=scFile],#scFile2:focus-visible~.sc-btns label[for=scFile2]{outline:3px solid #f2a900;outline-offset:2px}
+@media (pointer:coarse){.sc-desk{display:none}}
+.sc-prev{margin:12px 0 0}
+.sc-prev img{display:block;max-width:100%;max-height:360px;margin:0 auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.sc-imgbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.sc-imgbar .btn2{min-height:44px}
+.sc-dir{border:0;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.sc-dir legend{font-weight:600;margin-bottom:6px;padding:0}
+.sc-dir label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.sc-dir label:has(input:checked){border-color:var(--g2)}
+.sc-dir input{width:20px;height:20px;accent-color:#00563f;margin:0}
+button.btn2:disabled{opacity:.5;cursor:not-allowed}
+.sc-prog progress{width:100%;height:14px;accent-color:#00563f}
+.sc-prog p{margin:6px 0 0}
+.sc-text{display:block;width:100%;box-sizing:border-box;margin-top:8px;font:20px/1.7 "Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px;resize:vertical;min-height:140px}
+.sc-text:focus{border-color:var(--g2);outline:none}
+.sc-out{display:grid;gap:18px}
+.sc-ruby{white-space:normal;word-break:break-all;line-break:strict;font-size:22px}
+.sc-words{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.sc-w{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px}
+.sc-wh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.sc-ww{font-size:22px;font-weight:700}.sc-ww a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--line)}.sc-ww a:hover{color:var(--g2)}
+.sc-kana{color:var(--mut);font-size:16px}
+.sc-wh button.say{margin-inline-start:auto}
+.sc-wt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:12px;color:var(--mut);align-items:center}
+.sc-wt .nsx-t{border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.sc-miss{background:var(--card);border:1px dashed var(--mut);border-radius:6px;padding:0 6px;color:var(--ink)}
+.sc-wm{margin-top:4px;font-size:16px}
+.sc-tr{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.sc-mt .tag{display:inline-block;font-size:13px;font-weight:700;color:#7a4b00;background:#fff3d6;border-radius:6px;padding:2px 8px}
+.sc-trtext{white-space:pre-wrap;font-size:18px;margin:8px 0 0}
+.sc-tr.err .sc-trtext{border-inline-start:4px solid var(--r);padding-inline-start:10px;font-size:16px}
+@media (prefers-color-scheme:dark){.sc-mt .tag{color:#ffd88a;background:#3a2b0c}}
+@media (max-width:520px){.sc-btns .btn2,.sc-btns button.play{flex:1 1 100%;justify-content:center}.sc-btns .fc-lab{flex:1 1 100%}.sc-h{font-size:20px}}
+/* v1.4: five header icons fit on one row on phones */
+@media (max-width:430px){.hicon{width:34px}.hicon svg{width:21px;height:21px}.logo{font-size:18px;gap:8px}}
+@media (max-width:370px){.hicon{width:31px}.hicon svg{width:20px;height:20px}.logo{font-size:16px}.logo i{width:30px;height:30px}}

@@ -15,6 +15,8 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 | `features.js` | Build: search/flashcard data, search, flashcards and progress pages, SEO tags, sitemap, manifest, service worker |
 | `app.js` | Browser JavaScript: mock-test scoring, practice answers, motivation slider, animations |
 | `learn.js` | Browser JavaScript: listen buttons, search, flashcards (spaced review), progress, offline |
+| `scanner.js` | Browser JavaScript: furigana scanner page (photo → OCR → furigana → meanings → translation) |
+| `furi-core.js` | Furigana rules shared by `tools/furigana.js` (build) and the scanner (browser) |
 | `style.css` | All styles (light and dark mode) |
 | `art.js`, `art2.js` | Original SVG illustrations |
 | `site_assets/` | Photo, app icons and share image |
@@ -27,6 +29,10 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 npm run build
 ```
 Then serve `site/` (for example `npx serve site`) and open it. Search and flashcards load `data/study.json`, so they need a local server, not `file://`.
+
+## Furigana scanner (`scanner.html`)
+
+Runs in the browser; there is no server. Libraries load from cdn.jsdelivr.net only when used, pinned: Tesseract.js 7.0.0 (OCR, `jpn` / `jpn_vert`, ~6 MB first time) and kuromoji 0.1.2 (readings, ~18 MB dictionary first time). The service worker keeps them in the `nslib-1` cache. Word meanings come from `data/dict.json`, built from the site's own N5–N1 word and kanji lists. Whole-text translation uses the free MyMemory API (ja→bn/en, 500 bytes per request, about 5,000 characters a day) and is sent only when the user presses the button; a Google Translate link is the fallback. To fix a wrong reading, edit `FIX` / `POST` in `furi-core.js` (also used by `npm run furigana`).
 
 ## SEO note
 

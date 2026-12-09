@@ -21,6 +21,8 @@ const T = {
   progressP:{en:"Everything here is stored only in this browser on this device. Nothing is sent anywhere.",bn:"এখানের সব তথ্য শুধু এই ডিভাইসের এই ব্রাউজারে থাকে। কোথাও পাঠানো হয় না।"},
   practiceCards:{en:"Practice these words as flashcards",bn:"এই শব্দগুলো ফ্ল্যাশকার্ডে অনুশীলন করুন"},
   offline:{en:"You are offline",bn:"আপনি এখন অফলাইনে"},
+  scan:{en:"Furigana scanner",bn:"ফুরিগানা স্ক্যানার"},
+  scanP:{en:"Take a photo of Japanese text (or paste the text). The page reads it, puts hiragana over the kanji, and shows what the words and the whole text mean.",bn:"জাপানি লেখার ছবি তুলুন (বা লেখাটা পেস্ট করুন)। পাতাটা লেখাটা পড়ে নেবে, kanji-র ওপর hiragana বসাবে, আর শব্দগুলো ও পুরো লেখার বাংলা অর্থ দেখাবে।"},
 };
 
 /* ---------- study data ---------- */
@@ -50,6 +52,17 @@ function studyData(D, split, extraPages){
     out.levels[lv] = { topics, words, kanji, grammar };
   }
   return out;
+}
+
+// Compact dictionary for the scanner: word -> [reading, en, bn, level 0..4 (N5..N1)], kanji -> [on, kun, en, bn, level].
+// The easiest level wins when a word is in more than one level.
+function dictData(study){
+  const w = {}, k = {};
+  LEVELS.forEach((lv, li) => {
+    for (const x of study.levels[lv].words) if (!w[x[0]]) w[x[0]] = [x[1], x[2], x[3], li];
+    for (const x of study.levels[lv].kanji) if (!k[x[0]]) k[x[0]] = [x[1], x[2], x[3], x[4], li];
+  });
+  return { v: VERSION, w, k };
 }
 
 /* ---------- pages ---------- */
@@ -94,10 +107,66 @@ function offlinePage(L){
   <p>${L==="bn"?"এই পাতাটা এখনো এই ডিভাইসে সেভ হয়নি। ইন্টারনেট ফিরে এলে আবার চেষ্টা করুন। আগে যে পাতাগুলো খুলেছিলেন, আর ফ্ল্যাশকার্ড, সেগুলো অফলাইনেও চলবে।":"This page is not saved on this device yet. Try again when you are back online. Pages you opened before, and the flashcards, work offline."}</p>
   <p class="links"><a class="btn2" href="flashcards.html">${esc(T.cards[L])}</a> <a class="btn2 ghost" href="index.html">${L==="bn"?"হোম":"Home"}</a></p></div></section>`;
 }
+function scannerPage(L){
+  const bn = L==="bn", t = o => o[L];
+  const J = s => `<span class="jp" lang="ja">${s}</span>`;
+  return `<section class="band"><div class="wrap narrow">
+  <h1 class="h2">${esc(t(T.scan))}</h1><p>${esc(t(T.scanP))}</p>
+  <p class="callout soft sc-privacy">${bn?"🔒 ছবি আপনার ফোন/কম্পিউটারেই থাকে, কোথাও আপলোড হয় না। লেখা পড়া (OCR) আর ফুরিগানা এই ব্রাউজারের ভেতরেই হয়। শুধু আপনি “বাংলায় অনুবাদ করুন” চাপলে লেখাটা (ছবি না) অনুবাদের জন্য MyMemory-তে পাঠানো হয়।":"🔒 Your photo stays on your device and is never uploaded. Reading the text (OCR) and the furigana happen inside this browser. Only when you press “Translate” is the text (not the photo) sent to MyMemory for translation."}</p>
+  <div id="nsScan" class="sc">
+  <section class="card sc-step" aria-labelledby="sc1">
+    <h2 id="sc1" class="sc-h"><span class="sc-n">${bn?"১":"1"}</span>${bn?"ছবি দিন":"Add a photo"}</h2>
+    <div class="sc-drop" data-drop>
+      <input id="scFile" class="sr" type="file" accept="image/*" capture="environment">
+      <input id="scFile2" class="sr" type="file" accept="image/*">
+      <p class="sc-btns"><label class="btn2" for="scFile">📷 ${bn?"ছবি তুলুন":"Take a photo"}</label><label class="btn2 ghost" for="scFile2">🖼️ ${bn?"গ্যালারি থেকে বেছে নিন":"Choose from gallery"}</label></p>
+      <p class="note sc-desk">${bn?"কম্পিউটারে: ছবি এখানে টেনে আনুন, অথবা কপি করে Ctrl+V চাপুন।":"On a computer: drag a picture here, or copy one and press Ctrl+V."}</p>
+      <figure class="sc-prev" hidden><img alt="${bn?"বেছে নেওয়া ছবি":"Chosen picture"}"><figcaption class="sc-imgbar"><button type="button" class="btn2 ghost" data-rot>↻ ${bn?"ঘোরান":"Rotate"}</button><button type="button" class="btn2 ghost" data-clear-img>✕ ${bn?"ছবি সরান":"Remove"}</button></figcaption></figure>
+    </div>
+    <fieldset class="sc-dir"><legend>${bn?"লেখা কোন দিকে?":"Text direction"}</legend>
+      <label><input type="radio" name="scdir" value="h" checked> ${bn?"আড়াআড়ি":"Horizontal"} ${J("横書き")}</label>
+      <label><input type="radio" name="scdir" value="v"> ${bn?"খাড়া (ওপর থেকে নিচে)":"Vertical (top to bottom)"} ${J("縦書き")}</label>
+    </fieldset>
+    <p><button type="button" class="btn2" data-ocr disabled>🔍 ${bn?"লেখা স্ক্যান করুন":"Scan the text"}</button></p>
+    <p class="note">${bn?"প্রথমবার লেখা পড়ার প্রোগ্রাম (প্রায় ৬ MB) আর জাপানি অভিধান (প্রায় ১৮ MB) একবারই ডাউনলোড হয়, তাই একটু সময় লাগে। পরে এগুলো ব্রাউজারে সেভ থাকে। Wi-Fi থাকলে ভালো।":"The first time, the text reader (about 6 MB) and the Japanese dictionary (about 18 MB) are downloaded once, so it takes a little time. After that they are saved in the browser. Wi-Fi is best."}</p>
+    <div class="sc-prog" hidden><progress max="100" value="0" aria-labelledby="scProgT"></progress><p id="scProgT" class="note" aria-live="polite"></p></div>
+  </section>
+  <section class="card sc-step" aria-labelledby="sc2">
+    <h2 id="sc2" class="sc-h"><span class="sc-n">${bn?"২":"2"}</span>${bn?"জাপানি লেখা":"Japanese text"}</h2>
+    <label for="scText" class="note">${bn?"স্ক্যান করা লেখা এখানে আসবে। ভুল থাকলে ঠিক করে নিন। ছবি ছাড়াও এখানে সরাসরি জাপানি লেখা পেস্ট বা টাইপ করতে পারেন।":"The scanned text appears here. Fix any mistakes. You can also paste or type Japanese text here without a photo."}</label>
+    <textarea id="scText" class="sc-text jp" lang="ja" rows="5" spellcheck="false" placeholder="${bn?"যেমন: 毎朝7時に起きて、学校へ行きます。":"e.g. 毎朝7時に起きて、学校へ行きます。"}"></textarea>
+    <p class="sc-btns"><button type="button" class="btn2" data-go>${J("あ")} ${bn?"ফুরিগানা ও অর্থ দেখুন":"Show furigana and meaning"}</button><button type="button" class="btn2 ghost" data-clear-text>${bn?"মুছুন":"Clear"}</button></p>
+    <p class="note sc-status" aria-live="polite"></p>
+  </section>
+  <div class="sc-out" hidden>
+  <section class="card sc-step" aria-labelledby="sc3">
+    <h2 id="sc3" class="sc-h"><span class="sc-n">${bn?"৩":"3"}</span>${bn?"ফুরিগানা":"Furigana"}</h2>
+    <p class="sc-btns"><button type="button" class="btn2 ghost" data-furi aria-pressed="true">${J("<ruby>振<rt>ふ</rt></ruby>り<ruby>仮<rt>が</rt></ruby><ruby>名<rt>な</rt></ruby>")} ${bn?"দেখান/লুকান":"Show/hide"}</button><button type="button" class="btn2 ghost" data-copy>${bn?"কপি করুন":"Copy"} ${J("漢字（かんじ）")}</button><button type="button" class="play" data-dlg="[]" data-rate="0.9" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-stop" d="M7 7h10v10H7z" fill="currentColor"/></svg><span data-on="${bn?"থামান":"Stop"}" data-off="${bn?"শুনুন":"Listen"}">${bn?"শুনুন":"Listen"}</span></button></p>
+    <div class="sc-ruby passage jp" lang="ja"></div>
+    <p class="note">${bn?"রিডিং কম্পিউটার অভিধান থেকে আসে, নাম আর বিশেষ শব্দে মাঝে মাঝে ভুল হতে পারে।":"Readings come from a computer dictionary; names and unusual words are sometimes wrong."}</p>
+  </section>
+  <section class="card sc-step" aria-labelledby="sc4">
+    <h2 id="sc4" class="sc-h"><span class="sc-n">${bn?"৪":"4"}</span>${bn?"শব্দের অর্থ":"Word meanings"}</h2>
+    <p class="note">${bn?"এই সাইটের N5–N1 শব্দতালিকা থেকে। ক্রিয়া মূল রূপে দেখানো হয় (যেমন 行きます → 行く)।":"From this site's N5–N1 word lists. Verbs are shown in their dictionary form (e.g. 行きます → 行く)."}</p>
+    <ul class="sc-words"></ul>
+  </section>
+  <section class="card sc-step" aria-labelledby="sc5">
+    <h2 id="sc5" class="sc-h"><span class="sc-n">${bn?"৫":"5"}</span>${bn?"পুরো লেখার অর্থ":"Meaning of the whole text"}</h2>
+    <p class="note">${bn?"বোতাম চাপলে লেখাটা ফ্রি অনুবাদ সার্ভিস MyMemory-তে পাঠানো হবে। দিনে প্রায় ৫,০০০ অক্ষর পর্যন্ত ফ্রি।":"Pressing the button sends the text to the free MyMemory translation service. About 5,000 characters a day are free."}</p>
+    <p class="sc-btns"><label class="fc-lab">${bn?"কোন ভাষায়":"Into"} <select class="sc-to"><option value="bn"${bn?" selected":""}>বাংলা</option><option value="en"${bn?"":" selected"}>English</option></select></label><button type="button" class="btn2" data-tr>${bn?"অনুবাদ করুন":"Translate"}</button><a class="btn2 ghost sc-gt" href="https://translate.google.com/?sl=ja&amp;tl=bn&amp;op=translate" target="_blank" rel="noopener">${bn?"Google Translate-এ খুলুন ↗":"Open in Google Translate ↗"}</a></p>
+    <div class="sc-tr" hidden><p class="sc-mt"><span class="tag">${bn?"যন্ত্র-অনুবাদ, ভুল থাকতে পারে":"Machine translation, may contain mistakes"}</span></p><p class="sc-trtext" aria-live="polite"></p></div>
+  </section>
+  </div>
+  </div>
+  <p class="note">${bn?"লেখা পড়া: Tesseract.js · ফুরিগানা: kuromoji.js · অনুবাদ: MyMemory। হাতের লেখা, বাঁকা বা ঝাপসা ছবিতে ভুল বেশি হয়। ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।":"Text reading: Tesseract.js · Furigana: kuromoji.js · Translation: MyMemory. Handwriting and tilted or blurry photos give more mistakes. Take the photo straight, close up, in good light."}</p>
+</div></section>
+<script src="${L==="en"?"../":""}scanner.js" defer></script>`;
+}
 const PAGES = [
   ["search","search.html",T.search,searchPage],
   ["cards","flashcards.html",T.cards,cardsPage],
   ["progress","progress.html",T.progress,progressPage],
+  ["scan","scanner.html",T.scan,scannerPage],
   ["offline","offline.html",T.offline,offlinePage],
 ];
 
@@ -121,6 +190,7 @@ function describe(L, file, fallback, counts){
   if (/^reading-/.test(file)) return bn ? "JLPT পড়ার অনুশীলন: ছোট লেখা, প্রশ্ন আর উত্তর।" : "JLPT reading practice: a short passage with a question and answer.";
   if (file==="search.html") return T.searchP[L];
   if (file==="flashcards.html") return T.cardsP[L];
+  if (file==="scanner.html") return T.scanP[L];
   return fallback;
 }
 function head(L, file, title, fallbackDesc, counts){
@@ -151,10 +221,11 @@ ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 const ICON = {
   search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3h11a3 3 0 0 1 3 3v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  scan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><text x="12" y="16.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" font-family="sans-serif">あ</text></svg>',
   progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
 };
 function headerTools(L, key){
-  return `<div class="htools">${[["search","search.html"],["cards","flashcards.html"],["progress","progress.html"]].map(([k,f])=>`<a class="hicon${k===key?" on":""}" href="${f}" aria-label="${esc(T[k][L])}" title="${esc(T[k][L])}"${k===key?' aria-current="page"':""}>${ICON[k]}</a>`).join("")}<button type="button" class="hicon themebtn" data-theme-toggle aria-label="${L==="bn"?"লাইট/ডার্ক মোড":"Light/dark mode"}" title="${L==="bn"?"লাইট/ডার্ক মোড":"Light/dark mode"}"><svg class="ic-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></div>`;
+  return `<div class="htools">${[["search","search.html"],["scan","scanner.html"],["cards","flashcards.html"],["progress","progress.html"]].map(([k,f])=>`<a class="hicon${k===key?" on":""}" href="${f}" aria-label="${esc(T[k][L])}" title="${esc(T[k][L])}"${k===key?' aria-current="page"':""}>${ICON[k]}</a>`).join("")}<button type="button" class="hicon themebtn" data-theme-toggle aria-label="${L==="bn"?"লাইট/ডার্ক মোড":"Light/dark mode"}" title="${L==="bn"?"লাইট/ডার্ক মোড":"Light/dark mode"}"><svg class="ic-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></div>`;
 }
 function cardsCta(L, lv, topic){
   return `<p class="fc-cta"><a class="btn2" href="flashcards.html#${lv}${topic!=null?"-"+(topic+1):""}">${ICON.cards}<span>${esc(T.practiceCards[L])}</span></a></p>`;
@@ -165,6 +236,7 @@ function writeExtras(OUT, files, data, assets){
   fs.mkdirSync(path.join(OUT,"data"), {recursive:true});
   const json = JSON.stringify(data);
   fs.writeFileSync(path.join(OUT,"data/study.json"), json);
+  fs.writeFileSync(path.join(OUT,"data/dict.json"), JSON.stringify(dictData(data)));
   for (const a of assets) fs.copyFileSync(path.join(__dirname,"site_assets",a), path.join(OUT,"images",a));
 
   // sitemap (both languages, offline/progress left out)
@@ -187,13 +259,14 @@ ${list.flatMap(f => ["bn","en"].map(L => `<url><loc>${url(L,f)}</loc><lastmod>${
 
   // service worker: cache name changes whenever code, styles or data change
   const h = crypto.createHash("sha1");
-  for (const f of ["style.css","app.js","learn.js"]) h.update(fs.readFileSync(path.join(OUT,f)));
+  for (const f of ["style.css","app.js","learn.js","scanner.js"]) h.update(fs.readFileSync(path.join(OUT,f)));
   h.update(json);
   const CORE = ["./","index.html","en/","en/index.html","style.css","app.js","learn.js","data/study.json","manifest.webmanifest","images/icon-192.png",
-    ...["search.html","flashcards.html","progress.html","offline.html"].flatMap(f=>[f,"en/"+f])];
+    ...["search.html","flashcards.html","progress.html","scanner.html","offline.html"].flatMap(f=>[f,"en/"+f])];
   fs.writeFileSync(path.join(OUT,"sw.js"), `// Nihongo Setu service worker v${VERSION} (generated by features.js)
 const CACHE = "ns-${VERSION}-${h.digest("hex").slice(0,10)}";
 const CORE = ${JSON.stringify(CORE)};
+const LIB = "nslib-1"; // scanner libraries from cdn.jsdelivr.net (pinned versions): kept across site updates
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ns-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
@@ -204,6 +277,11 @@ self.addEventListener("fetch", e => {
     // pages: network first, keep a copy for offline, fall back to the saved copy or the offline page
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); return res; })
       .catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match(u.pathname.includes("/en/") ? "en/offline.html" : "offline.html"))));
+    return;
+  }
+  if (u.hostname === "cdn.jsdelivr.net" && /@\\d/.test(u.pathname)) {
+    // pinned scanner libraries and dictionaries: cache first, so the scanner also works offline after the first use
+    e.respondWith(caches.open(LIB).then(k => k.match(r).then(m => m || fetch(r).then(res => { if (res.ok) k.put(r, res.clone()); return res; }))));
     return;
   }
   if (u.origin === location.origin || /fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname)) {
@@ -217,4 +295,4 @@ self.addEventListener("fetch", e => {
 `);
 }
 
-module.exports = { VERSION, SITE, T, PAGES, studyData, head, headerTools, cardsCta, writeExtras };
+module.exports = { VERSION, SITE, T, PAGES, studyData, dictData, head, headerTools, cardsCta, writeExtras };
