@@ -3,6 +3,14 @@
   "private": true,
   "version": "1.2.0",
   "description": "Nihongo Setu: Japanese/JLPT learning site in simple Bangla and English",
-  "scripts": { "build": "node gen.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "build": "node gen.js",
+    "furigana": "FURI_COLLECT=1 node gen.js && node tools/furigana.js && node gen.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "kuromoji": "^0.1.2"
+  }
 }

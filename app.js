@@ -209,3 +209,14 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     });
   });
 })();
+
+/* Furigana on/off (N5–N4 reading & listening). Saved per browser. */
+(function(){
+  var root = document.documentElement, KEY = "ns-furi";
+  function set(on){ root.classList.toggle("nofuri", !on); Array.prototype.forEach.call(document.querySelectorAll("[data-furi]"), function(b){ b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e){}
+  set(saved !== "off");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-furi]"), function(b){
+    b.addEventListener("click", function(){ var on = root.classList.contains("nofuri"); set(on); try { localStorage.setItem(KEY, on ? "on" : "off"); } catch(e){} });
+  });
+})();

@@ -619,22 +619,32 @@ function readingLevel(L, lv){
   <p class="pager"><a class="btn2" href="listening-${lv}.html">${esc(t(T.next))}: ${esc(t(T.lisPart))} ${UP(lv)} →</a></p>
 </div></section>`;
 }
+// Furigana for N5–N4 reading & listening. data/furigana.json maps a Japanese string to ruby HTML;
+// it is made by tools/furigana.js (kuromoji). Run "npm run furigana" after changing N5/N4 texts.
+const FURI=(()=>{try{return require("./data/furigana.json")}catch(e){return {}}})();
+const FURI_NEED=new Set();
+function FU(lv, s, html){
+  if(!/^n[45]$/.test(lv)||!s) return html?s:esc(s);
+  if(FURI[s]) return FURI[s];
+  FURI_NEED.add(JSON.stringify([s,!!html])); return html?s:esc(s);
+}
+const furiBtn=(L,lv)=>/^n[45]$/.test(lv)?`<p class="furi-sw"><button type="button" class="btn2 ghost" data-furi aria-pressed="true"><span class="jp" lang="ja"><ruby>振<rt>ふ</rt></ruby>り<ruby>仮<rt>が</rt></ruby><ruby>名<rt>な</rt></ruby></span> ${L==="bn"?"ফুরিগানা দেখান/লুকান":"Show/hide furigana"}</button></p>`:"";
 const SPK={F:"女",F2:"女",M:"男",M2:"男",N:""};
 const RATE={n5:0.85,n4:0.9,n3:0.95,n2:1,n1:1};
 const KANA_NUM=["いち","に","さん","よん"];
 function dlgCard(L, lv, g, i){
   const t=o=>o[L], s=shuf(g.o,0,i*7+lv.charCodeAt(1)*3+11), ask=["kadai","point","tougou"].includes(g.k);
   const audio=[...(g.s?[["N",g.s]]:[]),...g.d.map(x=>[x[0],x[1]]),...(ask||g.k==="gaiyou"?[["N",g.q]]:[]),...(g.ro?s.o.map((x,j)=>["N",KANA_NUM[j]+"。"+x.jp]):[])];
-  const line=x=>`<p><b>${esc(x[2]||SPK[x[0]])}${(x[2]||SPK[x[0]])?"：":""}</b><span class="jp" lang="ja">${esc(x[1])}</span></p>`;
+  const line=x=>`<p><b>${esc(x[2]||SPK[x[0]])}${(x[2]||SPK[x[0]])?"：":""}</b><span class="jp" lang="ja">${FU(lv,x[1])}</span></p>`;
   return `<li class="card dlg" id="l${i+1}">
   <p class="dlg-h"><span class="eyebrow">${String(i+1).padStart(2,"0")}</span><span class="pat tag jp" lang="ja">${RLX.LT[g.k].jp}</span><small>${esc(RLX.LT[g.k][L])}</small></p>
   <p class="qtr">${esc(t(g.qt))}</p>
   <p><button type="button" class="play" data-dlg="${esc(JSON.stringify(audio))}" data-rate="${RATE[lv]}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-stop" d="M7 7h10v10H7z" fill="currentColor"/></svg><span data-on="${esc(L==="bn"?"থামান":"Stop")}" data-off="${esc(t(T.play))}">${esc(t(T.play))}</span></button></p>
-  ${ask||g.k==="gaiyou"?`<h3 class="jp" lang="ja">${esc(g.q)}</h3>`:""}
+  ${ask||g.k==="gaiyou"?`<h3 class="jp" lang="ja">${FU(lv,g.q)}</h3>`:""}
   ${g.ro?`<p class="note heard">${esc(t(T.heardOnly))}</p>`:""}
-  <ol class="opts num" data-a="${s.a}">${s.o.map(x=>`<li><span><span class="jp" lang="ja">${esc(x.jp)}</span><br><small class="qtr">${esc(x[L])}</small></span></li>`).join("")}</ol>
-  <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${s.a+1}. <span class="jp" lang="ja">${esc(s.o[s.a].jp)}</span></b></p><p>${esc(t(g.x))}</p></details>
-  <details class="script"><summary>${esc(t(T.script))}</summary><div class="scr">${g.s?`<p class="scr-n jp" lang="ja">${esc(g.s)}</p>`:""}${g.d.map(line).join("")}${ask||g.k==="gaiyou"?`<p class="scr-n jp" lang="ja">${esc(g.q)}</p>`:""}${g.ro?`<p class="scr-n jp" lang="ja">${s.o.map((x,j)=>`${j+1}. ${esc(x.jp)}`).join("<br>")}</p>`:""}</div></details>
+  <ol class="opts num" data-a="${s.a}">${s.o.map(x=>`<li><span><span class="jp" lang="ja">${FU(lv,x.jp)}</span><br><small class="qtr">${esc(x[L])}</small></span></li>`).join("")}</ol>
+  <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${s.a+1}. <span class="jp" lang="ja">${FU(lv,s.o[s.a].jp)}</span></b></p><p>${esc(t(g.x))}</p></details>
+  <details class="script"><summary>${esc(t(T.script))}</summary><div class="scr">${g.s?`<p class="scr-n jp" lang="ja">${FU(lv,g.s)}</p>`:""}${g.d.map(line).join("")}${ask||g.k==="gaiyou"?`<p class="scr-n jp" lang="ja">${FU(lv,g.q)}</p>`:""}${g.ro?`<p class="scr-n jp" lang="ja">${s.o.map((x,j)=>`${j+1}. ${FU(lv,x.jp)}`).join("<br>")}</p>`:""}</div></details>
 </li>`;
 }
 function listeningLevel(L, lv){
@@ -642,7 +652,7 @@ function listeningLevel(L, lv){
   return `<section class="band"><div class="wrap">
   <p class="eyebrow rl-eb">${esc(t(T.reading))}</p>${rlPick(L,"listening",lv)}${rlTabs(L,"listening",lv)}
   <h1 class="h2">${UP(lv)} · ${esc(t(T.lisPart))} <span class="count">${numL(L,G.length)}</span></h1><p>${esc(t(T.lsP))}</p>
-  <p class="callout soft">${esc(t(T.voiceNote))}</p>
+  <p class="callout soft">${esc(t(T.voiceNote))}</p>${furiBtn(L,lv)}
   ${typeCards(L,RLX.LL[lv],RLX.LT,"listening",lv)}
   <h2 class="rlh">${esc(t(T.dlgT))}</h2>
   <ol class="test dlgs">${G.map((g,i)=>dlgCard(L,lv,g,i)).join("")}</ol>
@@ -658,10 +668,10 @@ function readingPage(L, lv, i){
   <p><a href="reading-${lv}.html">← ${esc(t(T.back))}: ${UP(lv)} ${esc(t(T.readPart))}</a></p>
   <p class="lessonno">${UP(lv)} ${esc(t(T.lesson))} ${i+1} · <span class="jp" lang="ja">${RLX.RT[r.k].jp}</span></p>
   <h1 class="h2">${esc(t(r.t))}</h1>
-  <div class="passage jp" lang="ja">${r.jp}</div>
-  <div class="card q"><div class="lbl">${esc(t(T.question))}</div><h3 class="jp" lang="ja">${esc(jq[0])}</h3><p class="qtr">${esc(t(r.q))}</p>
-  <ol class="opts" type="A" data-a="${s.a}">${s.o.map(o=>`<li><span><span class="jp" lang="ja">${esc(o.jp)}</span><br><small class="qtr">${esc(t(o.tr))}</small></span></li>`).join("")}</ol>
-  <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${"ABC"[s.a]}. <span class="jp">${esc(s.o[s.a].jp)}</span></b></p><p>${esc(t(r.x))}</p></details></div>
+  ${furiBtn(L,lv)}<div class="passage jp" lang="ja">${FU(lv,r.jp,true)}</div>
+  <div class="card q"><div class="lbl">${esc(t(T.question))}</div><h3 class="jp" lang="ja">${FU(lv,jq[0])}</h3><p class="qtr">${esc(t(r.q))}</p>
+  <ol class="opts" type="A" data-a="${s.a}">${s.o.map(o=>`<li><span><span class="jp" lang="ja">${FU(lv,o.jp)}</span><br><small class="qtr">${esc(t(o.tr))}</small></span></li>`).join("")}</ol>
+  <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${"ABC"[s.a]}. <span class="jp">${FU(lv,s.o[s.a].jp)}</span></b></p><p>${esc(t(r.x))}</p></details></div>
   <p>${i+1<n?`<a class="btn2" href="reading-${lv}-${i+2}.html">${esc(t(T.next))}: ${UP(lv)} ${esc(t(T.lesson))} ${i+2} →</a>`:`<a class="btn2" href="listening-${lv}.html">${esc(t(T.next))}: ${esc(t(T.lisPart))} ${UP(lv)} →</a>`}</p>
 </div></section>`;
 }
@@ -773,3 +783,5 @@ function themeCSS(css){
   }
   return out+css.slice(last)+':root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}';
 }
+
+if(process.env.FURI_COLLECT) fs.writeFileSync(path.join(__dirname,"data/.furi-need.json"), JSON.stringify([...FURI_NEED].map(x=>JSON.parse(x)),null,0));
