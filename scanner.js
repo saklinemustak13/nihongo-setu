@@ -1,0 +1,307 @@
+/* Nihongo Setu v1.4: furigana scanner (scanner.html). Photo -> text (Tesseract.js) -> furigana (kuromoji.js)
+   -> word meanings (data/dict.json) -> whole-text translation (MyMemory, only when the user presses the button).
+   Everything except the translation runs in the browser. furi-core.js (window.NSFuri) is prepended at build time. */
+(function(){
+"use strict";
+var box = document.getElementById("nsScan");
+if (!box) return;
+var BN = document.documentElement.lang === "bn";
+var tr = function(bn, en){ return BN ? bn : en; };
+var num = function(n){ return BN ? String(n).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }) : String(n); };
+var F = window.NSFuri;
+function $(s, r){ return (r || box).querySelector(s); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var me = document.currentScript || document.querySelector('script[src$="scanner.js"]');
+var ROOT = me ? me.getAttribute("src").replace(/scanner\.js$/, "") : "";
+
+// Pinned library versions (the service worker keeps these after the first use).
+var LIB = {
+  tess: ["https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js", "sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"],
+  worker: "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js",
+  core: "https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0",
+  kuro: ["https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/build/kuromoji.js", "sha384-LCHxvFGxgpk9Bl+0+OaV6Rf24HQamJPrNHIo6VGkXkVgGWRvl68eqUwCW5PWqfwh"],
+  dict: "https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/"
+};
+var MAX_SIDE = 2000;        // big phone photos are scaled down before OCR
+var TR_BYTES = 480;         // MyMemory: q is at most 500 bytes (UTF-8)
+var TR_MAX = 4500;          // anonymous daily limit is about 5,000 characters
+
+var fileCam = $("#scFile"), fileGal = $("#scFile2"), drop = $("[data-drop]"), fig = $(".sc-prev"), img = $(".sc-prev img");
+var ocrBtn = $("[data-ocr]"), prog = $(".sc-prog"), bar = $(".sc-prog progress"), progT = $("#scProgT");
+var ta = $("#scText"), goBtn = $("[data-go]"), status = $(".sc-status"), out = $(".sc-out");
+var rubyEl = $(".sc-ruby"), wordsEl = $(".sc-words"), playBtn = $(".sc-out button.play");
+var trBtn = $("[data-tr]"), trTo = $(".sc-to"), trBox = $(".sc-tr"), trText = $(".sc-trtext"), gt = $(".sc-gt");
+var canvas = null, imgURL = null, lastHtml = "";
+
+function toast(msg){ // learn.js has the same toast; keep a tiny copy so this file works on its own
+  var t = document.querySelector(".ns-toast");
+  if (!t) { t = document.createElement("div"); t.className = "ns-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove("show"); }, 4000);
+}
+function loadScript(src, sri){
+  return new Promise(function(ok, fail){
+    var s = document.createElement("script");
+    s.src = src; s.async = true; s.crossOrigin = "anonymous"; if (sri) s.integrity = sri;
+    s.onload = ok; s.onerror = function(){ s.remove(); fail(new Error("load " + src)); };
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- 1. photo in: camera, gallery, drag-and-drop, paste ---------- */
+function setImage(file){
+  if (!file || !/^image\//.test(file.type)) { toast(tr("এটা ছবি না। JPG বা PNG ছবি দিন।", "That is not a picture. Use a JPG or PNG image.")); return; }
+  var url = URL.createObjectURL(file), im = new Image();
+  im.onload = function(){
+    var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, MAX_SIDE / Math.max(w, h));
+    canvas = document.createElement("canvas");
+    canvas.width = Math.round(w * k); canvas.height = Math.round(h * k);
+    var c = canvas.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, canvas.width, canvas.height);
+    c.drawImage(im, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    showPreview();
+  };
+  im.onerror = function(){ URL.revokeObjectURL(url); toast(tr("ছবিটা খোলা যায়নি। অন্য ছবি (JPG/PNG) দিয়ে চেষ্টা করুন।", "Could not open this picture. Try another one (JPG/PNG).")); };
+  im.src = url;
+}
+function showPreview(){
+  canvas.toBlob(function(b){
+    if (imgURL) URL.revokeObjectURL(imgURL);
+    imgURL = URL.createObjectURL(b); img.src = imgURL;
+    fig.hidden = false; ocrBtn.disabled = false;
+  }, "image/jpeg", 0.9);
+}
+function rotate(){
+  if (!canvas) return;
+  var c2 = document.createElement("canvas"); c2.width = canvas.height; c2.height = canvas.width;
+  var x = c2.getContext("2d"); x.translate(c2.width, 0); x.rotate(Math.PI / 2); x.drawImage(canvas, 0, 0);
+  canvas = c2; showPreview();
+}
+function clearImage(){
+  canvas = null; if (imgURL) URL.revokeObjectURL(imgURL); imgURL = null;
+  img.removeAttribute("src"); fig.hidden = true; ocrBtn.disabled = true; fileCam.value = ""; fileGal.value = "";
+}
+[fileCam, fileGal].forEach(function(f){ f.addEventListener("change", function(){ if (f.files[0]) setImage(f.files[0]); }); });
+$("[data-rot]").addEventListener("click", rotate);
+$("[data-clear-img]").addEventListener("click", clearImage);
+["dragenter", "dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave", "drop"].forEach(function(ev){ drop.addEventListener(ev, function(){ drop.classList.remove("over"); }); });
+drop.addEventListener("drop", function(e){ e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) setImage(f); });
+document.addEventListener("paste", function(e){
+  var items = (e.clipboardData && e.clipboardData.items) || [];
+  for (var i = 0; i < items.length; i++) if (items[i].kind === "file" && /^image\//.test(items[i].type)) { e.preventDefault(); setImage(items[i].getAsFile()); return; }
+});
+
+/* ---------- 2. OCR (Tesseract.js, loaded only when the user scans) ---------- */
+var worker = null, workerLang = "";
+var STEP = {
+  "loading tesseract core": ["লেখা পড়ার প্রোগ্রাম ডাউনলোড হচ্ছে", "Downloading the text reader"],
+  "initializing tesseract": ["প্রোগ্রাম চালু হচ্ছে", "Starting the text reader"],
+  "loading language traineddata": ["জাপানি ভাষার ডেটা ডাউনলোড হচ্ছে", "Downloading Japanese data"],
+  "loading language traineddata (from cache)": ["জাপানি ভাষার ডেটা (সেভ করা) খোলা হচ্ছে", "Opening saved Japanese data"],
+  "initializing api": ["প্রস্তুত হচ্ছে", "Getting ready"],
+  "recognizing text": ["ছবি থেকে লেখা পড়া হচ্ছে", "Reading the text in the picture"]
+};
+function progress(label, p){
+  prog.hidden = false;
+  if (p == null) bar.removeAttribute("value"); else bar.value = Math.round(p * 100);
+  progT.textContent = label + (p == null ? "…" : " " + num(Math.round(p * 100)) + "%");
+}
+function onLog(m){
+  if (!m || !m.status) return;
+  var s = STEP[m.status]; progress(s ? tr(s[0], s[1]) : m.status, typeof m.progress === "number" ? m.progress : null);
+}
+function getWorker(lang){
+  if (worker && workerLang === lang) return Promise.resolve(worker);
+  var old = worker; worker = null; workerLang = "";
+  return Promise.resolve(old && old.terminate()).catch(function(){})
+    .then(function(){ progress(tr("লেখা পড়ার প্রোগ্রাম ডাউনলোড হচ্ছে", "Downloading the text reader"), null); return window.Tesseract || loadScript(LIB.tess[0], LIB.tess[1]); })
+    .then(function(){ return window.Tesseract.createWorker(lang, 1, { workerPath: LIB.worker, corePath: LIB.core, logger: onLog }); })
+    .then(function(w){
+      // vertical text: one block of vertical lines; horizontal: automatic page layout
+      return w.setParameters({ tessedit_pageseg_mode: lang === "jpn_vert" ? "5" : "3", preserve_interword_spaces: "1" }).then(function(){ worker = w; workerLang = lang; return w; });
+    });
+}
+var JP = "[\\u3000-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff\\uff01-\\uff9f々〆ー]";
+var GAP_JJ = new RegExp("(" + JP + ")[ \\t\\u3000]+(?=" + JP + ")", "g");
+var GAP_JD = new RegExp("(" + JP + ")[ \\t]+(?=[0-9])", "g"), GAP_DJ = new RegExp("([0-9])[ \\t]+(?=" + JP + ")", "g");
+function cleanOCR(s){ // Tesseract puts spaces between Japanese characters; remove them, keep line breaks
+  return String(s).replace(/\r/g, "").split("\n").map(function(l){
+    var p; do { p = l; l = l.replace(GAP_JJ, "$1").replace(GAP_JD, "$1").replace(GAP_DJ, "$1"); } while (l !== p);
+    return l.trim();
+  }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+var busy = false;
+ocrBtn.addEventListener("click", function(){
+  if (!canvas || busy) return;
+  busy = true; ocrBtn.disabled = true;
+  var lang = (box.querySelector('input[name="scdir"]:checked') || {}).value === "v" ? "jpn_vert" : "jpn";
+  getWorker(lang).then(function(w){ return w.recognize(canvas); }).then(function(res){
+    var text = cleanOCR(res.data.text || "");
+    progress(tr("শেষ", "Done"), 1);
+    if (!text) { progT.textContent = tr("ছবিতে কোনো লেখা পাওয়া যায়নি। আরও কাছ থেকে, সোজা করে, ভালো আলোতে ছবি তুলুন, অথবা লেখার দিক বদলে দেখুন।", "No text found in the picture. Take it closer, straight and in good light, or try the other text direction."); return; }
+    ta.value = text;
+    progT.textContent = tr("লেখা পাওয়া গেছে (" + num(text.length) + " অক্ষর)। নিচে ভুল থাকলে ঠিক করে নিন।", "Text found (" + text.length + " characters). Fix any mistakes below.");
+    updateGT(); analyze();
+  }).catch(function(err){
+    if (worker) { try { worker.terminate(); } catch(e){} worker = null; workerLang = ""; }
+    progress(tr("স্ক্যান করা যায়নি", "Could not scan"), 0);
+    progT.textContent = tr("স্ক্যান করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। (প্রথমবার প্রোগ্রাম ডাউনলোড করতে ইন্টারনেট লাগে।)", "Could not scan. Check the internet connection and try again. (The first scan needs internet to download the program.)");
+    if (window.console) console.warn("scanner OCR:", err);
+  }).then(function(){ busy = false; ocrBtn.disabled = !canvas; });
+});
+
+/* ---------- 3. furigana (kuromoji.js) ---------- */
+var tkP = null, dictP = null, D = null, byReading = null;
+function getTokenizer(){
+  if (!tkP) tkP = (window.kuromoji ? Promise.resolve() : loadScript(LIB.kuro[0], LIB.kuro[1])).then(function(){
+    return new Promise(function(ok, fail){ window.kuromoji.builder({ dicPath: LIB.dict }).build(function(err, tk){ if (err) fail(err); else ok(tk); }); });
+  });
+  tkP.catch(function(){ tkP = null; });
+  return tkP;
+}
+function getDict(){
+  if (!dictP) dictP = fetch(ROOT + "data/dict.json").then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(d){ D = d; return d; });
+  dictP.catch(function(){ dictP = null; });
+  return dictP;
+}
+var toAscii = function(s){ return s.replace(/[０-９]/g, function(d){ return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); }); };
+var analyzing = false;
+function analyze(){
+  var text = ta.value.trim();
+  if (!text) { status.textContent = tr("আগে জাপানি লেখা দিন (ছবি স্ক্যান করুন বা লেখা পেস্ট করুন)।", "Add Japanese text first (scan a photo or paste text)."); ta.focus(); return; }
+  if (!/[぀-ヿ㐀-鿿々]/.test(text)) { status.textContent = tr("এই লেখায় জাপানি অক্ষর পাওয়া যায়নি।", "No Japanese characters found in this text."); return; }
+  if (analyzing) return;
+  analyzing = true; goBtn.disabled = true;
+  var slow = setTimeout(function(){ status.textContent = tr("প্রথমবার জাপানি অভিধান (প্রায় ১৮ MB) ডাউনলোড হচ্ছে, একটু অপেক্ষা করুন…", "Downloading the Japanese dictionary the first time (about 18 MB), please wait…"); }, 800);
+  status.textContent = tr("অভিধান খোলা হচ্ছে…", "Opening the dictionary…");
+  Promise.all([getTokenizer(), getDict()]).then(function(r){
+    var tk = r[0], lines = toAscii(text).split("\n"), all = [];
+    var html = lines.map(function(line){ var t = tk.tokenize(line); all = all.concat(t); return F.tokensToHtml(t); }).join("<br>");
+    lastHtml = html; rubyEl.innerHTML = html;
+    playBtn.dataset.dlg = JSON.stringify(lines.filter(function(l){ return l.trim(); }).map(function(l){ return ["N", l]; }));
+    var W = wordList(all, tk);
+    wordsEl.innerHTML = W.length ? W.map(wordRow).join("") : '<li class="note">' + tr("আলাদা করে দেখানোর মতো শব্দ পাওয়া যায়নি।", "No words to list.") + "</li>";
+    out.hidden = false;
+    var known = W.filter(function(w){ return w.e; }).length;
+    status.textContent = tr("হয়েছে। " + num(W.length) + "টা শব্দ, তার মধ্যে " + num(known) + "টা এই সাইটের শব্দতালিকায় আছে।", "Done. " + W.length + " words, " + known + " of them in this site's word lists.");
+    $("#sc3").scrollIntoView({ behavior: "smooth", block: "start" });
+  }).catch(function(err){
+    status.textContent = tr("অভিধান লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", "Could not load the dictionary. Check the internet connection and try again.");
+    if (window.console) console.warn("scanner furigana:", err);
+  }).then(function(){ clearTimeout(slow); analyzing = false; goBtn.disabled = false; });
+}
+goBtn.addEventListener("click", analyze);
+$("[data-clear-text]").addEventListener("click", function(){ ta.value = ""; out.hidden = true; status.textContent = ""; trBox.hidden = true; updateGT(); ta.focus(); });
+function plainFuri(html){
+  var d = document.createElement("textarea");
+  d.innerHTML = html.replace(/<ruby>(.*?)<rt>(.*?)<\/rt><\/ruby>/g, "$1（$2）").replace(/<br>/g, "\n").replace(/<[^>]+>/g, "");
+  return d.value;
+}
+$("[data-copy]").addEventListener("click", function(){
+  var s = plainFuri(lastHtml);
+  var done = function(){ toast(tr("কপি হয়েছে", "Copied")); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, fallback); else fallback();
+  function fallback(){ var t = document.createElement("textarea"); t.value = s; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch(e){} t.remove(); }
+});
+
+/* ---------- 4. word meanings from the site's own N5–N1 lists ---------- */
+var CONTENT = /^(名詞|動詞|形容詞|副詞|連体詞|接続詞|感動詞|接頭詞)$/;
+var POS = { "名詞": ["বিশেষ্য", "noun"], "動詞": ["ক্রিয়া", "verb"], "形容詞": ["বিশেষণ", "adjective"], "副詞": ["ক্রিয়া-বিশেষণ", "adverb"], "連体詞": ["বিশেষণ", "pre-noun"], "接続詞": ["সংযোজক", "conjunction"], "感動詞": ["আবেগসূচক", "interjection"], "接頭詞": ["উপসর্গ", "prefix"] };
+function readingIndex(){
+  if (byReading) return byReading;
+  byReading = {};
+  Object.keys(D.w).forEach(function(w){ var r = D.w[w][0]; (byReading[r] = byReading[r] || []).push(w); });
+  return byReading;
+}
+function readOf(tk, s){ return F.hira(tk.tokenize(s).map(function(t){ return t.reading || t.surface_form; }).join("")); }
+function wordList(T, tk){
+  var out = [], seen = {};
+  for (var i = 0; i < T.length; i++){
+    // a word the tokenizer cut in two or more pieces (一人暮らし = 一人 + 暮らし): longest match in the word lists
+    var hit = null;
+    for (var n = Math.min(4, T.length - i); n >= 2 && !hit; n--){
+      var s = ""; for (var k = 0; k < n; k++) s += T[i + k].surface_form;
+      if (D.w[s] && (F.KANJI.test(s) || s.length >= 3)) hit = [s, n];
+    }
+    if (hit){ if (!seen[hit[0]]) { seen[hit[0]] = 1; out.push({ w: hit[0], e: D.w[hit[0]], pos: T[i].pos }); } i += hit[1] - 1; continue; }
+    var t = T[i];
+    if (!CONTENT.test(t.pos) || t.pos_detail_1 === "数" || t.pos_detail_1 === "非自立") continue;
+    var base = t.basic_form && t.basic_form !== "*" ? t.basic_form : t.surface_form, e = D.w[base] || D.w[t.surface_form], alt = "";
+    if (!e && !F.KANJI.test(base)) { var c = readingIndex()[F.hira(base)]; if (c && c.length === 1) { alt = c[0]; e = D.w[alt]; } }
+    if (!e && (t.pos_detail_1 === "接尾" || (!F.KANJI.test(base) && base.length < 2) || !/[぀-ヿ㐀-鿿々]/.test(base))) continue;
+    if (seen[base]) continue; seen[base] = 1;
+    out.push({ w: base, e: e, alt: alt, pos: t.pos, r: e ? "" : (base === t.surface_form && t.reading ? F.hira(t.reading) : readOf(tk, base)) });
+  }
+  return out;
+}
+var SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function wordRow(x){
+  var e = x.e, reading = e ? e[0] : x.r, p = POS[x.pos];
+  var head = '<span class="sc-ww jp" lang="ja">' + (e ? '<a href="search.html?q=' + encodeURIComponent(x.alt || x.w) + '">' + esc(x.w) + "</a>" : esc(x.w)) + "</span>" +
+    (reading && reading !== x.w ? ' <span class="sc-kana jp" lang="ja">' + esc(reading) + "</span>" : "") +
+    (x.alt ? ' <span class="note jp" lang="ja">= ' + esc(x.alt) + "</span>" : "");
+  var tags = (e ? '<span class="nsx-lv-tag">N' + (5 - e[3]) + "</span>" : '<span class="sc-miss">' + tr("অভিধানে নেই", "Not in the word lists") + "</span>") +
+    (p ? '<span class="nsx-t">' + tr(p[0], p[1]) + "</span>" : "");
+  var mean;
+  if (e) mean = BN ? "<b>" + esc(e[2] || e[1]) + "</b>" + (e[1] ? ' <span class="note">' + esc(e[1]) + "</span>" : "") : "<b>" + esc(e[1] || e[2]) + "</b>" + (e[2] ? ' <span class="note">' + esc(e[2]) + "</span>" : "");
+  else { // not in the lists: show what each kanji means, when the site has it
+    var ks = (x.w.match(/[㐀-鿿々]/g) || []).filter(function(k){ return D.k[k]; });
+    mean = ks.length ? '<span class="note">' + tr("কানজির অর্থ: ", "Kanji: ") + ks.map(function(k){ var q = D.k[k]; return '<span class="jp" lang="ja">' + esc(k) + "</span> = " + esc(BN ? (q[3] || q[2]) : (q[2] || q[3])); }).join(" · ") + "</span>" : "";
+  }
+  return '<li class="sc-w"><div class="sc-wh">' + head + '<button type="button" class="say sm" data-say="' + esc(reading || x.w) + '" aria-label="' + esc(tr("শুনুন", "Listen") + ": " + x.w) + '" title="' + esc(tr("শুনুন", "Listen")) + '">' + SAY + "</button></div>" +
+    '<div class="sc-wt">' + tags + "</div>" + (mean ? '<div class="sc-wm">' + mean + "</div>" : "") + "</li>";
+}
+
+/* ---------- 5. whole-text translation (MyMemory, only on button press) ---------- */
+var enc = window.TextEncoder ? new TextEncoder() : null;
+var bytes = function(s){ return enc ? enc.encode(s).length : unescape(encodeURIComponent(s)).length; };
+function chunks(text){
+  var parts = text.match(/[^。！？!?\n]+[。！？!?]*\n*|\n+/g) || [text], out = [], cur = "";
+  parts.forEach(function(p){
+    if (bytes(cur + p) <= TR_BYTES) { cur += p; return; }
+    if (cur) out.push(cur); cur = "";
+    while (bytes(p) > TR_BYTES) { var n = p.length; while (bytes(p.slice(0, n)) > TR_BYTES) n = Math.floor(n * 0.8); out.push(p.slice(0, n)); p = p.slice(n); }
+    cur = p;
+  });
+  if (cur.trim()) out.push(cur);
+  return out.filter(function(c){ return c.trim(); });
+}
+function decode(s){ var d = document.createElement("textarea"); d.innerHTML = s; return d.value; }
+function trOne(q, to){
+  return fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(q.trim()) + "&langpair=ja|" + to, { credentials: "omit", referrerPolicy: "no-referrer" })
+    .then(function(r){ if (r.status === 429) { var e = new Error("quota"); e.quota = true; throw e; } if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(j){
+      var t = j && j.responseData && j.responseData.translatedText, st = String(j && j.responseStatus);
+      if (st === "429" || /QUOTA|ALL AVAILABLE FREE|MYMEMORY WARNING/i.test((j && j.responseDetails) + " " + t)) { var e = new Error("quota"); e.quota = true; throw e; }
+      if (st !== "200" || !t) throw new Error("status " + st);
+      return decode(t) + (/\n\s*$/.test(q) ? "\n" : " ");
+    });
+}
+function updateGT(){
+  var to = trTo.value, t = ta.value.trim().slice(0, 1800);
+  gt.href = "https://translate.google.com/?sl=ja&tl=" + to + (t ? "&text=" + encodeURIComponent(t) : "") + "&op=translate";
+}
+ta.addEventListener("input", updateGT); trTo.addEventListener("change", updateGT); updateGT();
+trBtn.addEventListener("click", function(){
+  var text = ta.value.trim();
+  if (!text) { status.textContent = tr("আগে জাপানি লেখা দিন।", "Add Japanese text first."); ta.focus(); return; }
+  var cut = text.length > TR_MAX; if (cut) text = text.slice(0, TR_MAX);
+  var to = trTo.value, list = chunks(text), res = [], i = 0;
+  trBtn.disabled = true; trBox.hidden = false; trBox.classList.remove("err");
+  trText.textContent = tr("অনুবাদ হচ্ছে…", "Translating…");
+  (function next(){
+    if (i >= list.length) return Promise.resolve();
+    return trOne(list[i], to).then(function(t){ res.push(t); i++; if (list.length > 1) trText.textContent = tr("অনুবাদ হচ্ছে… ", "Translating… ") + num(i) + "/" + num(list.length); return next(); });
+  })().then(function(){
+    trText.textContent = res.join("").trim() + (cut ? "\n\n" + tr("(লেখা অনেক লম্বা, তাই প্রথম " + num(TR_MAX) + " অক্ষর অনুবাদ করা হয়েছে।)", "(The text is long, so only the first " + TR_MAX + " characters were translated.)") : "");
+  }).catch(function(err){
+    trBox.classList.add("err");
+    var part = res.length ? res.join("").trim() + "\n\n" : "";
+    trText.textContent = part + (err && err.quota
+      ? tr("আজকের ফ্রি অনুবাদের সীমা শেষ হয়ে গেছে। কাল আবার চেষ্টা করুন, অথবা নিচের “Google Translate-এ খুলুন” বোতাম চাপুন।", "Today's free translation limit is used up. Try again tomorrow, or press “Open in Google Translate”.")
+      : tr("অনুবাদ করা যায়নি (ইন্টারনেট বা অনুবাদ সার্ভিসে সমস্যা)। একটু পরে আবার চেষ্টা করুন, অথবা “Google Translate-এ খুলুন” চাপুন।", "Could not translate (internet or translation service problem). Try again later, or press “Open in Google Translate”."));
+    if (window.console) console.warn("scanner translate:", err);
+  }).then(function(){ trBtn.disabled = false; });
+});
+})();

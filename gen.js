@@ -256,7 +256,7 @@ function menuGroups(L){
     levels:{label:t(T.levels), html:`<div class="mgrid g5">${LEVELS.map(lvCol).join("")}</div>`},
     reading:{label:t(T.reading), html:`<div class="mgrid g5">${LEVELS.map(lv=>`<div class="mcol"><span class="mh">${UP(lv)}</span><a href="reading-${lv}.html">${bn?"রিডিং":"Reading"}</a><a href="listening-${lv}.html">${bn?"লিসেনিং":"Listening"}</a></div>`).join("")}</div>`},
     exams:{label:t(T.exams), html:`<div class="mgrid g2"><div class="mcol"><a class="mh" href="exams.html">${bn?"পরীক্ষার তথ্য":"Exam guide"}</a>${["JLPT","NAT-TEST","JFT-Basic","EJU","BJT","JPT","TOEIC"].map(x=>`<a href="exams.html#${x.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${x}</a>`).join("")}</div><div class="mcol"><a class="mh" href="jlpt-tests.html">${bn?"JLPT মক টেস্ট":"JLPT mock tests"}</a>${LEVELS.map(lv=>`<a href="jlpt-tests.html#lv-${lv}">${UP(lv)} · ${bn?"৫টা টেস্ট":"5 tests"}</a>`).join("")}</div></div>`},
-    about:{label:t(T.about), html:`<div class="mgrid g2"><div class="mcol"><a href="about.html">${esc(t(T.about))}</a><a href="motivation.html">${esc(t(T.motivation))}</a><a href="help.html">${esc(t(T.help))}</a></div><div class="mcol"><a href="search.html">${bn?"সার্চ":"Search"}</a><a href="flashcards.html">${bn?"ফ্ল্যাশকার্ড":"Flashcards"}</a><a href="progress.html">${bn?"অগ্রগতি":"Progress"}</a></div></div>`}
+    about:{label:t(T.about), html:`<div class="mgrid g2"><div class="mcol"><a href="about.html">${esc(t(T.about))}</a><a href="motivation.html">${esc(t(T.motivation))}</a><a href="help.html">${esc(t(T.help))}</a></div><div class="mcol"><a href="search.html">${bn?"সার্চ":"Search"}</a><a href="scanner.html">${bn?"ফুরিগানা স্ক্যানার":"Furigana scanner"}</a><a href="flashcards.html">${bn?"ফ্ল্যাশকার্ড":"Flashcards"}</a><a href="progress.html">${bn?"অগ্রগতি":"Progress"}</a></div></div>`}
   };
 }
 function shell(L, key, file, ptitle, body){
@@ -845,10 +845,13 @@ fs.writeFileSync(path.join(OUT,"style.css"), themeCSS(fs.readFileSync(path.join(
 fs.writeFileSync(path.join(OUT,"app.js"), "window.NSQ="+JSON.stringify(MQ.quotes)+";\n"+fs.readFileSync(path.join(__dirname,"app.js"),"utf8"));
 fs.mkdirSync(path.join(OUT,"images"),{recursive:true});fs.copyFileSync(path.join(__dirname,"site_assets/sakline.jpg"), path.join(OUT,"images/sakline.jpg"));
 fs.copyFileSync(path.join(__dirname,"learn.js"), path.join(OUT,"learn.js"));
+// v1.4 furigana scanner: shared furigana rules (furi-core.js) + the page's own code
+fs.writeFileSync(path.join(OUT,"scanner.js"), fs.readFileSync(path.join(__dirname,"furi-core.js"),"utf8")+"\n"+fs.readFileSync(path.join(__dirname,"scanner.js"),"utf8"));
 { // v1.1 extras: study data for search/flashcards, sitemap, manifest, service worker
   const pages = [];
   for (const lv of Object.keys(LS)) LS[lv].list.forEach((l,i)=>pages.push([`${UP(lv)} · ${T.lessonW.en} ${i+LS[lv].start}: ${l.t.en}`,`${UP(lv)} · ${T.lessonW.bn} ${i+LS[lv].start}: ${l.t.bn}`,`${lv}-lesson-${i+LS[lv].start}.html`]));
   for (const lv of LEVELS){ pages.push([`${UP(lv)} · Reading: question types & passages`,`${UP(lv)} · পড়া: প্রশ্নের ধরন ও অনুশীলন`,`reading-${lv}.html`]); pages.push([`${UP(lv)} · Listening practice`,`${UP(lv)} · লিসেনিং অনুশীলন`,`listening-${lv}.html`]); }
+  pages.push(["Furigana scanner: photo → furigana + meaning (OCR, translate)","ফুরিগানা স্ক্যানার: ছবি থেকে ফুরিগানা ও বাংলা অর্থ (OCR, অনুবাদ)","scanner.html"]);
   for (const lv of LEVELS) D[lv].reading.forEach((r,i)=>pages.push([`${UP(lv)} · ${r.t.en}`,`${UP(lv)} · ${r.t.bn||r.t.en}`,`reading-${lv}-${i+1}.html`]));
   FX.writeExtras(OUT, PAGESET.map(p=>p[1]), FX.studyData(D, SPLITV, pages), ["og.png","icon-192.png","icon-512.png","apple-touch-icon.png"]);
 }
