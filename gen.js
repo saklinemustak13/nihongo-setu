@@ -140,6 +140,10 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
     D[lv].grammarGroups=require("./data/"+lv+"grammar.js");
     D[lv].grammar=D[lv].grammarGroups.flatMap(g=>g.items);
   }
+  // Optional bigger data sets: data/<lv>kanji.js (array of [kanji, on, kun, en, bn, example]) replaces the short list;
+  // data/n4vocab.js (array of {topic:{en,bn}, words:[[word, reading, bn, en, example, example-bn]]}) gives N4 categorized vocab.
+  for(const lv of LEVELS){ const f=path.join(__dirname,"data",lv+"kanji.js"); if(fs.existsSync(f)) D[lv].kanji=require(f); }
+  if(fs.existsSync(path.join(__dirname,"data","n4vocab.js"))){ D.n4.vocabGroups=require("./data/n4vocab.js"); D.n4.vocab=D.n4.vocabGroups.flatMap(g=>g.words); }
 }
 Object.assign(T,{
   levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading & Listening",bn:"রিডিং ও লিসেনিং"},about:{en:"About",bn:"আমার কথা"},
@@ -560,7 +564,7 @@ function hub(L, lv){
   ${lv==="n5"?`<h2 style="margin-top:34px">${esc(t(T.tipsT))}</h2><ol class="steps">${X.tips.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ol>`:""}
 </div></section>`;
 }
-const SPLITV=new Set(process.env.NOSPLIT?[]:["n3","n2","n1"]);
+const SPLITV=new Set(process.env.NOSPLIT?[]:["n4","n3","n2","n1"]);
 function vcard(L,v){const t=o=>o[L];return v.length>=6?`<article class="card vx"><p class="vw"><span class="word jp" lang="ja">${v[0]}</span>${v[0]===v[1]?"":`<span class="kana jp" lang="ja">${v[1]}</span>`}</p><p class="mean"><b>${esc(L==="en"?v[3]:v[2])}</b><br><span>${esc(L==="en"?v[2]:v[3])}</span></p><p class="vex"><span class="jp" lang="ja">${v[4]}</span><br><span class="vexbn">${esc(v[5])}</span></p>${v[6]?`<p class="vsim"><span>${L==="bn"?"কাছাকাছি":"Similar"}</span>${esc(v[6])}</p>`:""}</article>`:`<article class="card"><p class="vw"><span class="word jp" lang="ja">${v[0]}</span><span class="kana jp" lang="ja">${v[1]}</span></p><p class="mean"><span>${esc(t(T.meanW))}</span><br><b>${esc(L==="en"?v[2]:v[3])}</b>${L==="bn"?`<br><span>${esc(v[2])}</span>`:""}</p></article>`;}
 function lvVocab(L, lv){
   const t=o=>o[L], d=D[lv];
