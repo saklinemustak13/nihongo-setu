@@ -23,7 +23,7 @@ const T = {
   meanW:{en:"Meaning",bn:"অর্থ"},exL:{en:"Example",bn:"উদাহরণ"},
   gExp:{en:"Explanation",bn:"সহজ ব্যাখ্যা"},gEx:{en:"Example",bn:"উদাহরণ"},gMis:{en:"Common mistake",bn:"সাধারণ ভুল"},gPr:{en:"Practice",bn:"অনুশীলন"},
   lis:{en:"Listening",bn:"শোনা"},rea:{en:"Reading",bn:"পড়া"},official:{en:"Official website",bn:"Official website"},
-  foot:{en:"Nihongo Setu · Exam information checked November 2026. Dates, fees and rules can change, so always confirm on the official websites.",bn:"নিহোঙ্গো সেতু · পরীক্ষার তথ্য নভেম্বর ২০২৬-এ মিলিয়ে দেখা। তারিখ, ফি আর নিয়ম বদলাতে পারে, তাই সবসময় official website-এ মিলিয়ে নিন।"}
+  foot:{en:"Nihongo Setu · Exam information checked December 2026. Dates, fees and rules can change, so always confirm on the official websites.",bn:"নিহোঙ্গো সেতু · পরীক্ষার তথ্য ডিসেম্বর ২০২৬-এ মিলিয়ে দেখা। তারিখ, ফি আর নিয়ম বদলাতে পারে, তাই সবসময় official website-এ মিলিয়ে নিন।"}
 };
 const STEPS=[{en:"Choose English or বাংলা at the top.",bn:"উপরে English বা বাংলা বেছে নিন।"},{en:"Learn a few new words every day.",bn:"প্রতিদিন কয়েকটা নতুন শব্দ শিখুন।"},{en:"Read one grammar point, then answer its questions.",bn:"একটা Grammar পড়ুন, তারপর প্রশ্নগুলোর উত্তর দিন।"},{en:"Practice listening and reading.",bn:"শোনা আর পড়া অনুশীলন করুন।"},{en:"Pick your exam and plan your date.",bn:"কোন পরীক্ষা দেবেন ঠিক করুন, তারিখ ঠিক করুন।"}];
 const WHO=[{en:"Bangladeshi students who want to study in Japan",bn:"যারা জাপানে পড়তে যেতে চান"},{en:"Japanese language school students",bn:"জাপানি ভাষা স্কুলের ছাত্রছাত্রী"},{en:"Students preparing for JLPT N5–N1",bn:"যারা JLPT N5–N1 দেবেন"},{en:"People preparing to work in Japan or for SSW",bn:"যারা জাপানে চাকরি বা SSW-এর জন্য তৈরি হচ্ছেন"},{en:"Complete beginners. No Japanese needed to start.",bn:"একদম নতুনরা। শুরু করতে কোনো জাপানি জানা লাগবে না।"},{en:"International students already living in Japan",bn:"যারা এখন জাপানে থাকেন"}];
@@ -55,43 +55,43 @@ const P=[
 {t:"rea",i:{en:"Read this notice from an apartment. When do you put out burnable trash?",bn:"বাসার নোটিশটা পড়ুন। পোড়ানো যায় এমন ময়লা কবে ফেলবেন?"},jp:"ごみの日：燃えるごみは月曜日と木曜日です。朝8時までに出してください。",tr:"ごみの ひ：もえるごみは げつようびと もくようびです。あさ 8じまでに だしてください。",o:[{en:"Monday and Thursday, before 8 a.m.",bn:"সোমবার আর বৃহস্পতিবার, সকাল ৮টার আগে"},{en:"Every day",bn:"প্রতিদিন"},{en:"Monday and Thursday, after 8 p.m.",bn:"সোমবার আর বৃহস্পতিবার, রাত ৮টার পরে"}],a:0,x:{en:"月曜日 = Monday, 木曜日 = Thursday. 8時までに = by 8 o'clock.",bn:"月曜日 = সোমবার, 木曜日 = বৃহস্পতিবার। 8時までに মানে “৮টার আগে”।"}}];
 const QH={what:{en:"What is this exam?",bn:"এই পরীক্ষা কী?"},why:{en:"Why take it?",bn:"কেন এই পরীক্ষা দিতে হয়?"},who:{en:"Who can take it?",bn:"কারা দিতে পারে?"},use:{en:"What is the certificate used for?",bn:"কোন কাজে এই certificate লাগে?"},hard:{en:"How hard is it?",bn:"পরীক্ষা কতটা কঠিন?"},parts:{en:"What are the sections?",bn:"পরীক্ষার কোন কোন অংশ থাকে?"},reg:{en:"How to register",bn:"কীভাবে registration করবেন?"},where:{en:"Where and when (Bangladesh / Japan)",bn:"কোথায় ও কখন (বাংলাদেশ / জাপান)"}};
 const E=[
-{n:"JLPT",s:"Japanese-Language Proficiency Test",l:[["jlpt.jp","https://www.jlpt.jp/e/"]],d:{
+{n:"JLPT",s:"Japanese-Language Proficiency Test",l:[["jlpt.jp","https://www.jlpt.jp/e/"],["JEES (Japan)","https://info.jees-jlpt.jp/"],["JUAAB (Bangladesh)","https://juaabjlpt-bd.org/"]],d:{
 what:{en:"The best-known Japanese test in the world. It checks how well you read and listen. Levels go from N5 (easiest) to N1 (hardest). Run by the Japan Foundation and JEES.",bn:"জাপানি ভাষার সবচেয়ে পরিচিত পরীক্ষা। আপনি কতটা পড়ে আর শুনে বোঝেন, সেটা দেখে। লেভেল N5 (সবচেয়ে সহজ) থেকে N1 (সবচেয়ে কঠিন)। Japan Foundation আর JEES এই পরীক্ষা নেয়।"},
 why:{en:"Schools, companies and immigration in Japan know this certificate best.",bn:"জাপানের স্কুল, কোম্পানি আর immigration এই certificate সবচেয়ে বেশি চেনে।"},
 who:{en:"Anyone whose first language is not Japanese.",bn:"যাদের মাতৃভাষা জাপানি না, সবাই।"},
 use:{en:"Language school admission (N5 or higher), university, jobs, and SSW (N4 or higher meets the Japanese rule).",bn:"ভাষা স্কুলে ভর্তি (N5 বা বেশি), university, চাকরি, আর SSW (N4 বা বেশি হলে ভাষার শর্ত পূরণ হয়)।"},
-hard:{en:"N5 is fine for beginners after a few months. N3 is middle level. N1 is hard even for students living in Japan. You must pass the total score and a minimum in each section.",bn:"কয়েক মাস পড়লে N5 পারা যায়। N3 মাঝামাঝি। N1 জাপানে থাকা ছাত্রদের জন্যও কঠিন। মোট নম্বর আর প্রতিটা অংশে নির্দিষ্ট নম্বর, দুটোই পেতে হবে।"},
-parts:{en:"N5–N4: Vocabulary · Grammar & Reading · Listening. N3–N1: Language knowledge & Reading · Listening. Multiple choice on paper.",bn:"N5–N4: শব্দ · Grammar ও পড়া · শোনা। N3–N1: ভাষার জ্ঞান ও পড়া · শোনা। কাগজে MCQ পরীক্ষা।"},
-reg:{en:"Bangladesh: apply through JUAAB, which runs the JLPT in Dhaka with the Japan Foundation and the Embassy of Japan. Japan: apply online on the official JLPT site during the registration period.",bn:"বাংলাদেশে: JUAAB-এর মাধ্যমে আবেদন করুন। তারা Japan Foundation আর জাপান দূতাবাসের সাথে ঢাকায় JLPT নেয়। জাপানে: registration-এর সময় official JLPT site-এ online-এ আবেদন করুন।"},
-where:{en:"Twice a year, in July and December. Bangladesh: Dhaka (JUAAB, 28 Indira Road, Farmgate, 02-914-5288). Japan: many cities.",bn:"বছরে দুইবার, জুলাই আর ডিসেম্বরে। বাংলাদেশে: ঢাকা (JUAAB, ২৮ ইন্দিরা রোড, ফার্মগেট, 02-914-5288)। জাপানে: অনেক শহরে।"}}},
-{n:"NAT-TEST",s:"Japanese Language NAT-TEST",l:[["nat-test.com","https://www.nat-test.com/en/"]],d:{
+hard:{en:"N5 is fine for beginners after a few months. N3 is middle level. N1 is hard even for students living in Japan. Every level is out of 180. Pass marks (total): N1 100, N2 90, N3 95, N4 90, N5 80, and you also need the minimum in every section (19, or 38 for the N4/N5 language knowledge + reading section).",bn:"কয়েক মাস পড়লে N5 পারা যায়। N3 মাঝামাঝি। N1 জাপানে থাকা ছাত্রদের জন্যও কঠিন। সব লেভেলে মোট ১৮০ নম্বর। পাস নম্বর (মোট): N1 ১০০, N2 ৯০, N3 ৯৫, N4 ৯০, N5 ৮০। সাথে প্রতিটা অংশে ন্যূনতম নম্বরও লাগবে (১৯; N4/N5-এর ভাষাজ্ঞান + রিডিং অংশে ৩৮)।"},
+parts:{en:"N5–N3 have three test sections: Vocabulary · Grammar & Reading · Listening (N5: 20 + 40 + 30 min, N4: 25 + 55 + 35, N3: 30 + 70 + 40). N2 and N1 have two: Language knowledge & Reading · Listening (N2: 105 + 50 min, N1: 110 + 55). Multiple choice on paper.",bn:"N5–N3-এ তিনটা অংশ: শব্দ · Grammar ও রিডিং · লিসেনিং (N5: ২০ + ৪০ + ৩০ মিনিট, N4: ২৫ + ৫৫ + ৩৫, N3: ৩০ + ৭০ + ৪০)। N2 আর N1-এ দুইটা: ভাষাজ্ঞান ও রিডিং · লিসেনিং (N2: ১০৫ + ৫০ মিনিট, N1: ১১০ + ৫৫)। কাগজে MCQ পরীক্ষা।"},
+reg:{en:"Bangladesh: register online on JUAAB's JLPT site (juaabjlpt-bd.org). JUAAB has run the JLPT in Dhaka for the Japan Foundation since 2000. Fee for December 2026: 4,356 taka. Japan: register on MyJLPT (JEES website). Fee: ¥7,500. For the July 2026 test, applications were open from March 17 to April 7, 2026, so expect a short window about three months before the test.",bn:"বাংলাদেশে: JUAAB-এর JLPT site-এ (juaabjlpt-bd.org) online-এ registration করুন। JUAAB ২০০০ সাল থেকে Japan Foundation-এর হয়ে ঢাকায় JLPT নেয়। ডিসেম্বর ২০২৬-এর ফি: ৪,৩৫৬ টাকা। জাপানে: MyJLPT-তে (JEES-এর website) আবেদন। ফি ৭,৫০০ ইয়েন। জুলাই ২০২৬-এর পরীক্ষার আবেদন ছিল ১৭ মার্চ থেকে ৭ এপ্রিল ২০২৬, মানে পরীক্ষার প্রায় তিন মাস আগে অল্প কয়েক সপ্তাহ সময় থাকে।"},
+where:{en:"Twice a year, on a Sunday in early July and early December (2026: July 5 and December 6). 2027 dates are not announced yet: check the official site. Bangladesh: Dhaka (JUAAB, 28 Indira Road, Farmgate; phone 01734-054572 or 01749-762539); the exam hall is sent by email. Check JUAAB's site for which months are held in Dhaka. Japan: many cities. Results of the December test come in late February.",bn:"বছরে দুইবার, জুলাই আর ডিসেম্বরের শুরুর দিকে রবিবারে (২০২৬: ৫ জুলাই আর ৬ ডিসেম্বর)। ২০২৭-এর তারিখ এখনো ঘোষণা হয়নি, official site দেখুন। বাংলাদেশে: ঢাকা (JUAAB, ২৮ ইন্দিরা রোড, ফার্মগেট; ফোন 01734-054572 বা 01749-762539); পরীক্ষার হল email-এ জানানো হয়। ঢাকায় কোন মাসে পরীক্ষা হয়, JUAAB-এর site-এ দেখে নিন। জাপানে: অনেক শহরে। ডিসেম্বরের পরীক্ষার ফল আসে ফেব্রুয়ারির শেষে।"}}},
+{n:"NAT-TEST",s:"Japanese Language NAT-TEST",l:[["nat-test.jp","https://www.nat-test.jp/en/about.html"],["Test centers & fees","https://www.nat-test.jp/testcenters.html"]],d:{
 what:{en:"A Japanese test in the same style as the JLPT, with 5 levels: 5 (easiest) to 1 (hardest). Level 5 is like N5.",bn:"JLPT-এর মতোই একটা জাপানি পরীক্ষা। ৫টা লেভেল: ৫ (সহজ) থেকে ১ (কঠিন)। লেভেল ৫ মোটামুটি N5-এর মতো।"},
-why:{en:"It is held 6 times a year, so you can get a certificate sooner than waiting for the JLPT.",bn:"বছরে ৬ বার হয়। তাই JLPT-এর জন্য অপেক্ষা না করে আগেই certificate পাওয়া যায়।"},
+why:{en:"It is held many times a year (in Japan 6 times; in Bangladesh about once a month), and there is also a computer version (CBT). So you can get a certificate sooner than waiting for the JLPT.",bn:"বছরে অনেকবার হয় (জাপানে ৬ বার, বাংলাদেশে প্রায় প্রতি মাসে), আর computer-এ দেওয়ার ব্যবস্থাও (CBT) আছে। তাই JLPT-এর জন্য অপেক্ষা না করে আগেই certificate পাওয়া যায়।"},
 who:{en:"Anyone whose first language is not Japanese.",bn:"যাদের মাতৃভাষা জাপানি না, সবাই।"},
 use:{en:"Admission to many Japanese language schools, and checking your level before the JLPT.",bn:"অনেক জাপানি ভাষা স্কুলে ভর্তির জন্য, আর JLPT-এর আগে নিজের লেভেল দেখে নিতে।"},
-hard:{en:"About the same as the JLPT level. To pass, you need more than 25% in each section and around 60% in total.",bn:"JLPT-এর সমান লেভেলের মতোই। পাস করতে প্রতিটা অংশে ২৫%-এর বেশি আর মোটে প্রায় ৬০% লাগে।"},
-parts:{en:"Like the JLPT: vocabulary, grammar & reading, listening.",bn:"JLPT-এর মতো: শব্দ, Grammar ও পড়া, শোনা।"},
-reg:{en:"Apply at a Bangladesh test center before its deadline. One Dhaka center lists the fee as BDT 4,000. On test day, bring the same original ID you applied with (NID, passport or birth registration).",bn:"শেষ তারিখের আগে বাংলাদেশের test center-এ আবেদন করুন। ঢাকার একটা center ফি লিখেছে ৪,০০০ টাকা। পরীক্ষার দিন যে ID দিয়ে আবেদন করেছেন, সেটার আসল কপি আনবেন (NID, passport বা জন্ম নিবন্ধন)।"},
-where:{en:"Bangladesh: Dhaka test center, and Khulna University since 2026 (the first center outside Dhaka). Check the official site for the current list before you pay.",bn:"বাংলাদেশে: ঢাকার test center, আর ২০২৬ থেকে খুলনা বিশ্ববিদ্যালয় (ঢাকার বাইরে প্রথম center)। টাকা দেওয়ার আগে official site-এ এখনকার তালিকা দেখে নিন।"}}},
-{n:"JFT-Basic",s:"Japan Foundation Test for Basic Japanese",l:[["jpf.go.jp/jft-basic","https://www.jpf.go.jp/jft-basic/e/"]],d:{
-what:{en:"A computer test by the Japan Foundation. It checks the Japanese you need for daily life and work in Japan, at level A1 or A2.",bn:"Japan Foundation-এর computer-এ দেওয়া পরীক্ষা। জাপানে রোজকার জীবন আর কাজের জন্য যতটুকু জাপানি লাগে, সেটা দেখে। লেভেল A1 বা A2।"},
+hard:{en:"About the same as the matching JLPT level (level 4 ≈ N4 ≈ CEFR A2). To pass you need the pass mark in total and in each section; your score report shows both.",bn:"JLPT-এর সমান লেভেলের মতোই (লেভেল ৪ ≈ N4 ≈ CEFR A2)। পাস করতে মোট নম্বর আর প্রতিটা অংশে পাস নম্বর লাগে; score report-এ দুটোই লেখা থাকে।"},
+parts:{en:"Like the JLPT. Levels 5–3: kanji & vocabulary · grammar & reading · listening. Levels 2–1: language knowledge · reading · listening.",bn:"JLPT-এর মতো। লেভেল ৫–৩: কানজি ও শব্দ · Grammar ও রিডিং · লিসেনিং। লেভেল ২–১: ভাষাজ্ঞান · রিডিং · লিসেনিং।"},
+reg:{en:"Apply directly to a test center before its deadline (about 4 weeks before the test; seats can fill up earlier). Fee in Bangladesh: 4,000 taka on paper (PBT); the computer test (CBT) at Khulna is 3,500 taka. On test day, bring the same original ID you applied with (NID, passport or birth registration).",bn:"শেষ তারিখের আগে সরাসরি test center-এ আবেদন করুন (পরীক্ষার প্রায় ৪ সপ্তাহ আগে; সিট ভরে গেলে আগেই বন্ধ হতে পারে)। বাংলাদেশে ফি: কাগজের পরীক্ষা (PBT) ৪,০০০ টাকা; খুলনায় computer পরীক্ষা (CBT) ৩,৫০০ টাকা। পরীক্ষার দিন যে ID দিয়ে আবেদন করেছেন, সেটার আসল কপি আনবেন (NID, passport বা জন্ম নিবন্ধন)।"},
+where:{en:"Bangladesh: Dhaka (run by ULSAI; test at South Point School and College, Baridhara) and Khulna University. The 2027 paper tests in Bangladesh are on Saturdays: Jan 16, Feb 13, Mar 13, Apr 10, May 8, Jun 12, Jul 24, Aug 21, Sep 11, Oct 23, Nov 6, Dec 11. The computer test (CBT) can be taken on many days at Dhaka and Khulna. Check the official site for the current list before you pay.",bn:"বাংলাদেশে: ঢাকা (ULSAI পরিচালিত; পরীক্ষা হয় বারিধারার South Point School and College-এ) আর খুলনা বিশ্ববিদ্যালয়। ২০২৭ সালে বাংলাদেশে কাগজের পরীক্ষা শনিবারে: ১৬ জানু, ১৩ ফেব্রু, ১৩ মার্চ, ১০ এপ্রিল, ৮ মে, ১২ জুন, ২৪ জুলাই, ২১ আগস্ট, ১১ সেপ্টে, ২৩ অক্টো, ৬ নভে, ১১ ডিসে। Computer পরীক্ষা (CBT) ঢাকা আর খুলনায় অনেক দিনে দেওয়া যায়। টাকা দেওয়ার আগে official site-এ এখনকার তালিকা দেখে নিন।"}}},
+{n:"JFT-Basic",s:"Japan Foundation Test for Basic Japanese",l:[["jpf.go.jp/jft-basic","https://www.jpf.go.jp/jft-basic/e/"],["Prometric: fees by country","https://www.prometric-jp.com/en/ssw/exam/fee/"]],d:{
+what:{en:"A 60-minute computer test by the Japan Foundation. It checks the Japanese you need for daily life and work in Japan. Scores go from 10 to 250. Since August 2026 the result shows one of three levels: A1 (145–174), A2.1 (175–199) or A2 (200–250).",bn:"Japan Foundation-এর ৬০ মিনিটের computer পরীক্ষা। জাপানে রোজকার জীবন আর কাজের জন্য যতটুকু জাপানি লাগে, সেটা দেখে। নম্বর ১০ থেকে ২৫০। আগস্ট ২০২৬ থেকে ফলাফলে তিনটা লেভেলের একটা দেখায়: A1 (১৪৫–১৭৪), A2.1 (১৭৫–১৯৯) বা A2 (২০০–২৫০)।"},
 why:{en:"It is the main Japanese test for the SSW (Specified Skilled Worker) visa. 200 points or more means A2, which meets the SSW rule.",bn:"SSW (Specified Skilled Worker) visa-র জন্য এটাই প্রধান পরীক্ষা। ২০০ বা বেশি নম্বর মানে A2, এতে SSW-এর শর্ত পূরণ হয়।"},
 who:{en:"People whose first language is not Japanese. To take it inside Japan, you need a Japanese residence status.",bn:"যাদের মাতৃভাষা জাপানি না। জাপানে বসে দিতে চাইলে জাপানের residence status লাগবে।"},
-use:{en:"SSW work visa. From August 2026, A1 or higher also counts like JLPT N5 for language school applications.",bn:"SSW কাজের visa। আগস্ট ২০২৬ থেকে A1 বা বেশি থাকলে ভাষা স্কুলে আবেদনের জন্য JLPT N5-এর মতো ধরা হয়।"},
-hard:{en:"Easier than the JLPT for most people, because it tests practical, daily Japanese. Your result shows on screen right after the test.",bn:"বেশিরভাগ মানুষের কাছে JLPT-এর চেয়ে সহজ লাগে, কারণ এটা রোজকার কাজের জাপানি দেখে। পরীক্ষা শেষ হলেই screen-এ ফলাফল দেখা যায়।"},
+use:{en:"SSW work visa. From August 2026, A1 or higher also counts like JLPT N5 for language school (student visa) applications. From April 2027 it can also be used for the new Employment for Skill Development program (A1 is generally needed to start work).",bn:"SSW কাজের visa। আগস্ট ২০২৬ থেকে A1 বা বেশি থাকলে ভাষা স্কুলে (student visa) আবেদনের জন্য JLPT N5-এর মতো ধরা হয়। এপ্রিল ২০২৭ থেকে নতুন Employment for Skill Development (育成就労) program-এও ব্যবহার করা যাবে (কাজ শুরু করতে সাধারণত A1 লাগে)।"},
+hard:{en:"Easier than the JLPT for most people, because it tests practical, daily Japanese. For SSW you need A2 (200 points or more).",bn:"বেশিরভাগ মানুষের কাছে JLPT-এর চেয়ে সহজ লাগে, কারণ এটা রোজকার কাজের জাপানি দেখে। SSW-এর জন্য A2 (২০০ বা বেশি নম্বর) লাগে।"},
 parts:{en:"Script & vocabulary · Conversation & expression · Listening · Reading. All on a computer with headphones.",bn:"লেখা ও শব্দ · কথা ও প্রকাশ · শোনা · পড়া। সব computer-এ, headphone দিয়ে।"},
-reg:{en:"Make a Prometric ID on Prometric's website, choose a date and center, then pay. You must wait 45 days between tests. After you score 200+, you cannot take it again.",bn:"Prometric-এর website-এ Prometric ID খুলুন, তারিখ আর center বেছে নিন, তারপর টাকা দিন। দুইবার পরীক্ষার মাঝে ৪৫ দিন অপেক্ষা করতে হয়। ২০০+ পেলে আর দেওয়া যায় না।"},
-where:{en:"Bangladesh: Prometric test center in Dhaka, many dates each year. Japan: many cities, fee ¥10,000.",bn:"বাংলাদেশে: ঢাকার Prometric test center, বছরে অনেক তারিখ। জাপানে: অনেক শহরে, ফি ১০,০০০ ইয়েন।"}}}];
+reg:{en:"Make a Prometric ID on Prometric's website, choose a date and center, then pay. Fee: 3,800 taka in Bangladesh (about 2% extra if you pay by e-wallet), ¥10,000 in Japan. You must wait 45 days between tests. After you score 200+, you cannot take it again.",bn:"Prometric-এর website-এ Prometric ID খুলুন, তারিখ আর center বেছে নিন, তারপর টাকা দিন। ফি: বাংলাদেশে ৩,৮০০ টাকা (e-wallet-এ দিলে প্রায় ২% বেশি), জাপানে ১০,০০০ ইয়েন। দুইবার পরীক্ষার মাঝে ৪৫ দিন অপেক্ষা করতে হয়। ২০০+ পেলে আর দেওয়া যায় না।"},
+where:{en:"Bangladesh: Prometric test centers, many dates each year (see Prometric's center list). Japan: many cities. Your result shows on screen right after the test; the official result comes within 5 business days.",bn:"বাংলাদেশে: Prometric test center, বছরে অনেক তারিখ (Prometric-এর center list দেখুন)। জাপানে: অনেক শহরে। পরীক্ষা শেষেই screen-এ ফল দেখা যায়; অফিসিয়াল ফল আসে ৫ কর্মদিবসের মধ্যে।"}}}];
 E.push(
-{n:"EJU",s:"Examination for Japanese University Admission for International Students (日本留学試験)",l:[["jasso.go.jp/en/ryugaku/eju","https://www.jasso.go.jp/en/ryugaku/eju/index.html"]],d:{
+{n:"EJU",s:"Examination for Japanese University Admission for International Students (日本留学試験)",l:[["jasso.go.jp/en/ryugaku/eju","https://www.jasso.go.jp/en/ryugaku/eju/index.html"],["2027 guide (JASSO, Japanese)","https://www.jasso.go.jp/ryugaku/eju/about/eju_guide/2027.html"]],d:{
 what:{en:"A test run by JASSO for international students who want to enter a Japanese university at the undergraduate (bachelor's) level. It checks your Japanese and basic school subjects.",bn:"JASSO-এর পরীক্ষা, বিদেশি ছাত্রছাত্রীরা যারা জাপানের university-তে bachelor's-এ ভর্তি হতে চান তাদের জন্য। এতে জাপানি ভাষা আর স্কুলের মূল বিষয়গুলো দেখা হয়।"},
 why:{en:"Many Japanese universities ask for EJU scores when you apply. Some even let you apply and get accepted from your home country using EJU scores. Students with high scores may get a scholarship chance.",bn:"অনেক university ভর্তির আবেদনে EJU-র নম্বর চায়। কিছু university দেশে বসেই EJU-র নম্বর দিয়ে ভর্তির সুযোগ দেয়। ভালো নম্বর পেলে scholarship-এর সুযোগও থাকে।"},
 who:{en:"Anyone. There is no eligibility rule, and you can take it as many times as you want.",bn:"যে কেউ। কোনো যোগ্যতার শর্ত নেই, যতবার ইচ্ছা দেওয়া যায়।"},
 use:{en:"University (bachelor's) admission in Japan. Scores stay valid for two years.",bn:"জাপানের university-তে bachelor's ভর্তি। নম্বর দুই বছর পর্যন্ত চলে।"},
 hard:{en:"It is not pass/fail. Each university sets the score it wants. The Japanese part also includes writing a short essay.",bn:"পাস-ফেল নেই। প্রতিটা university নিজের চাওয়া নম্বর ঠিক করে। জাপানি অংশে ছোট একটা রচনাও লিখতে হয়।"},
-parts:{en:"Choose 1–3 subjects your university asks for: Japanese as a Foreign Language (125 min), Science, Japan and the World, and Mathematics (80 min each, 0–200 points each). You cannot take both Science and Japan and the World.",bn:"University যা চায় সেই অনুযায়ী ১–৩টা বিষয় বেছে নিন: Japanese as a Foreign Language (১২৫ মিনিট), Science, Japan and the World, আর Mathematics (প্রতিটা ৮০ মিনিট, ০–২০০ নম্বর)। Science আর Japan and the World একসাথে দেওয়া যায় না।"},
-reg:{en:"In Japan: apply online on the JASSO website. For 2026, the June test took applications from Feb 16 to Mar 12, and the November test from Jul 6 to Jul 30. Outside Japan: through the EJU Overseas Representative in each country.",bn:"জাপানে: JASSO-র website-এ online আবেদন। ২০২৬ সালে জুনের পরীক্ষার আবেদন ছিল ১৬ ফেব্রুয়ারি থেকে ১২ মার্চ, নভেম্বরেরটা ৬ থেকে ৩০ জুলাই। জাপানের বাইরে: প্রতিটা দেশের EJU Overseas Representative-এর মাধ্যমে।"},
-where:{en:"Twice a year, June and November. 2027 dates: June 20 and November 14. Held in many Japanese cities and in some Asian cities abroad (for example New Delhi). Check JASSO's list of overseas sites to see if there is one near you.",bn:"বছরে দুইবার, জুন আর নভেম্বরে। ২০২৭ সালের তারিখ: ২০ জুন আর ১৪ নভেম্বর। জাপানের অনেক শহরে আর বিদেশে এশিয়ার কিছু শহরে হয় (যেমন নয়াদিল্লি)। আপনার কাছে center আছে কিনা JASSO-র তালিকায় দেখে নিন।"}}},
+parts:{en:"Choose 1–3 subjects your university asks for: Japanese as a Foreign Language (125 min; reading + listening 0–400, writing 0–50), Science (choose two of physics, chemistry, biology), Japan and the World, and Mathematics (Course 1 or 2) (80 min each, 0–200 points each). You cannot take both Science and Japan and the World.",bn:"University যা চায় সেই অনুযায়ী ১–৩টা বিষয় বেছে নিন: Japanese as a Foreign Language (১২৫ মিনিট; রিডিং + লিসেনিং ০–৪০০, লেখা ০–৫০), Science (physics, chemistry, biology থেকে দুইটা), Japan and the World, আর Mathematics (Course 1 বা 2) (প্রতিটা ৮০ মিনিট, ০–২০০ নম্বর)। Science আর Japan and the World একসাথে দেওয়া যায় না।"},
+reg:{en:"In Japan: apply online on the JASSO website. 2027 applications: June test Feb 15 – Mar 11, 2027; November test Jul 12 – Aug 5, 2027 (until 17:00 in Japan). Fee in Japan: ¥13,000 for one subject, ¥25,000 for two or more. Outside Japan: through the EJU Overseas Representative in each country (same periods).",bn:"জাপানে: JASSO-র website-এ online আবেদন। ২০২৭ সালের আবেদন: জুনের পরীক্ষা ১৫ ফেব্রুয়ারি – ১১ মার্চ ২০২৭; নভেম্বরের পরীক্ষা ১২ জুলাই – ৫ আগস্ট ২০২৭ (জাপানে বিকেল ৫টা পর্যন্ত)। জাপানে ফি: এক বিষয় ১৩,০০০ ইয়েন, দুই বা বেশি বিষয় ২৫,০০০ ইয়েন। জাপানের বাইরে: প্রতিটা দেশের EJU Overseas Representative-এর মাধ্যমে (একই সময়ে)।"},
+where:{en:"Twice a year, June and November. 2027 dates: Sunday June 20 and Sunday November 14. Held in many Japanese cities and in some Asian cities. There is no test site in Bangladesh; the nearest are New Delhi (India), Colombo (Sri Lanka) and Yangon (Myanmar).",bn:"বছরে দুইবার, জুন আর নভেম্বরে। ২০২৭ সালের তারিখ: ২০ জুন (রবিবার) আর ১৪ নভেম্বর (রবিবার)। জাপানের অনেক শহরে আর এশিয়ার কিছু শহরে হয়। বাংলাদেশে কোনো center নেই; কাছের center নয়াদিল্লি (ভারত), কলম্বো (শ্রীলঙ্কা) আর ইয়াঙ্গুন (মিয়ানমার)।"}}},
 {n:"BJT",s:"BJT Business Japanese Proficiency Test (ビジネス日本語能力テスト)",l:[["kanken.or.jp/bjt/english","https://www.kanken.or.jp/bjt/english/"]],d:{
 what:{en:"A test of how well you can communicate in Japanese at work: emails, meetings, phone calls, charts and so on. Run by the Japan Kanji Aptitude Testing Foundation.",bn:"অফিসে জাপানিতে কতটা ভালো যোগাযোগ করতে পারেন তার পরীক্ষা: email, meeting, ফোন, চার্ট ইত্যাদি। Japan Kanji Aptitude Testing Foundation এই পরীক্ষা নেয়।"},
 why:{en:"Shows companies your real business Japanese. More companies now use BJT scores when hiring and training staff.",bn:"কোম্পানিকে আপনার কাজের জাপানির আসল লেভেল দেখায়। এখন অনেক কোম্পানি চাকরি দিতে আর ট্রেনিংয়ে BJT-র নম্বর দেখে।"},
@@ -99,8 +99,17 @@ who:{en:"Anyone. There is no eligibility rule.",bn:"যে কেউ। কো�
 use:{en:"Job hunting and work in Japanese companies. A score of 300 or more can also be shown as Japanese ability (JLPT N5 level or higher) in a Certificate of Eligibility application.",bn:"জাপানি কোম্পানিতে চাকরি খোঁজা আর কাজ। ৩০০ বা বেশি নম্বর থাকলে Certificate of Eligibility আবেদনে জাপানি ভাষার প্রমাণ (JLPT N5 বা বেশি) হিসেবেও দেখানো যায়।"},
 hard:{en:"There is no pass or fail. You get a score from 0 to 800 and a level: J5 (lowest), J4, J3, J2, J1, J1+ (600–800, highest).",bn:"পাস-ফেল নেই। ০ থেকে ৮০০ নম্বর আর একটা লেভেল পাবেন: J5 (সবচেয়ে নিচে), J4, J3, J2, J1, J1+ (৬০০–৮০০, সবচেয়ে উপরে)।"},
 parts:{en:"About 2 hours, 80 questions, on a computer: listening, listening and reading, and reading.",bn:"প্রায় ২ ঘণ্টা, ৮০টা প্রশ্ন, computer-এ: শোনা, শোনা ও পড়া, আর পড়া।"},
-reg:{en:"Book online on the Pearson VUE website and choose a test center and date. In Japan the fee is ¥8,000 (from April 2026). Fees outside Japan differ by country.",bn:"Pearson VUE-এর website-এ online-এ book করুন, center আর তারিখ বেছে নিন। জাপানে ফি ৮,০০০ ইয়েন (এপ্রিল ২০২৬ থেকে)। জাপানের বাইরে দেশ অনুযায়ী ফি আলাদা।"},
-where:{en:"Year-round at Pearson VUE test centers, in Japan and some other countries. The date depends on the center. Check Pearson VUE's center search for Bangladesh before you plan.",bn:"সারা বছর Pearson VUE test center-এ, জাপানে আর আরও কিছু দেশে। তারিখ center অনুযায়ী। বাংলাদেশে center আছে কিনা আগে Pearson VUE-তে খুঁজে দেখুন।"}}},
+reg:{en:"Book online on the Pearson VUE website and choose a test center and date. In Japan the fee is ¥8,000 (tax included). Fees outside Japan differ by country. After taking it, you must wait 3 months before taking it again.",bn:"Pearson VUE-এর website-এ online-এ book করুন, center আর তারিখ বেছে নিন। জাপানে ফি ৮,০০০ ইয়েন (tax সহ)। জাপানের বাইরে দেশ অনুযায়ী ফি আলাদা। একবার দেওয়ার পর আবার দিতে ৩ মাস অপেক্ষা করতে হয়।"},
+where:{en:"Year-round at Pearson VUE test centers in Japan and some other countries (for example China, Korea, Thailand, Vietnam). Bangladesh is not on BJT's list of countries, so most Bangladeshi students take it in Japan.",bn:"সারা বছর Pearson VUE test center-এ, জাপানে আর আরও কিছু দেশে (যেমন চীন, কোরিয়া, থাইল্যান্ড, ভিয়েতনাম)। BJT-র দেশের তালিকায় বাংলাদেশ নেই, তাই বেশিরভাগ বাংলাদেশি ছাত্র জাপানে এসে দেয়।"}}},
+{n:"JPT",s:"Japanese Proficiency Test (JPT 日本語能力試験)",l:[["jptest.jp","https://www.jptest.jp/en/about/jlpt.php"]],d:{
+what:{en:"A Japanese test that gives a score (10–990) instead of pass/fail, a bit like TOEIC for Japanese. It has been used since 1985 and is popular with companies.",bn:"জাপানি ভাষার একটা পরীক্ষা যেখানে পাস-ফেল নেই, নম্বর পাওয়া যায় (১০–৯৯০), অনেকটা জাপানির TOEIC-এর মতো। ১৯৮৫ সাল থেকে চলছে, কোম্পানিগুলোতে বেশ পরিচিত।"},
+why:{en:"It is held 12 times a year in Japan and results come in about 2 weeks, so you can check your progress often.",bn:"জাপানে বছরে ১২ বার হয়, আর প্রায় ২ সপ্তাহে ফল আসে। তাই ঘন ঘন নিজের উন্নতি দেখা যায়।"},
+who:{en:"Anyone whose first language is not Japanese.",bn:"যাদের মাতৃভাষা জাপানি না, সবাই।"},
+use:{en:"Job hunting and work. Immigration uses it in some residence status checks. It can NOT be used for the SSW visa. Certificates are valid for 2 years.",bn:"চাকরি খোঁজা আর কাজ। Immigration কিছু residence status-এর যাচাইয়ে এটা দেখে। তবে SSW visa-র জন্য এটা চলে না। Certificate ২ বছর চলে।"},
+hard:{en:"No pass or fail. One test for all levels: easy and hard questions are mixed, and your score shows your level.",bn:"পাস-ফেল নেই। সব লেভেলের জন্য একটাই পরীক্ষা: সহজ আর কঠিন প্রশ্ন মেশানো, আপনার নম্বরই আপনার লেভেল দেখায়।"},
+parts:{en:"200 multiple-choice questions: Listening (45 min, 100 questions: pictures, Q&A, dialogues, talks) and Reading (50 min, 100 questions: correct form, error correction, fill in the blanks, reading).",bn:"২০০টা MCQ প্রশ্ন: Listening (৪৫ মিনিট, ১০০টা: ছবি, প্রশ্নোত্তর, কথোপকথন, বক্তব্য) আর Reading (৫০ মিনিট, ১০০টা: সঠিক রূপ, ভুল ঠিক করা, শূন্যস্থান, পড়া)।"},
+reg:{en:"Apply online on the JPT website about a month before the test. Fee in Japan: ¥7,700 (tax included). Fees are not refunded.",bn:"পরীক্ষার প্রায় এক মাস আগে JPT-র website-এ online আবেদন। জাপানে ফি ৭,৭০০ ইয়েন (tax সহ)। ফি ফেরত দেওয়া হয় না।"},
+where:{en:"Japan: Tokyo, Osaka, Aichi and some other cities (next dates: January 24 and February 21, 2027). Outside Japan it is held in some countries; Bangladesh is not listed, so check the official site.",bn:"জাপানে: টোকিও, ওসাকা, আইচি আর আরও কিছু শহরে (পরের তারিখ: ২৪ জানুয়ারি আর ২১ ফেব্রুয়ারি ২০২৭)। জাপানের বাইরে কিছু দেশে হয়; বাংলাদেশের নাম তালিকায় নেই, তাই official site দেখুন।"}}},
 {n:"TOEIC",s:{en:"TOEIC Listening & Reading Test (an English test, not a Japanese test)",bn:"TOEIC Listening & Reading Test (এটা ইংরেজির পরীক্ষা, জাপানির না)"},l:[["iibc-global.org (Japan)","https://www.iibc-global.org/english/toeic/test/lr/about.html"],["ets.org/toeic","https://www.ets.org/toeic.html"]],d:{
 what:{en:"An English test for the workplace, made by ETS. It checks English listening and reading. In Japan it is run by IIBC.",bn:"কাজের জায়গার ইংরেজির পরীক্ষা, ETS-এর বানানো। ইংরেজি শোনা আর পড়া দেখে। জাপানে IIBC এই পরীক্ষা নেয়।"},
 why:{en:"Many Japanese companies look at TOEIC scores when hiring. If your Japanese and your English are both good, you stand out.",bn:"জাপানের অনেক কোম্পানি চাকরি দেওয়ার সময় TOEIC-এর নম্বর দেখে। জাপানি আর ইংরেজি দুটোই ভালো হলে আপনি আলাদা হয়ে উঠবেন।"},
@@ -368,13 +377,27 @@ function practice(L){
   </article>`).join("")}</div>
 </div></section>`;
 }
+const exId=e=>e.n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const EXAM_CHECKED={en:"9 December 2026",bn:"৯ ডিসেম্বর ২০২৬"};
+// [card id, exam, test day, application] — only dates confirmed on the official sites (see reports/2026-12-09-exams.md)
+const UPCOMING=[
+ ["nat-test",{en:"NAT-TEST (Bangladesh, paper)",bn:"NAT-TEST (বাংলাদেশ, কাগজে)"},{en:"Sat 16 Jan 2027, then about once a month",bn:"শনি ১৬ জানু ২০২৭, তারপর প্রায় প্রতি মাসে"},{en:"Deadline 18 Dec 2026 (at the test center)",bn:"শেষ তারিখ ১৮ ডিসে ২০২৬ (test center-এ)"}],
+ ["jpt",{en:"JPT (Japan)",bn:"JPT (জাপান)"},{en:"Sun 24 Jan 2027 · Sun 21 Feb 2027",bn:"রবি ২৪ জানু ২০২৭ · রবি ২১ ফেব্রু ২০২৭"},{en:"Until 24 Dec 2026 · 21 Jan 2027",bn:"২৪ ডিসে ২০২৬ · ২১ জানু ২০২৭ পর্যন্ত"}],
+ ["eju",{en:"EJU (June)",bn:"EJU (জুন)"},{en:"Sun 20 Jun 2027",bn:"রবি ২০ জুন ২০২৭"},{en:"15 Feb – 11 Mar 2027",bn:"১৫ ফেব্রু – ১১ মার্চ ২০২৭"}],
+ ["jlpt",{en:"JLPT (July)",bn:"JLPT (জুলাই)"},{en:"Early July 2027 (not announced yet)",bn:"জুলাই ২০২৭-এর শুরুতে (এখনো ঘোষণা হয়নি)"},{en:"See the official site (JUAAB, JEES)",bn:"official site দেখুন (JUAAB, JEES)"}],
+ ["eju",{en:"EJU (November)",bn:"EJU (নভেম্বর)"},{en:"Sun 14 Nov 2027",bn:"রবি ১৪ নভে ২০২৭"},{en:"12 Jul – 5 Aug 2027",bn:"১২ জুলাই – ৫ আগস্ট ২০২৭"}],
+ ["jft-basic",{en:"JFT-Basic",bn:"JFT-Basic"},{en:"Many dates (computer test)",bn:"অনেক তারিখ (computer পরীক্ষা)"},{en:"Book on Prometric",bn:"Prometric-এ book করুন"}]];
 function exams(L){
   const t = o => typeof o==="string"?o:o[L];
   return `<section class="band"><div class="wrap">
   <h1 class="h2">${esc(t(T.examT))}</h1><p>${esc(t(T.examP))}</p>
   <a class="card jlptpromo" href="jlpt-tests.html"><span class="eyebrow">JLPT 模擬試験</span><h2 style="margin:4px 0">${L==="bn"?"জেএলপিটি মক টেস্ট: N5–N1, প্রতিটা ১৮০ নম্বর":"JLPT mock tests: N5–N1, 180 points each"}</h2><p class="note" style="margin:0">${L==="bn"?"পূর্ণ পরীক্ষা, শেষে উত্তর ও বাংলায় ব্যাখ্যা →":"Full tests with answers and explanations →"}</p></a>
+  <nav class="exjump" aria-label="${L==="bn"?"পরীক্ষার তালিকা":"Exam list"}">${E.map(e=>`<a href="#${exId(e)}">${e.n}</a>`).join("")}</nav>
   <div class="callout"><b>${esc(t(T.newsT))}</b> ${esc(t(T.newsP))}</div>
-  <div class="stack">${E.map(e=>`<details class="card exam" id="${e.n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}"><summary><span><b class="exname">${e.n}</b><small class="note">${esc(t(e.s))}</small></span><i class="chev" aria-hidden="true"></i></summary>
+  <h2 class="h3" style="margin-top:28px">${L==="bn"?"সামনের তারিখ":"Coming dates"}</h2>
+  <div class="tblwrap"><table class="extbl exdates"><tr><th>${L==="bn"?"পরীক্ষা":"Exam"}</th><th>${L==="bn"?"পরীক্ষার দিন":"Test day"}</th><th>${L==="bn"?"আবেদন":"Apply"}</th></tr>${UPCOMING.map(r=>`<tr><td><a href="#${r[0]}">${esc(t(r[1]))}</a></td><td>${esc(t(r[2]))}</td><td>${esc(t(r[3]))}</td></tr>`).join("")}</table></div>
+  <p class="note checked">${L==="bn"?`তথ্য মিলিয়ে দেখা হয়েছে: ${EXAM_CHECKED.bn}, official website থেকে। তারিখ আর ফি বদলাতে পারে, টাকা দেওয়ার আগে official site দেখে নিন।`:`Checked on ${EXAM_CHECKED.en} against the official websites. Dates and fees can change, so confirm on the official site before you pay.`}</p>
+  <div class="stack">${E.map(e=>`<details class="card exam" id="${exId(e)}"><summary><span><b class="exname">${e.n}</b><small class="note">${esc(t(e.s))}</small></span><i class="chev" aria-hidden="true"></i></summary>
     <dl>${Object.keys(QH).map(k=>`<dt>${esc(t(QH[k]))}</dt><dd>${esc(t(e.d[k]))}</dd>`).join("")}</dl>
     <p class="links">${e.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(t(T.official))}: ${l[0]}</a>`).join("")}</p></details>`).join("")}</div>
 </div></section>`;
@@ -394,8 +417,8 @@ const EXAM_LV={
  n3:{time:[30,70,40],sec:[["moji"],["bunpo","dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:95},
  n2:{time:[105,50],sec:[["moji","bunpo"],["dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:90},
  n1:{time:[110,55],sec:[["moji","bunpo"],["dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:100}};
-const SECN={moji:{bn:"ভাষাজ্ঞান (অক্ষর ও শব্দ)",en:"Vocabulary"},bunpo:{bn:"ভাষাজ্ঞান (ব্যাকরণ)",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"শ্রবণ (স্ক্রিপ্ট)",en:"Listening (script)"}};
-const SECS={moji:{bn:"শব্দ",en:"Vocab"},bunpo:{bn:"ব্যাকরণ",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"শ্রবণ",en:"Listening"}};
+const SECN={moji:{bn:"ভাষাজ্ঞান (অক্ষর ও শব্দ)",en:"Vocabulary"},bunpo:{bn:"ভাষাজ্ঞান (ব্যাকরণ)",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং (স্ক্রিপ্ট)",en:"Listening (script)"}};
+const SECS={moji:{bn:"শব্দ",en:"Vocab"},bunpo:{bn:"ব্যাকরণ",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং",en:"Listening"}};
 const SECJ={moji:"げんごちしき（もじ・ごい）",bunpo:"げんごちしき（ぶんぽう）",dokkai:"どっかい",choukai:"ちょうかい"};
 const EX={};
 for(const lv of LEVELS){EX[lv]=[];if(process.env.NOEX)continue;for(let i=1;i<=5;i++){const f=path.join(__dirname,"data/exams",`${lv}-${i}.js`);if(fs.existsSync(f))EX[lv].push(require(f));}}
@@ -403,24 +426,61 @@ const exQ=ex=>ex.parts.reduce((a,p)=>a+p.items.length,0);
 const exSecCount=(ex,secs)=>ex.parts.filter(p=>secs.includes(p.sec)).reduce((a,p)=>a+p.items.length,0);
 const br=s=>esc(s).replace(/\n/g,"<br>");
 const rich=s=>s.replace(/\n/g,"<br>"); // trusted authored text (may contain <u>)
+// JLPT question types (問題の種類), used for the "weak areas" summary after a mock test
+const QTY={
+ kanji:{ja:"漢字読み",bn:"কানজির উচ্চারণ",en:"Kanji reading"},hyoki:{ja:"表記",bn:"কানজিতে লেখা",en:"Writing in kanji"},
+ gokei:{ja:"語形成",bn:"শব্দ গঠন",en:"Word formation"},bunmyaku:{ja:"文脈規定",bn:"প্রসঙ্গে সঠিক শব্দ",en:"Word in context"},
+ iikae:{ja:"言い換え類義",bn:"একই অর্থের কথা",en:"Paraphrase"},yoho:{ja:"用法",bn:"শব্দের সঠিক ব্যবহার",en:"Word usage"},
+ bunpo:{ja:"文法形式の判断",bn:"বাক্যের ব্যাকরণ",en:"Sentence grammar"},kumitate:{ja:"文の組み立て",bn:"বাক্য সাজানো (★)",en:"Sentence building (★)"},
+ bunsho:{ja:"文章の文法",bn:"অনুচ্ছেদের ব্যাকরণ",en:"Text grammar"},
+ tanbun:{ja:"内容理解（短文）",bn:"ছোট লেখা পড়া",en:"Short passages"},chubun:{ja:"内容理解（中文）",bn:"মাঝারি লেখা পড়া",en:"Mid-size passages"},
+ chobun:{ja:"内容理解（長文）",bn:"লম্বা লেখা পড়া",en:"Long passage"},togor:{ja:"統合理解（読解）",bn:"দুটো লেখা মিলিয়ে পড়া",en:"Comparing two texts"},
+ shucho:{ja:"主張理解",bn:"লেখকের মত বোঝা",en:"Author's opinion"},joho:{ja:"情報検索",bn:"নোটিশ থেকে তথ্য খোঁজা",en:"Finding information"},
+ kadai:{ja:"課題理解",bn:"কী করতে হবে বোঝা",en:"Task-based listening"},point:{ja:"ポイント理解",bn:"মূল কথা ধরা",en:"Key points"},
+ gaiyo:{ja:"概要理解",bn:"সারকথা বোঝা",en:"Summary"},hatsuwa:{ja:"発話表現",bn:"পরিস্থিতিতে কী বলবেন",en:"What to say"},
+ sokuji:{ja:"即時応答",bn:"সঙ্গে সঙ্গে উত্তর",en:"Quick response"},togol:{ja:"統合理解（聴解）",bn:"লম্বা কথা মিলিয়ে বোঝা",en:"Integrated listening"}};
+// where to study each kind of question on this site
+const QSTUDY={moji:lv=>[`${lv}-vocab.html`,{bn:`${UP(lv)} শব্দ`,en:`${UP(lv)} vocabulary`}],bunpo:lv=>[`${lv}-grammar.html`,{bn:`${UP(lv)} Grammar`,en:`${UP(lv)} grammar`}],dokkai:lv=>[`reading-${lv}.html`,{bn:`${UP(lv)} রিডিং`,en:`${UP(lv)} reading`}],choukai:lv=>[`listening-${lv}.html`,{bn:`${UP(lv)} লিসেনিং`,en:`${UP(lv)} listening`}]};
+function qType(lv,p){
+  const ins=p.ins||"", tag=(ins.match(/（([^）]*)）\s*$/)||[])[1]||"";
+  if(p.sec==="choukai"){
+    for(const [k,re] of [["kadai",/課題/],["point",/ポイント/],["gaiyo",/概要/],["hatsuwa",/発話/],["sokuji",/即時/],["togol",/統合/]]) if(re.test(tag)) return k;
+    return ({1:"kadai",2:"point",3:lv==="n5"||lv==="n4"?"hatsuwa":"gaiyo",4:lv==="n5"||lv==="n4"?"sokuji":"hatsuwa",5:"sokuji"})[p.no]||"kadai";}
+  if(p.sec==="dokkai"){
+    if(/統合/.test(tag)||/AとB/.test(ins)) return "togor";
+    if(/主張/.test(tag)) return "shucho";
+    if(/情報/.test(tag)||/案内|ページ/.test(ins)) return "joho";
+    if(/長文/.test(tag)) return "chobun"; if(/中文/.test(tag)) return "chubun"; if(/短文/.test(tag)) return "tanbun";
+    const R={n5:{4:"tanbun",5:"chubun"},n4:{4:"tanbun",5:"chubun"},n3:{4:"tanbun",5:"chubun",6:"chobun"},n2:{10:"tanbun",11:"chubun",13:"shucho"},n1:{8:"tanbun",9:"chubun",10:"chobun",12:"shucho"}};
+    return (R[lv]||{})[p.no]||"tanbun";}
+  if(p.sec==="bunpo"){ if(p.type==="cloze"||/\[1\]/.test(ins)) return "bunsho"; if(/★/.test(ins)) return "kumitate"; return "bunpo"; }
+  if(/語形成/.test(tag)) return "gokei";
+  if(/ひらがなで|読み方/.test(ins)) return "kanji";
+  if(/使い方/.test(ins)) return "yoho";
+  if(/いみ|意味/.test(ins)) return "iikae";
+  if(/（　　）/.test(ins)) return "bunmyaku";
+  return "hyoki";
+}
 function jlptIndex(L){
-  const t=o=>typeof o==="string"?o:o[L];
+  const t=o=>typeof o==="string"?o:o[L]; const N=n=>L==="bn"?bnNum(n):String(n);
+  const card=(lv,i)=>{const ex=EX[lv][i-1],cfg=EXAM_LV[lv],mins=cfg.time.reduce((a,b)=>a+b,0);
+   if(!ex) return `<article class="excard soon"><h3>${UP(lv)}【模擬試験】${i}</h3><p class="note">${L==="bn"?"শীঘ্রই আসছে":"Coming soon"}</p></article>`;
+   return `<article class="excard" data-ex="${lv}-${i}"><h3>${UP(lv)}【模擬試験】${i}</h3>
+   <div class="extags"><span>⏱ ${N(mins)} ${L==="bn"?"মিনিট":"min"}</span><span>${UP(lv)}</span><span>${N(180)} ${L==="bn"?"নম্বর":"pts"}</span></div>
+   <div class="exstat">${cfg.sec.map((g,gi)=>`<div><small>${g.map(x=>esc(t(SECS[x]))).join(" + ")}</small><b>${N(exSecCount(ex,g))} ${L==="bn"?"প্রশ্ন":"Q"} · ${N(cfg.max[gi])}</b></div>`).join("")}<div><small>${L==="bn"?"মোট":"Total"}</small><b>${N(exQ(ex))} ${L==="bn"?"প্রশ্ন":"Q"} · ${N(180)}</b></div></div>
+   <p class="exlast" data-last="${lv}-${i}" hidden></p><a class="btn solid" href="jlpt-${lv}-${i}.html" data-go>${L==="bn"?"পরীক্ষা শুরু করুন":"Start test"}</a></article>`;};
   return `<section class="band"><div class="wrap">
   <span class="eyebrow">JLPT 模擬試験</span>
   <h1 class="h2">${L==="bn"?"জেএলপিটি মক টেস্ট (N5–N1)":"JLPT mock tests (N5–N1)"}</h1>
-  <p>${L==="bn"?"প্রতিটা লেভেলে ৫টা করে পূর্ণ পরীক্ষা, আসল জেএলপিটির মতো প্রশ্নের ধরন আর সংখ্যা, মোট ১৮০ নম্বর। পরীক্ষা শেষে নিচে উত্তর আর বাংলায় ব্যাখ্যা দেখতে পাবেন। শ্রবণ অংশে আপাতত অডিওর বদলে কথোপকথনের স্ক্রিপ্ট দেওয়া আছে।":"Five full tests per level with real JLPT question types and counts, scored out of 180. Answers and explanations (in Bangla) are at the end of each test. Listening uses written scripts for now instead of audio."}</p>
-  ${LEVELS.map(lv=>{const cfg=EXAM_LV[lv];return `<h2 class="h3" style="margin-top:34px">${UP(lv)}</h2>
-  <div class="exgrid">${[1,2,3,4,5].map(i=>{const ex=EX[lv][i-1];
-   if(!ex) return `<article class="excard soon"><h3>${UP(lv)}【模擬試験】${i}</h3><p class="note">${L==="bn"?"শীঘ্রই আসছে":"Coming soon"}</p></article>`;
-   return `<article class="excard"><h3>${UP(lv)}【模擬試験】${i}</h3>
-   <div class="extags"><span>⏱ ${cfg.time.reduce((a,b)=>a+b,0)}m</span><span>${UP(lv)}</span><span>180</span></div>
-   <div class="exstat">${cfg.sec.map((g,gi)=>`<div><small>${g.map(x=>esc(t(SECS[x]))).join(" + ")}</small><b>${exSecCount(ex,g)} ${L==="bn"?"প্রশ্ন":"Q"} · ${cfg.max[gi]}</b></div>`).join("")}<div><small>${L==="bn"?"মোট":"Total"}</small><b>${exQ(ex)} ${L==="bn"?"প্রশ্ন":"Q"} · 180</b></div></div>
-   <p class="exlast" data-last="${lv}-${i}" hidden></p><a class="btn solid" href="jlpt-${lv}-${i}.html">${L==="bn"?"পরীক্ষা শুরু করুন":"Start test"}</a></article>`;}).join("")}</div>`;}).join("")}
+  <p>${L==="bn"?"প্রতিটা লেভেলে ৫টা করে পূর্ণ পরীক্ষা, আসল জেএলপিটির মতো প্রশ্নের ধরন, অংশ আর সময়, মোট ১৮০ নম্বর। পরীক্ষা শেষে নম্বর, কোন ধরনের প্রশ্নে ভুল হয়েছে, উত্তর আর বাংলায় ব্যাখ্যা দেখতে পাবেন। লিসেনিং অংশে আপাতত অডিওর বদলে কথোপকথনের স্ক্রিপ্ট দেওয়া আছে।":"Five full tests per level with real JLPT question types, sections and times, scored out of 180. After each test you see your score, which question types you missed, and the answers with explanations (in Bangla). Listening uses written scripts for now instead of audio."}</p>
+  <div class="lvpick lvprog" role="navigation" aria-label="${L==="bn"?"লেভেল":"Levels"}">${LEVELS.map(lv=>`<a href="#lv-${lv}"><b>${UP(lv)}</b><small data-lvp="${lv}" data-n="${EX[lv].length}">${EX[lv].length?(L==="bn"?`${N(EX[lv].length)}টা টেস্ট`:`${EX[lv].length} tests`):(L==="bn"?"শীঘ্রই":"Soon")}</small></a>`).join("")}</div>
+  ${LEVELS.map(lv=>`<h2 class="h3 exlv" id="lv-${lv}">${UP(lv)} <small class="note" data-lvsum="${lv}"></small></h2>
+  ${EX[lv].length?`<div class="exgrid">${[1,2,3,4,5].map(i=>card(lv,i)).join("")}</div>`:`<p class="excard soon">${L==="bn"?`${UP(lv)}-এর মক টেস্ট শীঘ্রই আসছে।`:`${UP(lv)} mock tests are coming soon.`}</p>`}`).join("")}
   </div></section>`;
 }
 function jlptExam(L,lv,i){
   const t=o=>typeof o==="string"?o:o[L]; const ex=EX[lv][i-1]; const cfg=EXAM_LV[lv];
-  let n=0; const key=[];
+  let n=0; const key=[]; const used={};
   const opts=(o,a)=>`<ol class="opts exopts" data-a="${a}">${o.map(x=>`<li class="jp" lang="ja">${esc(x)}</li>`).join("")}</ol>`;
   let curSec="";
   const PER=cfg.time.length===3?[["moji"],["bunpo","dokkai"],["choukai"]]:[["moji","bunpo","dokkai"],["choukai"]];
@@ -432,12 +492,12 @@ function jlptExam(L,lv,i){
       head+=`<h2 class="exsec"><span class="jp" lang="ja">${SECJ[p.sec]}</span> · ${esc(t(SECN[p.sec]))}</h2>`;}
     const intro=`<div class="exmon"><b>もんだい${p.no}</b> <span class="jp" lang="ja">${esc(p.ins.replace(/^もんだい\s*\d+\s*[：:]\s*/,""))}</span></div>`+
       (p.text?`<div class="expass jp" lang="ja">${rich(p.text)}</div>`:"");
-    const gi=cfg.sec.findIndex(g=>g.includes(p.sec));
+    const gi=cfg.sec.findIndex(g=>g.includes(p.sec)); const ty=qType(lv,p); used[ty]=p.sec;
     const qs=p.items.map(it=>{n++;
       if(p.type==="listen"){const [sc,q,o0,a0,e]=it;const {o,a}=shuf(o0,a0,n*31+i*97+lv.charCodeAt(1));key.push([n,o[a],e,a]);
-        return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}"><div class="exn">${n}</div><div><div class="exscript jp" lang="ja">${br(sc)}</div><p class="jp" lang="ja"><b>${esc(q)}</b></p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}
+        return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}" data-ty="${ty}"><div class="exn">${n}</div><div><div class="exscript jp" lang="ja">${br(sc)}</div><p class="jp" lang="ja"><b>${esc(q)}</b></p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}
       const [q,o0,a0,e]=it;const {o,a}=shuf(o0,a0,n*31+i*97+lv.charCodeAt(1));key.push([n,o[a],e,a]);
-      return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}"><div class="exn">${n}</div><div><p class="jp exqt" lang="ja">${rich(q)}</p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}).join("");
+      return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}" data-ty="${ty}"><div class="exn">${n}</div><div><p class="jp exqt" lang="ja">${rich(q)}</p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}).join("");
     return head+intro+qs;}).join("")+"</section>";
   const groups=cfg.sec.map((g,gi)=>({g,cnt:exSecCount(ex,g),max:cfg.max[gi],pass:cfg.pass[gi]}));
   const scoreT=`<table class="extbl"><tr><th>${L==="bn"?"অংশ":"Section"}</th><th>${L==="bn"?"প্রশ্ন":"Questions"}</th><th>${L==="bn"?"পূর্ণ নম্বর":"Max"}</th><th>${L==="bn"?"ন্যূনতম":"Min."}</th></tr>${groups.map(x=>`<tr><td>${x.g.map(s=>esc(t(SECN[s]))).join(" + ")}</td><td>${x.cnt}</td><td>${x.max}</td><td>${x.pass}</td></tr>`).join("")}<tr><td><b>${L==="bn"?"মোট":"Total"}</b></td><td>${exQ(ex)}</td><td>180</td><td>${cfg.total}</td></tr></table>`;
@@ -445,16 +505,20 @@ function jlptExam(L,lv,i){
   <p class="note"><a href="jlpt-tests.html">← ${L==="bn"?"সব মক টেস্ট":"All mock tests"}</a></p>
   <span class="eyebrow">JLPT ${UP(lv)}</span>
   <h1 class="h2">${UP(lv)}【模擬試験】${i}</h1>
-  <div class="callout">${L==="bn"?`সময়: ${cfg.time.join(" + ")} মিনিট, ${PER.length}টা অংশে। পেজ খুললেই প্রথম অংশের টাইমার শুরু হয়। উত্তরে ক্লিক করুন; অংশ শেষ হলে "পরের অংশ" চাপুন (সময় শেষ হলে নিজে থেকেই পরের অংশে যাবে)। আগের অংশে আর ফেরা যাবে না, আসল পরীক্ষার মতো। শেষ অংশের পরে "ফলাফল দেখুন"।`:`Time: ${cfg.time.join(" + ")} min in ${PER.length} parts. The part 1 timer starts when the page opens. Tap your answers; press "Next part" when done (it moves on by itself when time runs out). You can't go back to an earlier part, like the real test. After the last part, press "See my score".`}</div>
-  <div class="exam-run" data-exam="${lv}-${i}" data-max="${cfg.max.join(",")}" data-pass="${cfg.pass.join(",")}" data-total="${cfg.total}" data-names="${esc(cfg.sec.map(g=>g.map(x=>t(SECS[x])).join(" + ")).join("|"))}">
+  <div class="callout">${L==="bn"?`সময়: ${cfg.time.map(bnNum).join(" + ")} মিনিট, ${bnNum(PER.length)}টা অংশে। "পরীক্ষা শুরু করুন" চাপলে প্রথম অংশের টাইমার শুরু হবে। উত্তরে ক্লিক করুন; অংশ শেষ হলে "পরের অংশ" চাপুন (সময় শেষ হলে নিজে থেকেই পরের অংশে যাবে)। আগের অংশে আর ফেরা যাবে না, আসল পরীক্ষার মতো। শেষ অংশের পরে "ফলাফল দেখুন"।`:`Time: ${cfg.time.join(" + ")} min in ${PER.length} parts. The part 1 timer starts when you press "Start the test". Tap your answers; press "Next part" when done (it moves on by itself when time runs out). You can't go back to an earlier part, like the real test. After the last part, press "See my score".`}</div>
+  <div class="exam-run" data-exam="${lv}-${i}" data-max="${cfg.max.join(",")}" data-pass="${cfg.pass.join(",")}" data-total="${cfg.total}" data-names="${esc(cfg.sec.map(g=>g.map(x=>t(SECS[x])).join(" + ")).join("|"))}" data-types="${esc(JSON.stringify(Object.fromEntries(Object.keys(used).map(k=>[k,[QTY[k].ja,QTY[k][L],QSTUDY[used[k]](lv)[0],QSTUDY[used[k]](lv)[1][L]]]))))}">
+  <div class="exstart" hidden><p>${L==="bn"?`প্রস্তুত? মোট ${bnNum(exQ(ex))}টা প্রশ্ন, ${bnNum(cfg.time.reduce((a,b)=>a+b,0))} মিনিট। শুরু করলে টাইমার চলবে; পেজ বন্ধ করলে টাইমার থেমে থাকে, আবার খুললে সেখান থেকেই চলবে।`:`Ready? ${exQ(ex)} questions, ${cfg.time.reduce((a,b)=>a+b,0)} minutes. Once you start, the timer runs; if you close the page it pauses and continues when you come back.`}</p><button type="button" class="btn solid exgo" data-start>${L==="bn"?"পরীক্ষা শুরু করুন":"Start the test"}</button></div>
   ${body}
   <div class="exresult" hidden aria-live="polite"></div>
-  <div class="exbar" hidden><span class="exprog"></span><span class="exclock" hidden></span><button type="button" class="btn2 ghost" data-reset>${L==="bn"?"আবার শুরু":"Reset"}</button><button type="button" class="btn2" data-next>${L==="bn"?"পরের অংশ →":"Next part →"}</button><button type="button" class="btn2" data-submit>${L==="bn"?"ফলাফল দেখুন":"See my score"}</button></div>
+  <div class="exbar" hidden><span class="exprog"></span><span class="exclock" hidden></span><button type="button" class="btn2 ghost" data-reset>${L==="bn"?"আবার শুরু":"Reset"}</button><button type="button" class="btn2" data-retry hidden>${L==="bn"?"ভুলগুলো আবার করুন":"Retry wrong answers"}</button><button type="button" class="btn2 ghost" data-onlyng hidden aria-pressed="false">${L==="bn"?"শুধু ভুলগুলো":"Only wrong ones"}</button><button type="button" class="btn2" data-next>${L==="bn"?"পরের অংশ →":"Next part →"}</button><button type="button" class="btn2" data-submit>${L==="bn"?"ফলাফল দেখুন":"See my score"}</button></div>
   </div>
   <h2 class="exsec">${L==="bn"?"নম্বর হিসাব":"Scoring"}</h2>
   <p>${L==="bn"?"প্রতিটা অংশে: (সঠিক উত্তর ÷ মোট প্রশ্ন) × পূর্ণ নম্বর। যেমন উপরের টেবিলে দেখানো। আসল পরীক্ষায় নম্বর আলাদা পদ্ধতিতে হিসাব হয়, তাই এটা আনুমানিক।":"For each section: (correct ÷ questions) × max points, as in the table above. The real JLPT uses scaled scoring, so this is an estimate."}</p>
   <p>${L==="bn"?`পাস করতে মোট ${cfg.total} নম্বর আর প্রতিটা অংশে ন্যূনতম নম্বর লাগবে।`:`To pass you need ${cfg.total} in total and the minimum in every section.`}</p>
-  <details class="exkey"><summary>${L==="bn"?"উত্তর ও ব্যাখ্যা দেখুন (পরীক্ষা শেষে)":"Show answers & explanations (after the test)"}</summary>
+  <p class="note exkeywait" hidden>${L==="bn"?"উত্তর আর ব্যাখ্যার তালিকা পরীক্ষা শেষ হলে (\"ফলাফল দেখুন\" চাপার পর) এখানে খুলবে।":"The answer key opens here after you finish the test (press \"See my score\")."}</p>
+  <details class="exkey"><summary>${L==="bn"?"উত্তর ও ব্যাখ্যা দেখুন":"Show answers & explanations"}</summary>
+  <p class="noprint"><button type="button" class="btn2 ghost" data-print>${L==="bn"?"🖨 উত্তরপত্র প্রিন্ট করুন":"🖨 Print the answer key"}</button></p>
+  <p class="printonly"><b>JLPT ${UP(lv)}【模擬試験】${i}</b> · Nihongo Setu</p>
   <ol class="exans">${key.map(k=>`<li><b>${k[0]}.</b> <span class="exa">${k[3]+1}</span> <span class="jp" lang="ja">${esc(k[1])}</span><br><span class="exe">${esc(k[2])}</span></li>`).join("")}</ol></details>
   </div></section>`;
 }

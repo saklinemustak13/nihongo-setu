@@ -35,29 +35,47 @@ $$("ol.opts[data-a]").forEach(function(ol){
 });
 
 /* 2. JLPT mock tests: choose, save, score */
+function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 $$(".exam-run").forEach(function(run){
   var id = run.dataset.exam, KEY = "ns-exam-" + id, LAST = "ns-last-" + id;
   var max = run.dataset.max.split(",").map(Number), pass = run.dataset.pass.split(",").map(Number);
   var totalPass = +run.dataset.total, names = run.dataset.names.split("|");
+  var types = {}; try { types = JSON.parse(run.dataset.types || "{}"); } catch(e){}
   var qs = $$(".exq", run), bar = run.querySelector(".exbar"), prog = run.querySelector(".exprog"), res = run.querySelector(".exresult");
-  var st = store.get(KEY) || { a: {}, done: false };
-  bar.hidden = false;
+  var startBox = run.querySelector(".exstart"), key = document.querySelector(".exkey"), keyWait = document.querySelector(".exkeywait");
+  var retryBtn = bar.querySelector("[data-retry]"), onlyBtn = bar.querySelector("[data-onlyng]");
+  var saved = store.get(KEY);
+  var st = saved || { a: {}, done: false };
+  if (saved && st.started === undefined) st.started = true; /* tests begun before the start button existed */
+  st.r = st.r || {};
+  function isWrong(q){ return st.a[q.dataset.n] !== +q.querySelector("ol.opts").dataset.a; }
   function paint(){
     qs.forEach(function(q){
       var n = q.dataset.n, ol = q.querySelector("ol.opts"), items = $$(":scope > li", ol), ans = +ol.dataset.a, fb = q.querySelector(".exfb");
+      var redo = st.done && st.retry && isWrong(q), rp = st.r[n], hide = redo && rp === undefined;
       items.forEach(function(li, i){
-        li.classList.toggle("sel", st.a[n] === i);
-        li.setAttribute("aria-pressed", st.a[n] === i ? "true" : "false");
-        li.classList.toggle("right", st.done && i === ans);
-        li.classList.toggle("wrong", st.done && st.a[n] === i && i !== ans);
+        var pick = redo ? rp === i : st.a[n] === i;
+        li.classList.toggle("sel", !st.done && st.a[n] === i);
+        li.setAttribute("aria-pressed", (!st.done && st.a[n] === i) ? "true" : "false");
+        li.classList.toggle("right", st.done && !hide && i === ans);
+        li.classList.toggle("wrong", st.done && !hide && pick && i !== ans);
       });
       q.classList.toggle("ok", st.done && st.a[n] === ans);
       q.classList.toggle("ng", st.done && st.a[n] !== ans);
-      if (fb) fb.hidden = !st.done;
+      q.classList.toggle("redo", hide);
+      if (fb) fb.hidden = !st.done || hide;
     });
     var c = Object.keys(st.a).length;
-    prog.textContent = tr("উত্তর দিয়েছেন: ", "Answered: ") + num(c) + " / " + num(qs.length);
+    if (st.done && st.retry){
+      var w = qs.filter(isWrong), tried = w.filter(function(q){ return st.r[q.dataset.n] !== undefined; });
+      var fixed = tried.filter(function(q){ return st.r[q.dataset.n] === +q.querySelector("ol.opts").dataset.a; });
+      prog.textContent = tr("আবার চেষ্টা: ", "Retry: ") + num(fixed.length) + tr("টা ঠিক, ", " right, ") + num(w.length - tried.length) + tr("টা বাকি", " left");
+    } else prog.textContent = tr("উত্তর দিয়েছেন: ", "Answered: ") + num(c) + " / " + num(qs.length);
     run.classList.toggle("submitted", st.done);
+    run.classList.toggle("retrying", !!(st.done && st.retry));
+    retryBtn.hidden = !st.done || !!st.retry || !qs.some(isWrong);
+    onlyBtn.hidden = !st.done || !qs.some(isWrong);
+    if (key){ key.hidden = !st.done; if (keyWait) keyWait.hidden = st.done; }
     if (st.done) showResult(); else res.hidden = true;
   }
   function score(){
@@ -71,23 +89,51 @@ $$(".exam-run").forEach(function(run){
     var ok = total >= totalPass && pts.every(function(p, g){ return p >= pass[g]; });
     return { cor: cor, cnt: cnt, pts: pts, total: total, ok: ok };
   }
+  /* correct / total for each JLPT question type, weakest first */
+  function byType(){
+    var m = {}, order = [];
+    qs.forEach(function(q){
+      var t = q.dataset.ty; if (!t) return;
+      if (!m[t]){ m[t] = { t: t, c: 0, n: 0, miss: [] }; order.push(m[t]); }
+      m[t].n++; if (st.a[q.dataset.n] === +q.querySelector("ol.opts").dataset.a) m[t].c++; else m[t].miss.push(q.dataset.n);
+    });
+    return order.slice().sort(function(x, y){ return x.c / x.n - y.c / y.n; });
+  }
   function showResult(){
     var s = score(), rows = "";
     s.pts.forEach(function(p, g){
       rows += "<tr" + (p < pass[g] ? ' class="low"' : "") + "><td>" + names[g] + "</td><td>" + num(s.cor[g]) + " / " + num(s.cnt[g]) + "</td><td><b>" + num(p) + "</b> / " + num(max[g]) + "</td><td>" + num(pass[g]) + "</td></tr>";
     });
+    var ty = byType(), weak = ty.filter(function(x){ return x.c / x.n < 0.6; }), trows = "";
+    ty.forEach(function(x){
+      var info = types[x.t] || [x.t, x.t, ""], pc = Math.round(x.c / x.n * 100);
+      trows += "<tr" + (pc < 60 ? ' class="low"' : "") + '><td><span class="jp" lang="ja">' + esc(info[0]) + "</span><br><small>" + esc(info[1]) + "</small></td><td>" + num(x.c) + " / " + num(x.n) +
+        '<span class="tybar" aria-hidden="true"><i style="width:' + pc + '%"></i></span></td><td>' +
+        (x.miss.length ? x.miss.slice(0, 8).map(function(n){ return '<a href="#q' + n + '">' + num(n) + "</a>"; }).join(" ") + (x.miss.length > 8 ? " +" + num(x.miss.length - 8) : "") : "✓") + "</td></tr>";
+    });
+    var study = [], seen = {};
+    weak.forEach(function(x){ var info = types[x.t]; if (info && info[2] && !seen[info[2]]){ seen[info[2]] = 1; study.push('<a href="' + info[2] + '">' + esc(info[3] || info[1]) + "</a>"); } });
     res.innerHTML = '<div class="exres-head ' + (s.ok ? "pass" : "fail") + '"><span class="big">' + num(s.total) + "<small> / " + num(180) + "</small></span><span>" +
       (s.ok ? tr("পাস! অভিনন্দন 🎉", "Pass! Well done 🎉") : tr("এবার পাস হয়নি। লাল অংশগুলো আবার পড়ুন।", "Not a pass this time. Review the red sections.")) + "</span></div>" +
       '<table class="extbl"><tr><th>' + tr("অংশ", "Section") + "</th><th>" + tr("সঠিক", "Correct") + "</th><th>" + tr("নম্বর", "Points") + "</th><th>" + tr("ন্যূনতম", "Min.") + "</th></tr>" + rows + "</table>" +
-      '<p class="note">' + tr("পাস করতে মোট " + num(totalPass) + " আর প্রতিটা অংশে ন্যূনতম নম্বর লাগবে। নিচে প্রতিটা প্রশ্নে সঠিক উত্তর সবুজ, আপনার ভুল উত্তর লাল, আর ব্যাখ্যা দেওয়া আছে।", "You need " + totalPass + " in total and the minimum in every section. Below, correct answers are green, your wrong ones red, with explanations.") + "</p>";
+      '<p class="note">' + tr("পাস করতে মোট " + num(totalPass) + " আর প্রতিটা অংশে ন্যূনতম নম্বর লাগবে। নিচে প্রতিটা প্রশ্নে সঠিক উত্তর সবুজ, আপনার ভুল উত্তর লাল, আর ব্যাখ্যা দেওয়া আছে।", "You need " + totalPass + " in total and the minimum in every section. Below, correct answers are green, your wrong ones red, with explanations.") + "</p>" +
+      '<h3 class="tyhead">' + tr("প্রশ্নের ধরন অনুযায়ী ফল", "Results by question type") + "</h3>" +
+      '<p class="note">' + (weak.length ? tr("লাল সারির ধরনগুলোতে ৬০%-এর কম ঠিক হয়েছে। সেগুলো আগে অনুশীলন করুন।", "Red rows are under 60% correct. Practise those first.") : tr("সব ধরনে ৬০% বা বেশি ঠিক হয়েছে। খুব ভালো!", "60% or more right in every question type. Great work!")) + "</p>" +
+      '<div class="tblwrap"><table class="extbl tytbl"><tr><th>' + tr("ধরন", "Type") + "</th><th>" + tr("সঠিক", "Correct") + "</th><th>" + tr("ভুল প্রশ্ন", "Missed") + "</th></tr>" + trows + "</table></div>" +
+      (study.length ? '<p class="exstudy">' + tr("কোথায় পড়বেন: ", "Where to study: ") + study.join(" · ") + "</p>" : "");
     res.hidden = false;
     return s;
   }
   qs.forEach(function(q){
     var n = q.dataset.n;
+    q.id = "q" + n;
     $$("ol.opts > li", q).forEach(function(li, i){
       makeChoosable(li, function(){
-        if (st.done || q.classList.contains("locked")) return;
+        if (st.done){
+          if (st.retry && isWrong(q) && st.r[n] === undefined){ st.r[n] = i; store.set(KEY, st); paint(); }
+          return;
+        }
+        if (q.classList.contains("locked") || !st.started) return;
         if (st.a[n] === i) delete st.a[n]; else st.a[n] = i;
         store.set(KEY, st); paint();
       });
@@ -98,9 +144,13 @@ $$(".exam-run").forEach(function(run){
   var nextBtn = bar.querySelector("[data-next]"), subBtn = bar.querySelector("[data-submit]");
   st.t = st.t || {}; st.part = st.part || 0;
   run.classList.add("js");
+  parts.forEach(function(sec){ var tm = sec.querySelector(".extime"); tm.setAttribute("role", "timer"); });
   function mmss(s){ return num(String(Math.floor(s / 60)).padStart(2, "0")) + ":" + num(String(s % 60).padStart(2, "0")); }
   function tinfo(i){ if (!st.t[i]) st.t[i] = { left: +parts[i].querySelector(".extimer").dataset.sec }; return st.t[i]; }
   function drawT(){
+    run.classList.toggle("waiting", !st.started);
+    if (startBox) startBox.hidden = !!st.started;
+    bar.hidden = !st.started;
     parts.forEach(function(sec, i){
       sec.classList.toggle("cur", st.done || i === st.part);
       sec.querySelector(".extime").textContent = mmss(tinfo(i).left);
@@ -117,7 +167,7 @@ $$(".exam-run").forEach(function(run){
   }
   function stop(){ if (tick) clearInterval(tick); tick = null; }
   function start(){
-    stop(); if (st.done) return drawT();
+    stop(); if (st.done || !st.started) return drawT();
     tick = setInterval(function(){
       var ti = tinfo(st.part); ti.left = Math.max(0, ti.left - 1);
       if (ti.left === 0){ if (st.part < parts.length - 1) goNext(); else submit(); return; }
@@ -126,32 +176,82 @@ $$(".exam-run").forEach(function(run){
     }, 1000);
     drawT();
   }
+  function left(){ return qs.filter(function(q){ return +q.dataset.p === st.part && st.a[q.dataset.n] === undefined; }).length; }
   function goNext(){
     st.part++; store.set(KEY, st); start(); paint();
     parts[st.part].scrollIntoView({ behavior: "smooth", block: "start" });
+    var f = parts[st.part].querySelector(".extimer"); if (f){ f.tabIndex = -1; f.focus({ preventScroll: true }); }
   }
-  nextBtn.addEventListener("click", goNext);
+  nextBtn.addEventListener("click", function(){
+    var k = left();
+    if (k && !confirm(tr(num(k) + "টা প্রশ্নের উত্তর এখনো বাকি। পরের অংশে গেলে এই অংশে আর ফেরা যাবে না। যাবেন?", k + " question(s) in this part are not answered. You can't come back after moving on. Continue?"))) return;
+    goNext();
+  });
   function submit(){
-    stop(); st.done = true; store.set(KEY, st); paint(); drawT();
+    stop(); st.done = true; st.retry = false; st.r = {}; store.set(KEY, st); paint(); drawT();
     var s = score(), old = store.get(LAST) || {};
     store.set(LAST, { last: s.total, ok: s.ok, best: Math.max(old.best || 0, s.total), tries: (old.tries || 0) + 1, at: Date.now() });
     res.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  subBtn.addEventListener("click", submit);
+  subBtn.addEventListener("click", function(){
+    var k = left();
+    if (k && !confirm(tr(num(k) + "টা প্রশ্নের উত্তর এখনো বাকি। এখনই ফলাফল দেখবেন?", k + " question(s) are not answered. See your score now?"))) return;
+    submit();
+  });
+  if (startBox) startBox.querySelector("[data-start]").addEventListener("click", function(){
+    st.started = true; store.set(KEY, st); start(); paint();
+    var f = parts[0] && parts[0].querySelector(".extimer"); if (f){ f.tabIndex = -1; f.focus({ preventScroll: true }); f.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  retryBtn.addEventListener("click", function(){
+    st.retry = true; st.r = {}; store.set(KEY, st); paint();
+    var first = qs.filter(isWrong)[0];
+    if (first){ first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  });
+  onlyBtn.addEventListener("click", function(){
+    var on = run.classList.toggle("onlyng");
+    onlyBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   bar.querySelector("[data-reset]").addEventListener("click", function(){
-    stop(); st = { a: {}, done: false, t: {}, part: 0 }; store.del(KEY); paint(); start();
+    if ((Object.keys(st.a).length || st.done) && !confirm(tr("সব উত্তর মুছে নতুন করে শুরু করবেন?", "Clear all answers and start again?"))) return;
+    stop(); st = { a: {}, done: false, t: {}, part: 0, r: {}, started: false }; store.del(KEY); run.classList.remove("onlyng"); paint(); start();
     run.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  var pr = document.querySelector("[data-print]");
+  if (pr) pr.addEventListener("click", function(){
+    if (key) key.open = true;
+    document.body.classList.add("printkey");
+    window.print();
+  });
+  window.addEventListener("afterprint", function(){ document.body.classList.remove("printkey"); });
   paint(); start();
 });
 
-/* 3. Mock-test list: show last/best score */
-$$(".exlast[data-last]").forEach(function(p){
-  var r = store.get("ns-last-" + p.dataset.last);
-  if (!r) return;
-  p.innerHTML = tr("শেষবার: ", "Last: ") + "<b>" + num(r.last) + "</b>/" + num(180) + " · " + tr("সেরা: ", "Best: ") + "<b>" + num(r.best) + "</b> · " + num(r.tries) + tr(" বার দিয়েছেন", r.tries > 1 ? " tries" : " try") +
-    ' <span class="' + (r.ok ? "okp" : "ngp") + '">' + (r.ok ? tr("পাস", "Pass") : tr("ফেল", "Fail")) + "</span>";
-  p.hidden = false;
+/* 3. Mock-test list: last/best score per test, tests in progress, progress per level */
+var lvAgg = {};
+$$(".excard[data-ex]").forEach(function(card){
+  var idx = card.dataset.ex, lv = idx.split("-")[0], r = store.get("ns-last-" + idx), cur = store.get("ns-exam-" + idx);
+  var p = card.querySelector(".exlast"), go = card.querySelector("[data-go]");
+  var a = lvAgg[lv] = lvAgg[lv] || { done: 0, pass: 0, best: 0 };
+  var html = "";
+  if (r){
+    a.done++; if (r.ok) a.pass++; a.best = Math.max(a.best, r.best || 0);
+    html = tr("শেষবার: ", "Last: ") + "<b>" + num(r.last) + "</b>/" + num(180) + " · " + tr("সেরা: ", "Best: ") + "<b>" + num(r.best) + "</b> · " + num(r.tries) + tr(" বার দিয়েছেন", r.tries > 1 ? " tries" : " try") +
+      ' <span class="' + (r.ok ? "okp" : "ngp") + '">' + (r.ok ? tr("পাস", "Pass") : tr("ফেল", "Fail")) + "</span>";
+    card.classList.add("tried");
+  }
+  if (cur && !cur.done && cur.started){
+    var c = Object.keys(cur.a || {}).length;
+    html += (html ? "<br>" : "") + '<span class="inprog">' + tr("চলছে: ", "In progress: ") + num(c) + tr("টা উত্তর দেওয়া", " answered") + "</span>";
+    if (go) go.textContent = tr("চালিয়ে যান", "Continue");
+  } else if (r && go) go.textContent = tr("আবার দিন", "Take again");
+  if (html){ p.innerHTML = html; p.hidden = false; }
+});
+$$("[data-lvp]").forEach(function(el){
+  var lv = el.dataset.lvp, n = +el.dataset.n, a = lvAgg[lv];
+  if (!n || !a || !a.done) return;
+  el.textContent = num(a.done) + "/" + num(n) + tr(" দেওয়া", " done");
+  var sum = document.querySelector('[data-lvsum="' + lv + '"]');
+  if (sum) sum.textContent = "· " + (BN ? num(n) + "টার মধ্যে " + num(a.done) + "টা দিয়েছেন · পাস " : a.done + " of " + n + " taken · passed ") + num(a.pass) + " · " + tr("সেরা ", "best ") + num(a.best) + "/" + num(180);
 });
 
 /* 4. Motivation: random quote on each page */
@@ -184,8 +284,9 @@ $$("[data-mcar]").forEach(function(car){
   go(0);
 });
 
-/* 6. Exams page: open the card named in the URL (#nat-test etc.) */
-if (location.hash){ var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; }
+/* 6. Exams page: open the card named in the URL (#nat-test etc.), also when a jump link is clicked */
+function openHash(){ if (!location.hash) return; var d = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d && d.tagName === "DETAILS"){ d.open = true; } }
+openHash(); window.addEventListener("hashchange", openHash);
 
 /* 7. Gentle reveal on scroll */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){

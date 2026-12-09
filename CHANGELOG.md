@@ -2,6 +2,33 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## v1.3 — 2026-12
+
+Exams section (পরীক্ষা) review. Exam facts checked against the official sites on 9 December 2026 (sources in `reports/2026-12-09-exams.md`).
+
+New
+- **Exams page**: jump buttons for every exam, a **“Coming dates”** table (NAT-TEST Bangladesh, JPT, EJU 2027, JLPT, JFT-Basic) and a “checked on” note.
+- **JPT** (Japanese Proficiency Test, 10–990 points) card: format, ¥7,700 fee, 2027 dates in Japan, not usable for SSW.
+- **Mock-test results by question type**: after a test, a table of every JLPT question type (漢字読み, 文脈規定, 文法形式, 短文, 即時応答 …) with correct/total, the missed question numbers (tap to jump), types under 60% in red, and links to the matching vocabulary / grammar / reading / listening pages.
+- **Retry wrong answers**: after a test, redo only the questions you missed, with instant right/wrong (does not change your saved score). “Only wrong ones” hides the questions you got right.
+- **Print the answer key** (button inside the key; prints only the answers and explanations).
+- **Mock-test list**: N5–N1 level buttons with progress (tests taken / best score), a summary per level, “Continue” for a test in progress and “Take again” for finished ones. A level with no tests yet shows one “coming soon” line instead of five empty cards.
+
+Improved
+- Mock tests no longer start the timer as soon as the page opens: a “Start the test” button starts part 1. Tests already in progress resume as before.
+- Confirmations before “Next part” or “See my score” when questions are unanswered, and before “Reset”.
+- The answer key stays closed until the test is finished.
+- Focus moves to the new part's timer; timers have `role="timer"`; question numbers can be linked (`#q12`).
+- Bangla numbers and “মিনিট” in the test list and start box; listening section is called “লিসেনিং” everywhere (was “শ্রবণ”).
+
+Fixed / corrected facts
+- JLPT: 2026 dates (5 Jul, 6 Dec), Japan fee ¥7,500 and application window, Bangladesh registration on JUAAB's site, fee 4,356 taka (Dec 2026), current JUAAB phone numbers (old landline removed), pass marks and section times per level; 2027 dates marked “not announced yet”.
+- NAT-TEST: official site is nat-test.jp (was nat-test.com); unverified pass-percentage claim removed; Bangladesh centers (Dhaka/ULSAI, Khulna University), fees (PBT 4,000 taka, CBT 3,500 taka), 2027 Bangladesh test dates, CBT available.
+- JFT-Basic: new A1 / A2.1 / A2 result bands from August 2026, fees (3,800 taka in Bangladesh, ¥10,000 in Japan), April 2027 Employment for Skill Development use.
+- EJU: 2027 application periods and fees (¥13,000 / ¥25,000), Japanese section scores; no Bangladesh test site (nearest: New Delhi, Colombo, Yangon).
+- BJT: 3-month retake rule; Bangladesh is not on BJT's list of countries.
+- Exams page jump links (`exams.html#jpt`) now open the card also when clicked on the same page.
+
 ## v1.2 — 2026-12
 
 New

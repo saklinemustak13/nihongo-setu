@@ -505,3 +505,47 @@ button.hicon.themebtn{border:0;background:transparent;cursor:pointer;font:inheri
 html.nofuri .passage rt,html.nofuri .dlg rt,html.nofuri .card.q rt{display:none}
 .furi-sw{margin:10px 0 14px}.furi-sw .btn2{gap:8px}
 .furi-sw .btn2[aria-pressed="false"]{opacity:.75}
+
+/* ---------- v1.3: exams section ---------- */
+.exjump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:0;max-width:none;overflow:visible}
+.exjump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-size:16px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;background:var(--card)}
+.exjump a:hover,.exjump a:focus-visible{border-color:#c4162b}
+details.exam{scroll-margin-top:140px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.exdates td:first-child{min-width:110px}.exdates td,.exdates th{vertical-align:top}
+.note.checked{font-size:14px;margin:4px 0 18px}
+.exlv{margin-top:34px;scroll-margin-top:140px}.exlv small{font-family:"Hind Siliguri",sans-serif;font-weight:600}
+p.excard.soon{margin-top:12px}
+.excard.tried{border-color:#1a8f5c}
+.exlast .inprog{color:#b25e00;font-weight:700}
+.exstart{margin:24px 0;padding:20px;border-radius:18px;border:2px dashed #006a4e;background:var(--card);text-align:center}
+.exstart p{margin:0 0 14px}
+.exam-run.waiting .expart{display:none}
+.expart,.exq{scroll-margin-top:150px}
+.tyhead{margin:22px 0 4px;font-size:18px}
+.tytbl td small{color:var(--mut)}
+.tytbl td:nth-child(3) a{display:inline-block;min-width:26px;text-align:center;margin:2px;padding:2px 4px;border-radius:6px;background:rgba(196,22,43,.1);color:#c4162b;font-weight:700;text-decoration:none}
+.tybar{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--line);overflow:hidden}.tybar i{display:block;height:100%;background:#1a8f5c}
+.tytbl tr.low .tybar i{background:#c4162b}
+.exstudy{margin:10px 0 0;font-weight:600}
+.exam-run.retrying .exq.redo .exn{background:#f2a900;color:#1d1300}
+.exam-run.retrying .exq.redo .opts>li{cursor:pointer}
+.exam-run.retrying .exq.redo .opts>li:hover{border-color:var(--g2)}
+.exam-run.onlyng .exq.ok{display:none}
+.exbar .btn2[aria-pressed="true"]{background:#fff;color:#0f2a20;border-color:#fff}
+.printonly{display:none}
+@media print{
+ header,nav,footer,.site-head,.exbar,.exstart,.moti,.moti-card,[data-moti],.noprint,.hero-art,.banner,svg{display:none!important}
+ body{background:#fff!important;color:#000!important}
+ .exkey{border:0;padding:0}.exkey summary{display:none}
+ .exans li{break-inside:avoid;padding:4px 0}
+ .exa{background:none!important;color:#000!important;border:1px solid #000}
+ body.printkey main section > .wrap > *:not(.exkey){display:none!important}
+ body.printkey .printonly{display:block}
+ body.printkey main>*:not(:has(.exkey)){display:none!important}
+ body.printkey main .band{padding:0!important}
+}
+.tytbl th:first-child{width:46%}.tytbl td:nth-child(3){font-size:13px;line-height:1.9}
+.tytbl td:nth-child(3) a{min-width:22px;font-size:13px;padding:1px 3px}
+.exstart .exgo{background:#e0253a!important;color:#fff!important;border:0!important;border-radius:12px;padding:14px 28px;font-size:18px;font-weight:700;cursor:pointer;min-width:220px}
+.exstart .exgo:focus-visible{outline:3px solid #f2a900;outline-offset:3px}
