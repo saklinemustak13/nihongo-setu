@@ -321,3 +321,23 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     b.addEventListener("click", function(){ var on = root.classList.contains("nofuri"); set(on); try { localStorage.setItem(KEY, on ? "on" : "off"); } catch(e){} });
   });
 })();
+
+/* Menu panel position, back-to-top, open folded sections from links */
+(function(){
+  var hdr = document.querySelector("header");
+  function setH(){ if (hdr) document.documentElement.style.setProperty("--hdr", hdr.getBoundingClientRect().bottom + "px"); }
+  setH(); addEventListener("resize", setH);
+  var menu = document.querySelector(".allmenu");
+  if (menu){
+    menu.addEventListener("toggle", setH);
+    document.addEventListener("click", function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && menu.open){ menu.open = false; menu.querySelector("summary").focus(); } });
+  }
+  var top = document.querySelector(".totop");
+  if (top) addEventListener("scroll", function(){ top.hidden = scrollY < 900; }, { passive: true });
+  function openHash(){ var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS"){ el.open = true; } }
+  openHash(); addEventListener("hashchange", openHash);
+  Array.prototype.forEach.call(document.querySelectorAll('.toc a[href^="#"]'), function(a){
+    a.addEventListener("click", function(){ var el = document.getElementById(a.getAttribute("href").slice(1)); if (el && el.tagName === "DETAILS") el.open = true; });
+  });
+})();

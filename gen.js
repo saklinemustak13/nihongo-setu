@@ -248,11 +248,24 @@ function motivationPage(L){
    <p><a class="btn2" href="n5.html">${L==="bn"?"আবার শুরু করি →":"Let's start again →"}</a></p>
   </div></section>`;
 }
+// Site menu: one place that lists every section, used for the desktop dropdowns and the "all topics" panel.
+function menuGroups(L){
+  const t=o=>typeof o==="string"?o:o[L], bn=L==="bn";
+  const lvCol=lv=>`<div class="mcol"><a class="mh" href="${lv}.html">${UP(lv)}</a>${subFor(lv).map(([k,lab])=>`<a href="${lv}-${k}.html">${esc(t(T[lab]))}</a>`).join("")}</div>`;
+  return {
+    levels:{label:t(T.levels), html:`<div class="mgrid g5">${LEVELS.map(lvCol).join("")}</div>`},
+    reading:{label:t(T.reading), html:`<div class="mgrid g5">${LEVELS.map(lv=>`<div class="mcol"><span class="mh">${UP(lv)}</span><a href="reading-${lv}.html">${bn?"রিডিং":"Reading"}</a><a href="listening-${lv}.html">${bn?"লিসেনিং":"Listening"}</a></div>`).join("")}</div>`},
+    exams:{label:t(T.exams), html:`<div class="mgrid g2"><div class="mcol"><a class="mh" href="exams.html">${bn?"পরীক্ষার তথ্য":"Exam guide"}</a>${["JLPT","NAT-TEST","JFT-Basic","EJU","BJT","JPT","TOEIC"].map(x=>`<a href="exams.html#${x.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${x}</a>`).join("")}</div><div class="mcol"><a class="mh" href="jlpt-tests.html">${bn?"JLPT মক টেস্ট":"JLPT mock tests"}</a>${LEVELS.map(lv=>`<a href="jlpt-tests.html#lv-${lv}">${UP(lv)} · ${bn?"৫টা টেস্ট":"5 tests"}</a>`).join("")}</div></div>`},
+    about:{label:t(T.about), html:`<div class="mgrid g2"><div class="mcol"><a href="about.html">${esc(t(T.about))}</a><a href="motivation.html">${esc(t(T.motivation))}</a><a href="help.html">${esc(t(T.help))}</a></div><div class="mcol"><a href="search.html">${bn?"সার্চ":"Search"}</a><a href="flashcards.html">${bn?"ফ্ল্যাশকার্ড":"Flashcards"}</a><a href="progress.html">${bn?"অগ্রগতি":"Progress"}</a></div></div>`}
+  };
+}
 function shell(L, key, file, ptitle, body){
   const t = o => typeof o==="string"?o:o[L];
   const other = L==="bn" ? "en/"+file : "../"+file;
   const navKey = (key==="motivation"||key==="help")?"about":key;
-  const nav = NAV.map(([k,f])=>`<a href="${f}"${k===navKey?' class="on" aria-current="page"':""}>${esc(t(T[k]))}</a>`).join("");
+  const MG = menuGroups(L);
+  const nav = NAV.map(([k,f])=>{const a=`<a href="${f}"${k===navKey?' class="on" aria-current="page"':""}>${esc(t(T[k]))}</a>`; return MG[k]?`<div class="nv">${a}<div class="dd">${MG[k].html}</div></div>`:a;}).join("");
+  const allMenu = `<details class="allmenu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${L==="bn"?"সব বিষয়":"All topics"}</span></summary><div class="allpanel">${["levels","reading","exams","about"].map(k=>`<section><h2>${esc(MG[k].label)}</h2>${MG[k].html}</section>`).join("")}</div></details>`;
   const subtabs = navKey==="about" ? `<div class="wrap"><nav class="subtabs" aria-label="${L==="bn"?"আমার কথা":"About"}">${[["about","about.html"],["motivation","motivation.html"],["help","help.html"]].map(([k,f])=>`<a href="${f}"${k===key?' class="on" aria-current="page"':""}>${esc(t(T[k]))}</a>`).join("")}</nav></div>` : "";
   const title = ptitle ? `${ptitle} · Nihongo Setu` : "Nihongo Setu";
   return `<!DOCTYPE html>
@@ -278,7 +291,7 @@ ${FX.head(L, file, title, t(T.heroP), COUNTS)}
       ${L==="en"?`<span class="lang on" aria-current="true">English</span><a class="lang" href="${other}" lang="bn" hreflang="bn">বাংলা</a>`:`<a class="lang" href="${other}" lang="en" hreflang="en">English</a><span class="lang on" aria-current="true">বাংলা</span>`}
     </div>
   </div>
-  <nav aria-label="${L==="bn"?"মেনু":"Main"}">${nav}</nav>
+  <nav class="mainnav" aria-label="${L==="bn"?"মেনু":"Main"}">${nav}${allMenu}</nav>
 </header>
 <main id="main">
 ${key!=="home"&&key!=="about"?`<div class="scenebar" aria-hidden="true">${[A.sceneFuji,A.sceneSakura,A.sceneTrain,A.sceneCity][hash(file)%4]}<div class="scene-chibi">${[A.chibiBoy,A.chibiHijab,A.mascot][hash(file+"c")%3]}</div></div>`:""}
@@ -287,6 +300,7 @@ ${body}
 ${key!=="motivation"?motiCard(L,file):""}
 </main>
 <footer class="band"><div class="wrap">${esc(t(T.foot))} · v${FX.VERSION}</div></footer>
+<a class="totop" href="#main" aria-label="${L==="bn"?"ওপরে যান":"Back to top"}" hidden>↑</a>
 <script src="${L==="en"?"../":""}app.js" defer></script>
 <script src="${L==="en"?"../":""}learn.js" defer></script>
 </body>
@@ -591,8 +605,12 @@ function lvKanji(L, lv){
   const t=o=>o[L], d=D[lv];
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"kanji")}
   <h1 class="h2">${UP(lv)} · Kanji <span class="count">${d.kanji.length}</span></h1><p>${esc(t(T.kanjiP))}</p>
-  <div class="grid">${d.kanji.map(k=>`<article class="card kanji"><div class="big jp" lang="ja">${k[0]}</div>
-    <dl><dt>${esc(t(T.meanW))}</dt><dd>${esc(L==="en"?k[3]:k[4])}</dd><dt>${esc(t(T.on))}</dt><dd class="jp" lang="ja">${k[1]}</dd><dt>${esc(t(T.kun))}</dt><dd class="jp" lang="ja">${k[2]}</dd><dt>${esc(t(T.word))}</dt><dd class="jp" lang="ja">${k[5]}</dd></dl></article>`).join("")}</div>
+  ${(()=>{const card=k=>`<article class="card kanji"><div class="big jp" lang="ja">${k[0]}</div>
+    <dl><dt>${esc(t(T.meanW))}</dt><dd>${esc(L==="en"?k[3]:k[4])}</dd><dt>${esc(t(T.on))}</dt><dd class="jp" lang="ja">${k[1]}</dd><dt>${esc(t(T.kun))}</dt><dd class="jp" lang="ja">${k[2]}</dd><dt>${esc(t(T.word))}</dt><dd class="jp" lang="ja">${k[5]}</dd></dl></article>`;
+    if(d.kanji.length<=60) return `<div class="grid">${d.kanji.map(card).join("")}</div>`;
+    const ch=[]; for(let i=0;i<d.kanji.length;i+=50) ch.push(d.kanji.slice(i,i+50));
+    return `<div class="toc" role="navigation" aria-label="Kanji">${ch.map((c,i)=>`<a href="#k${i+1}">${i*50+1}–${i*50+c.length} <span class="jp" lang="ja">${c[0][0]}…</span></a>`).join("")}</div>`+
+      ch.map((c,i)=>`<details class="topic fold" id="k${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${i*50+1}–${i*50+c.length} <span class="jp" lang="ja">${c.slice(0,8).map(k=>k[0]).join("")}…</span></h2></summary><div class="grid">${c.map(card).join("")}</div></details>`).join("");})()}
 </div></section>`;
 }
 function lvGrammar(L, lv){
@@ -600,7 +618,7 @@ function lvGrammar(L, lv){
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"grammar")}
   <h1 class="h2">${UP(lv)} · Grammar <span class="count">${d.grammar.length}</span></h1><p>${esc(t(T.gramP2))}</p>
   ${d.grammarGroups?(()=>{let n=0;return `<div class="toc" role="navigation" aria-label="Topics">${d.grammarGroups.map((g,i)=>`<a href="#g${i+1}">${esc(t(g))} <span>${g.items.length}</span></a>`).join("")}</div>`+
-    d.grammarGroups.map((g,i)=>`<section class="topic" id="g${i+1}"><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${esc(t(g))}</h2><div class="two">${g.items.map(x=>`<article class="card"><p class="gh"><span class="eyebrow">${String(++n).padStart(3,"0")}</span><br><span class="pat jp" lang="ja">${x[0]}</span></p><p><span class="lbl">${esc(t(T.gExp))}</span><br><b>${esc(L==="en"?x[2]:x[1])}</b><br><span class="kana">${esc(L==="en"?x[1]:x[2])}</span></p><p><span class="lbl">${esc(t(T.gEx))}</span><br><span class="ex jp" lang="ja">${x[3]}</span><br>${esc(x[4])}</p>${x[5]?`<p class="vsim"><span>${L==="bn"?"কাছাকাছি":"Similar"}</span>${esc(x[5])}</p>`:""}</article>`).join("")}</div></section>`).join("");})():`<div class="two">${d.grammar.map((g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div>
+    d.grammarGroups.map((g,i)=>`<details class="topic fold" id="g${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${esc(t(g))} <span class="count">${g.items.length}</span></h2></summary><div class="two">${g.items.map(x=>`<article class="card"><p class="gh"><span class="eyebrow">${String(++n).padStart(3,"0")}</span><br><span class="pat jp" lang="ja">${x[0]}</span></p><p><span class="lbl">${esc(t(T.gExp))}</span><br><b>${esc(L==="en"?x[2]:x[1])}</b><br><span class="kana">${esc(L==="en"?x[1]:x[2])}</span></p><p><span class="lbl">${esc(t(T.gEx))}</span><br><span class="ex jp" lang="ja">${x[3]}</span><br>${esc(x[4])}</p>${x[5]?`<p class="vsim"><span>${L==="bn"?"কাছাকাছি":"Similar"}</span>${esc(x[5])}</p>`:""}</article>`).join("")}</div></details>`).join("");})():`<div class="two">${d.grammar.map((g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div>
     <div class="lbl">${esc(t(T.gExp))}</div><div>${esc(L==="en"?g.en:g.bn)}</div>
     <div class="lbl">${esc(t(T.gEx))}</div><div class="ex jp" lang="ja">${g.j}</div><div class="kana jp" lang="ja">${g.h}</div><div>${esc(L==="en"?g.men:g.mbn)}</div></article>`).join("")}</div>`}
 </div></section>`;
