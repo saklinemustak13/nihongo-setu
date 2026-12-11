@@ -196,7 +196,7 @@ function describe(L, file, fallback, counts){
 function head(L, file, title, fallbackDesc, counts){
   const root = L==="en" ? "../" : "";
   const desc = describe(L, file, fallbackDesc, counts);
-  const noindex = file==="offline.html" || file==="progress.html";
+  const noindex = file==="offline.html" || file==="progress.html" || file==="404.html";
   const ld = file==="index.html" ? `\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"Nihongo Setu",alternateName:"নিহোঙ্গো সেতু",url:SITE,inLanguage:["bn","en"],potentialAction:{"@type":"SearchAction",target:SITE+(L==="en"?"en/":"")+"search.html?q={q}","query-input":"required name=q"}})}</script>` : "";
   return `<meta name="description" content="${esc(desc)}">
 ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url(L,file)}">
