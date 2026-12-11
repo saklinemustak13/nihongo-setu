@@ -643,3 +643,11 @@ button.btn2:disabled{opacity:.5;cursor:not-allowed}
 /* v1.4: five header icons fit on one row on phones */
 @media (max-width:430px){.hicon{width:34px}.hicon svg{width:21px;height:21px}.logo{font-size:18px;gap:8px}}
 @media (max-width:370px){.hicon{width:31px}.hicon svg{width:20px;height:20px}.logo{font-size:16px}.logo i{width:30px;height:30px}}
+
+/* v1.5 footer links */
+.footnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.footnav a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.footnav a:hover{color:var(--ink,inherit)}
+.footnav a{padding:0}
+.contactways{padding-left:1.2em;line-height:1.8}
+.contactways li{margin:6px 0}

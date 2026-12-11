@@ -143,6 +143,16 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
   // Optional bigger data sets: data/<lv>kanji.js (array of [kanji, on, kun, en, bn, example]) replaces the short list;
   // data/n4vocab.js (array of {topic:{en,bn}, words:[[word, reading, bn, en, example, example-bn]]}) gives N4 categorized vocab.
   for(const lv of LEVELS){ const f=path.join(__dirname,"data",lv+"kanji.js"); if(fs.existsSync(f)) D[lv].kanji=require(f); }
+  { // v1.5: more N5 words (data/n5more.js) go into the N5 topic with the same English name; repeats are skipped
+    const seen=new Set(D.n5.vocabGroups.flatMap(g=>g.words.map(v=>v[0]+"|"+v[1])));
+    D.n5.vocabGroups=D.n5.vocabGroups.map(g=>({topic:g.topic,words:[...g.words]}));
+    for(const g of require("./data/n5more.js")){
+      let tg=D.n5.vocabGroups.find(x=>x.topic.en===g.topic.en);
+      if(!tg){ tg={topic:g.topic,words:[]}; D.n5.vocabGroups.push(tg); }
+      for(const v of g.words){ const k=v[0]+"|"+v[1]; if(seen.has(k)) continue; seen.add(k); tg.words.push(v); }
+    }
+    D.n5.vocab=D.n5.vocabGroups.flatMap(g=>g.words);
+  }
   if(fs.existsSync(path.join(__dirname,"data","n4vocab.js"))){ D.n4.vocabGroups=require("./data/n4vocab.js"); D.n4.vocab=D.n4.vocabGroups.flatMap(g=>g.words); }
 }
 Object.assign(T,{
@@ -160,8 +170,8 @@ Object.assign(T,{
   aboutT:{en:"About me",bn:"আমার কথা"},
   aboutP:[
     {en:"Assalamu alaikum!",bn:"আসসালামু আলাইকুম!"},
-    {en:"I am Md Sakline Mostak (মো. সাকলাইন মোস্তাক). I currently live in Tokyo, Japan.",bn:"আমি মো. সাকলাইন মোস্তাক (Md Sakline Mostak)। বর্তমানে জাপানের টোকিওতে থাকছি।"},
-    {en:"My journey began after I came to Japan and started learning Japanese at Kobe World Gakuin. Now I am studying in the Web Engineer course at Tokyo Multi-AI Senmon Gakko.",bn:"জাপানে আসার পর Kobe World Gakuin-এ জাপানি ভাষা শেখার মাধ্যমে আমার এই যাত্রা শুরু। বর্তমানে Tokyo Multi-AI Senmon Gakko-তে Web Engineer কোর্সে পড়াশোনা করছি।"},
+    {en:"I am Md Sakline Mostak (মো. সাকলাইন মোস্তাক). I am from Bangladesh and I live in Tokyo, Japan.",bn:"আমি মো. সাকলাইন মোস্তাক (Md Sakline Mostak)। আমি বাংলাদেশের মানুষ, এখন জাপানের টোকিওতে থাকি।"},
+    {en:"I am studying in the Web Engineer course at Tokyo Multi-AI Senmon Gakko.",bn:"বর্তমানে Tokyo Multi-AI Senmon Gakko-তে Web Engineer কোর্সে পড়াশোনা করছি।"},
     {en:"While learning Japanese, I understood one thing from my own experience: many students in Bangladesh want to learn Japanese, but they often struggle because of difficult words, complicated explanations and a lack of learning materials that are easy to understand.",bn:"জাপানি ভাষা শিখতে গিয়ে একটা বিষয় নিজের অভিজ্ঞতা থেকেই বুঝেছি—বাংলাদেশের অনেক শিক্ষার্থী জাপানি শিখতে আগ্রহী, কিন্তু কঠিন শব্দ, জটিল ব্যাখ্যা আর সহজে বোঝার মতো শেখার উপকরণের অভাবে অনেক সময় সমস্যায় পড়ে।"},
     {en:"With this in mind, I started my small initiative, 「Nihongo Setu」.",bn:"এই বিষয়টি মাথায় রেখেই শুরু করেছি আমার ছোট্ট উদ্যোগ 「Nihongo Setu」।"},
     {en:"I want students in Bangladesh to be able to learn Japanese through simple Bangla or English, with everything from vocabulary, kanji and grammar to JLPT preparation in one place, explained simply.",bn:"আমি চাই, বাংলাদেশের শিক্ষার্থীরা যেন সহজ বাংলা অথবা ইংরেজির মাধ্যমে জাপানি ভাষা শিখতে পারে। শব্দভান্ডার, কানজি, ব্যাকরণ থেকে শুরু করে JLPT পরীক্ষার প্রস্তুতি—সবকিছু যেন এক জায়গায়, সহজভাবে শিখতে পারে।"},
@@ -294,12 +304,12 @@ ${FX.head(L, file, title, t(T.heroP), COUNTS)}
   <nav class="mainnav" aria-label="${L==="bn"?"মেনু":"Main"}">${nav}${allMenu}</nav>
 </header>
 <main id="main">
-${key!=="home"&&key!=="about"?`<div class="scenebar" aria-hidden="true">${[A.sceneFuji,A.sceneSakura,A.sceneTrain,A.sceneCity][hash(file)%4]}<div class="scene-chibi">${[A.chibiBoy,A.chibiHijab,A.mascot][hash(file+"c")%3]}</div></div>`:""}
+${key!=="home"&&key!=="about"&&key!=="notfound"?`<div class="scenebar" aria-hidden="true">${[A.sceneFuji,A.sceneSakura,A.sceneTrain,A.sceneCity][hash(file)%4]}<div class="scene-chibi">${[A.chibiBoy,A.chibiHijab,A.mascot][hash(file+"c")%3]}</div></div>`:""}
 ${subtabs}
 ${body}
 ${key!=="motivation"?motiCard(L,file):""}
 </main>
-<footer class="band"><div class="wrap">${esc(t(T.foot))} · v${FX.VERSION}</div></footer>
+<footer class="band"><div class="wrap"><nav class="footnav" aria-label="${L==="bn"?"সাইটের তথ্য":"Site information"}"><a href="about.html">${esc(t(T.about))}</a><a href="contact.html">${esc(t(T.contact))}</a><a href="privacy.html">${esc(t(T.privacy))}</a><a href="help.html">${esc(t(T.help))}</a></nav>${esc(t(T.foot))} · v${FX.VERSION}</div></footer>
 <a class="totop" href="#main" aria-label="${L==="bn"?"ওপরে যান":"Back to top"}" hidden>↑</a>
 <script src="${L==="en"?"../":""}app.js" defer></script>
 <script src="${L==="en"?"../":""}learn.js" defer></script>
@@ -815,7 +825,60 @@ function phrasesPage(L){
   <div class="grid">${g.items.map(p=>`<article class="card"><div class="ex jp" lang="ja" style="font-size:22px;font-weight:700">${p.jp}</div>${p.jp!==p.kana?`<div class="kana jp" lang="ja">${p.kana}</div>`:""}<div class="mean"><b>${esc(L==="en"?p.en:p.bn)}</b>${L==="bn"?`<span>${esc(p.en)}</span>`:""}</div></article>`).join("")}</div></section>`).join("")}
 </div></section>`;
 }
-const PAGESET = [["exams","jlpt-tests.html",{en:"JLPT mock tests",bn:"জেএলপিটি মক টেস্ট"},jlptIndex],["motivation","motivation.html",T.motivation,motivationPage],["levels","n5-kana.html","Hiragana & Katakana",L=>kanaPage(L)],["levels","n5-phrases.html","N5 Phrases",L=>phrasesPage(L)],["home","index.html","",home],["exams","exams.html",T.exams,exams],["help","help.html",T.help,help],["reading","reading.html",T.reading,readingHub],["about","about.html",T.about,about],["japan","study-in-japan.html",T.japan,studyJapan]];
+
+// v1.5: contact / feedback, privacy and "page not found" pages
+Object.assign(T,{contact:{en:"Contact & feedback",bn:"যোগাযোগ ও মতামত"},privacy:{en:"Privacy",bn:"গোপনীয়তা"},notFound:{en:"Page not found",bn:"পাতাটা পাওয়া যায়নি"}});
+// Fill these in to show more ways to reach you on the contact page (leave "" to hide).
+const CONTACT = {
+  email: "",      // e.g. "nihongosetu@example.com"
+  form: "",       // e.g. a Google Form link
+  facebook: "",   // e.g. a Facebook page link
+  github: "https://github.com/saklinemustak13/nihongo-setu/issues/new"
+};
+function contactPage(L){
+  const bn=L==="bn", ways=[];
+  if(CONTACT.form) ways.push(`<li><a class="btn2" href="${esc(CONTACT.form)}" target="_blank" rel="noopener">${bn?"মতামতের ফর্ম পূরণ করুন":"Fill in the feedback form"}</a></li>`);
+  if(CONTACT.email) ways.push(`<li>${bn?"ইমেইল":"Email"}: <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>`);
+  if(CONTACT.facebook) ways.push(`<li>Facebook: <a href="${esc(CONTACT.facebook)}" target="_blank" rel="noopener">${esc(CONTACT.facebook.replace(/^https?:\/\/(www\.)?/,""))}</a></li>`);
+  ways.push(`<li>${bn?"GitHub (একটা GitHub account লাগবে)":"GitHub (needs a GitHub account)"}: <a href="${esc(CONTACT.github)}" target="_blank" rel="noopener">${bn?"নতুন issue খুলুন":"open a new issue"}</a></li>`);
+  return `<section class="band"><div class="wrap narrow">
+  <h1 class="h2">${esc(T.contact[L])}</h1>
+  <p>${bn?"ভুল শব্দ, ভুল উত্তর, কাজ না করা বাটন বা নতুন কিছু চাইলে জানান। প্রতিটা মতামত পড়া হয়, আর ঠিক করা হয় পরের version-এ।":"Found a wrong word, a wrong answer or a button that does not work? Want something new? Tell me. I read every message and fix things in the next version."}</p>
+  <h2 style="margin-top:28px">${bn?"কীভাবে জানাবেন":"How to reach me"}</h2>
+  <ul class="contactways">${ways.join("")}</ul>
+  <h2 style="margin-top:28px">${bn?"ভুল জানালে এগুলো লিখুন":"When you report a mistake, please write"}</h2>
+  <ol class="steps"><li>${bn?"কোন পাতা (link বা পাতার নাম)":"Which page (the link or the page name)"}</li><li>${bn?"কোন শব্দ বা কোন প্রশ্ন":"Which word or which question"}</li><li>${bn?"কী ভুল, আর আপনার মতে ঠিক কী হবে":"What is wrong, and what you think is right"}</li><li>${bn?"Phone না computer, আর কোন browser":"Phone or computer, and which browser"}</li></ol>
+  <p class="note">${bn?"পাঠানোর আগে ব্যক্তিগত তথ্য (ফোন নম্বর, ঠিকানা, পাসপোর্ট নম্বর) লিখবেন না। GitHub-এর issue সবাই দেখতে পায়।":"Please do not include personal details (phone number, address, passport number). GitHub issues are public."}</p>
+</div></section>`;
+}
+function privacyPage(L){
+  const bn=L==="bn";
+  const S=[
+   [bn?"সংক্ষেপে":"In short", bn?"এই সাইটে কোনো account নেই, কোনো cookie নেই, কোনো বিজ্ঞাপন বা visitor-গোনার (analytics) code নেই। আপনার নাম বা ইমেইল চাওয়া হয় না।":"This site has no accounts, no cookies, no ads and no analytics code. It does not ask for your name or email."],
+   [bn?"আপনার ডিভাইসে যা থাকে":"What stays on your device", bn?"মক টেস্টের নম্বর, ফ্ল্যাশকার্ডের অগ্রগতি, লাইট/ডার্ক মোড আর ফুরিগানা চালু/বন্ধ: এগুলো শুধু আপনার browser-এর localStorage-এ থাকে। অফলাইনে চালানোর জন্য পাতাগুলোর একটা কপিও browser-এ রাখা হয় (service worker)। Browser-এর settings থেকে “site data” মুছে দিলে সব মুছে যাবে। এগুলো কোথাও পাঠানো হয় না।":"Mock-test scores, flashcard progress, light/dark mode and furigana on/off are kept only in your browser's localStorage. A copy of the pages is also kept in the browser so the site works offline (service worker). Clearing “site data” in your browser settings removes all of it. None of it is sent anywhere."],
+   [bn?"ফুরিগানা স্ক্যানার":"Furigana scanner", bn?"ছবি আপনার ডিভাইসেই পড়া হয়, কোথাও upload হয় না। লেখা পড়ার (Tesseract.js) আর ফুরিগানার (kuromoji) library প্রথমবার cdn.jsdelivr.net থেকে আসে। আপনি “অনুবাদ” বাটন চাপলে শুধু তখনই লেখাটা MyMemory (mymemory.translated.net)-তে পাঠানো হয়। “Google Translate-এ খুলুন” চাপলে লেখাটা Google-এ যায়।":"Photos are read on your device and are never uploaded. The text-reading (Tesseract.js) and furigana (kuromoji) libraries load from cdn.jsdelivr.net the first time. Text is sent to MyMemory (mymemory.translated.net) only when you press Translate. “Open in Google Translate” sends the text to Google."],
+   [bn?"অন্য যেসব সেবা ব্যবহার হয়":"Other services the site uses", bn?"সাইটটা GitHub Pages-এ চলে; GitHub নিরাপত্তার জন্য visitor-দের IP address রাখতে পারে। লেখার font আসে Google Fonts থেকে। এই সেবাগুলো নিজেদের নিয়ম মেনে চলে।":"The site is hosted on GitHub Pages; GitHub may log visitors' IP addresses for security. Fonts load from Google Fonts. These services follow their own privacy policies."],
+   [bn?"বাইরের link":"Links to other sites", bn?"পরীক্ষার পাতায় official website-এর link আছে (JLPT, JEES, JUAAB ইত্যাদি)। সেখানে গেলে তাদের নিয়ম প্রযোজ্য।":"The exams pages link to official websites (JLPT, JEES, JUAAB and others). Their own rules apply there."],
+   [bn?"পরিবর্তন ও প্রশ্ন":"Changes and questions", bn?"এই পাতা বদলালে নিচের তারিখও বদলাবে। প্রশ্ন থাকলে যোগাযোগ পাতা থেকে জানান।":"If this page changes, the date below changes too. Questions? Use the contact page."]];
+  return `<section class="band"><div class="wrap narrow">
+  <h1 class="h2">${esc(T.privacy[L])}</h1>
+  ${S.map(([h,p])=>`<h2 style="margin-top:26px">${esc(h)}</h2><p>${esc(p)}</p>`).join("")}
+  <p><a class="btn2 ghost" href="contact.html">${esc(T.contact[L])} →</a></p>
+  <p class="note">${bn?"শেষ বদল: ১১ ডিসেম্বর ২০২৬":"Last updated: 11 December 2026"}</p>
+</div></section>`;
+}
+function notFoundPage(L){
+  const B=(bn,en)=>L==="bn"?`${bn}<br><span class="note" lang="en">${en}</span>`:en;
+  return `<section class="band"><div class="wrap narrow" style="text-align:center">
+  <div style="max-width:180px;margin:10px auto 18px">${A.chibiTired}</div>
+  <p class="jp" lang="ja" style="font-size:22px;font-weight:700">ページが みつかりません</p>
+  <h1 class="h2">${B("পাতাটা পাওয়া যায়নি","Page not found")}</h1>
+  <p>${B("Link-টা ভুল, অথবা পাতাটা সরানো হয়েছে।","The link is wrong, or the page has moved.")}</p>
+  <form action="search.html" method="get" role="search" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0"><input type="search" name="q" aria-label="${L==="bn"?"খুঁজুন":"Search"}" placeholder="${L==="bn"?"শব্দ, kanji বা grammar খুঁজুন":"Search words, kanji or grammar"}" style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;min-width:220px;font:inherit"><button class="btn2" type="submit">${L==="bn"?"খুঁজুন":"Search"}</button></form>
+  <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn2" href="index.html">${L==="bn"?"হোমে যান":"Go home"}</a><a class="btn2 ghost" href="n5.html">N5 ${L==="bn"?"থেকে শুরু":"start"}</a><a class="btn2 ghost" href="jlpt-tests.html">${L==="bn"?"মক টেস্ট":"Mock tests"}</a></p>
+</div></section>`;
+}
+const PAGESET = [["exams","jlpt-tests.html",{en:"JLPT mock tests",bn:"জেএলপিটি মক টেস্ট"},jlptIndex],["motivation","motivation.html",T.motivation,motivationPage],["levels","n5-kana.html","Hiragana & Katakana",L=>kanaPage(L)],["levels","n5-phrases.html","N5 Phrases",L=>phrasesPage(L)],["home","index.html","",home],["exams","exams.html",T.exams,exams],["help","help.html",T.help,help],["reading","reading.html",T.reading,readingHub],["about","about.html",T.about,about],["japan","study-in-japan.html",T.japan,studyJapan],["contact","contact.html",T.contact,contactPage],["privacy","privacy.html",T.privacy,privacyPage]];
 for (const lv of Object.keys(LS)){
   PAGESET.push(["levels",`${lv}-lessons.html`,`${UP(lv)} Lessons`,L=>lessonsIndex(L,lv)]);
   LS[lv].list.forEach((l,i)=>PAGESET.push(["levels",`${lv}-lesson-${i+LS[lv].start}.html`,`${UP(lv)} Lesson ${i+LS[lv].start} ${l.t.en}`,L=>lessonPage(L,lv,i)]));
@@ -840,6 +903,14 @@ for (const L of ["bn","en"]) for (const [k,f,ti,fn] of PAGESET) {
   fs.mkdirSync(dir,{recursive:true});
   const title = typeof ti==="string"?ti:(ti?ti[L]:"");
   fs.writeFileSync(path.join(dir,f), shell(L,k,f,title,fn(L)));
+}
+{ // v1.5: 404.html for GitHub Pages. It is shown at any address, so every relative link is made absolute.
+  const BASE="/nihongo-setu/";
+  const abs=(html,pre)=>html.replace(/(href|src|action)="(?!https?:|\/|#|data:|mailto:)([^"]*)"/g,(m,a,u)=>`${a}="${BASE}${pre}${u}"`)
+    .replace(/(href|src|action)="\/nihongo-setu\/(en\/)?\.\.\//g,(m,a)=>`${a}="${BASE}`);
+  const page=L=>shell(L,"notfound","404.html",T.notFound[L],notFoundPage(L));
+  fs.writeFileSync(path.join(OUT,"404.html"), abs(page("bn"),""));
+  fs.writeFileSync(path.join(OUT,"en","404.html"), abs(page("en"),"en/"));
 }
 fs.writeFileSync(path.join(OUT,"style.css"), themeCSS(fs.readFileSync(path.join(__dirname,"style.css"),"utf8")));
 fs.writeFileSync(path.join(OUT,"app.js"), "window.NSQ="+JSON.stringify(MQ.quotes)+";\n"+fs.readFileSync(path.join(__dirname,"app.js"),"utf8"));

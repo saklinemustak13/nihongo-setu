@@ -2,6 +2,20 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## v1.5 — 2026-12
+
+Launch basics (before the public launch on 1 January 2027).
+
+New
+- **Contact & feedback page** (`contact.html`): how to report a mistake and what to write. For now the only way shown is a GitHub issue; an email, a Google Form or a Facebook page can be switched on in `CONTACT` in `gen.js`.
+- **Privacy page** (`privacy.html`): no accounts, cookies, ads or analytics; progress stays in the browser; scanner photos never leave the device; what is sent to MyMemory, jsDelivr, Google Fonts and GitHub Pages.
+- **“Page not found” page** (`404.html`): bilingual, with search and links to Home, N5 and mock tests. Works at any wrong address on the site.
+- **Footer links**: About · Contact · Privacy · Help on every page.
+- **N5 vocabulary: 180 → 641 words.** More words in every topic, plus four new topics: Body & health, Weather & nature, Home & daily life, Shopping & money. The new words are also in search, flashcards and the scanner dictionary.
+
+Changed
+- **About page** shows only name, Bangladesh, Tokyo and current study (the language-school line is removed).
+
 ## v1.4 — 2026-12
 
 New
