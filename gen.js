@@ -12,7 +12,7 @@ const T = {
   lvlT:{en:"Your path: N5 to N1",bn:"আপনার পথ: N5 থেকে N1"},lvlP:{en:"Study times are rough guides for a regular learner.",bn:"সময়গুলো মোটামুটি হিসাব। সবার জন্য একরকম না।"},
   vocabT:{en:"Vocabulary cards",bn:"শব্দের কার্ড"},vocabP:{en:"Read the word and its hiragana, then read the example sentence out loud.",bn:"শব্দ আর তার hiragana পড়ুন, তারপর উদাহরণটা জোরে জোরে পড়ুন।"},
   sample:{en:"Sample N5 lessons. More words and levels are coming.",bn:"এগুলো N5-এর নমুনা পাঠ। আরও শব্দ ও লেভেল আসছে।"},
-  gramT:{en:"Grammar lessons",bn:"Grammar পাঠ"},gramP:{en:"Each point: the pattern, a short explanation, an example, common mistakes, and practice.",bn:"প্রতিটা পাঠে আছে: Pattern, ছোট ব্যাখ্যা, উদাহরণ, সাধারণ ভুল আর অনুশীলন।"},
+  gramT:{en:"Grammar lessons",bn:"গ্রামার পাঠ"},gramP:{en:"Each point: the pattern, a short explanation, an example, common mistakes, and practice.",bn:"প্রতিটা পাঠে আছে: Pattern, ছোট ব্যাখ্যা, উদাহরণ, সাধারণ ভুল আর অনুশীলন।"},
   pracT:{en:"Listening & reading",bn:"শোনা ও পড়া"},pracP:{en:"Try to answer first. Then open the answer to check.",bn:"আগে নিজে উত্তর দেওয়ার চেষ্টা করুন। তারপর উত্তর খুলে মিলিয়ে নিন।"},
   audioSoon:{en:"Audio coming soon. For now, read the conversation.",bn:"শব্দ (audio) শিগগিরই আসছে। এখন কথোপকথনটা পড়ুন।"},
   examT:{en:"Japanese exams, explained simply",bn:"জাপানি ভাষার পরীক্ষা, সহজ করে"},examP:{en:"Which test do you need? Read each one below.",bn:"আপনার কোন পরীক্ষা লাগবে? নিচে একটা একটা করে পড়ুন।"},
@@ -25,7 +25,7 @@ const T = {
   lis:{en:"Listening",bn:"শোনা"},rea:{en:"Reading",bn:"পড়া"},official:{en:"Official website",bn:"Official website"},
   foot:{en:"Nihongo Setu · Exam information checked December 2026. Dates, fees and rules can change, so always confirm on the official websites.",bn:"নিহোঙ্গো সেতু · পরীক্ষার তথ্য ডিসেম্বর ২০২৬-এ মিলিয়ে দেখা। তারিখ, ফি আর নিয়ম বদলাতে পারে, তাই সবসময় official website-এ মিলিয়ে নিন।"}
 };
-const STEPS=[{en:"Choose English or বাংলা at the top.",bn:"উপরে English বা বাংলা বেছে নিন।"},{en:"Learn a few new words every day.",bn:"প্রতিদিন কয়েকটা নতুন শব্দ শিখুন।"},{en:"Read one grammar point, then answer its questions.",bn:"একটা Grammar পড়ুন, তারপর প্রশ্নগুলোর উত্তর দিন।"},{en:"Practice listening and reading.",bn:"শোনা আর পড়া অনুশীলন করুন।"},{en:"Pick your exam and plan your date.",bn:"কোন পরীক্ষা দেবেন ঠিক করুন, তারিখ ঠিক করুন।"}];
+const STEPS=[{en:"Choose English or বাংলা at the top.",bn:"উপরে English বা বাংলা বেছে নিন।"},{en:"Learn a few new words every day.",bn:"প্রতিদিন কয়েকটা নতুন শব্দ শিখুন।"},{en:"Read one grammar point, then answer its questions.",bn:"একটা গ্রামার পড়ুন, তারপর প্রশ্নগুলোর উত্তর দিন।"},{en:"Practice listening and reading.",bn:"শোনা আর পড়া অনুশীলন করুন।"},{en:"Pick your exam and plan your date.",bn:"কোন পরীক্ষা দেবেন ঠিক করুন, তারিখ ঠিক করুন।"}];
 const WHO=[{en:"Bangladeshi students who want to study in Japan",bn:"যারা জাপানে পড়তে যেতে চান"},{en:"Japanese language school students",bn:"জাপানি ভাষা স্কুলের ছাত্রছাত্রী"},{en:"Students preparing for JLPT N5–N1",bn:"যারা JLPT N5–N1 দেবেন"},{en:"People preparing to work in Japan or for SSW",bn:"যারা জাপানে চাকরি বা SSW-এর জন্য তৈরি হচ্ছেন"},{en:"Complete beginners. No Japanese needed to start.",bn:"একদম নতুনরা। শুরু করতে কোনো জাপানি জানা লাগবে না।"},{en:"International students already living in Japan",bn:"যারা এখন জাপানে থাকেন"}];
 const LV=[["N5",{en:"Beginner. Hiragana, katakana, first words. About 3–6 months.",bn:"একদম শুরু। Hiragana, Katakana, সহজ শব্দ। মোটামুটি ৩–৬ মাস।"}],["N4",{en:"Simple daily conversation. Enough for SSW.",bn:"দৈনন্দিন সহজ কথা। SSW-এর জন্য যথেষ্ট।"}],["N3",{en:"Middle level. Everyday Japan life gets easier.",bn:"মাঝামাঝি। জাপানে রোজকার জীবন সহজ হয়।"}],["N2",{en:"University and most office jobs.",bn:"University আর বেশিরভাগ অফিসের চাকরি।"}],["N1",{en:"Advanced. News, books, business Japanese.",bn:"সবচেয়ে উঁচু। খবর, বই, ব্যবসার জাপানি।"}]];
 const V=[
@@ -61,7 +61,7 @@ why:{en:"Schools, companies and immigration in Japan know this certificate best.
 who:{en:"Anyone whose first language is not Japanese.",bn:"যাদের মাতৃভাষা জাপানি না, সবাই।"},
 use:{en:"Language school admission (N5 or higher), university, jobs, and SSW (N4 or higher meets the Japanese rule).",bn:"ভাষা স্কুলে ভর্তি (N5 বা বেশি), university, চাকরি, আর SSW (N4 বা বেশি হলে ভাষার শর্ত পূরণ হয়)।"},
 hard:{en:"N5 is fine for beginners after a few months. N3 is middle level. N1 is hard even for students living in Japan. Every level is out of 180. Pass marks (total): N1 100, N2 90, N3 95, N4 90, N5 80, and you also need the minimum in every section (19, or 38 for the N4/N5 language knowledge + reading section).",bn:"কয়েক মাস পড়লে N5 পারা যায়। N3 মাঝামাঝি। N1 জাপানে থাকা ছাত্রদের জন্যও কঠিন। সব লেভেলে মোট ১৮০ নম্বর। পাস নম্বর (মোট): N1 ১০০, N2 ৯০, N3 ৯৫, N4 ৯০, N5 ৮০। সাথে প্রতিটা অংশে ন্যূনতম নম্বরও লাগবে (১৯; N4/N5-এর ভাষাজ্ঞান + রিডিং অংশে ৩৮)।"},
-parts:{en:"N5–N3 have three test sections: Vocabulary · Grammar & Reading · Listening (N5: 20 + 40 + 30 min, N4: 25 + 55 + 35, N3: 30 + 70 + 40). N2 and N1 have two: Language knowledge & Reading · Listening (N2: 105 + 50 min, N1: 110 + 55). Multiple choice on paper.",bn:"N5–N3-এ তিনটা অংশ: শব্দ · Grammar ও রিডিং · লিসেনিং (N5: ২০ + ৪০ + ৩০ মিনিট, N4: ২৫ + ৫৫ + ৩৫, N3: ৩০ + ৭০ + ৪০)। N2 আর N1-এ দুইটা: ভাষাজ্ঞান ও রিডিং · লিসেনিং (N2: ১০৫ + ৫০ মিনিট, N1: ১১০ + ৫৫)। কাগজে MCQ পরীক্ষা।"},
+parts:{en:"N5–N3 have three test sections: Vocabulary · Grammar & Reading · Listening (N5: 20 + 40 + 30 min, N4: 25 + 55 + 35, N3: 30 + 70 + 40). N2 and N1 have two: Language knowledge & Reading · Listening (N2: 105 + 50 min, N1: 110 + 55). Multiple choice on paper.",bn:"N5–N3-এ তিনটা অংশ: শব্দ · গ্রামার ও রিডিং · লিসেনিং (N5: ২০ + ৪০ + ৩০ মিনিট, N4: ২৫ + ৫৫ + ৩৫, N3: ৩০ + ৭০ + ৪০)। N2 আর N1-এ দুইটা: ভাষাজ্ঞান ও রিডিং · লিসেনিং (N2: ১০৫ + ৫০ মিনিট, N1: ১১০ + ৫৫)। কাগজে MCQ পরীক্ষা।"},
 reg:{en:"Bangladesh: register online on JUAAB's JLPT site (juaabjlpt-bd.org). JUAAB has run the JLPT in Dhaka for the Japan Foundation since 2000. Fee for December 2026: 4,356 taka. Japan: register on MyJLPT (JEES website). Fee: ¥7,500. For the July 2026 test, applications were open from March 17 to April 7, 2026, so expect a short window about three months before the test.",bn:"বাংলাদেশে: JUAAB-এর JLPT site-এ (juaabjlpt-bd.org) online-এ registration করুন। JUAAB ২০০০ সাল থেকে Japan Foundation-এর হয়ে ঢাকায় JLPT নেয়। ডিসেম্বর ২০২৬-এর ফি: ৪,৩৫৬ টাকা। জাপানে: MyJLPT-তে (JEES-এর website) আবেদন। ফি ৭,৫০০ ইয়েন। জুলাই ২০২৬-এর পরীক্ষার আবেদন ছিল ১৭ মার্চ থেকে ৭ এপ্রিল ২০২৬, মানে পরীক্ষার প্রায় তিন মাস আগে অল্প কয়েক সপ্তাহ সময় থাকে।"},
 where:{en:"Twice a year, on a Sunday in early July and early December (2026: July 5 and December 6). 2027 dates are not announced yet: check the official site. Bangladesh: Dhaka (JUAAB, 28 Indira Road, Farmgate; phone 01734-054572 or 01749-762539); the exam hall is sent by email. Check JUAAB's site for which months are held in Dhaka. Japan: many cities. Results of the December test come in late February.",bn:"বছরে দুইবার, জুলাই আর ডিসেম্বরের শুরুর দিকে রবিবারে (২০২৬: ৫ জুলাই আর ৬ ডিসেম্বর)। ২০২৭-এর তারিখ এখনো ঘোষণা হয়নি, official site দেখুন। বাংলাদেশে: ঢাকা (JUAAB, ২৮ ইন্দিরা রোড, ফার্মগেট; ফোন 01734-054572 বা 01749-762539); পরীক্ষার হল email-এ জানানো হয়। ঢাকায় কোন মাসে পরীক্ষা হয়, JUAAB-এর site-এ দেখে নিন। জাপানে: অনেক শহরে। ডিসেম্বরের পরীক্ষার ফল আসে ফেব্রুয়ারির শেষে।"}}},
 {n:"NAT-TEST",s:"Japanese Language NAT-TEST",l:[["nat-test.jp","https://www.nat-test.jp/en/about.html"],["Test centers & fees","https://www.nat-test.jp/testcenters.html"]],d:{
@@ -70,7 +70,7 @@ why:{en:"It is held many times a year (in Japan 6 times; in Bangladesh about onc
 who:{en:"Anyone whose first language is not Japanese.",bn:"যাদের মাতৃভাষা জাপানি না, সবাই।"},
 use:{en:"Admission to many Japanese language schools, and checking your level before the JLPT.",bn:"অনেক জাপানি ভাষা স্কুলে ভর্তির জন্য, আর JLPT-এর আগে নিজের লেভেল দেখে নিতে।"},
 hard:{en:"About the same as the matching JLPT level (level 4 ≈ N4 ≈ CEFR A2). To pass you need the pass mark in total and in each section; your score report shows both.",bn:"JLPT-এর সমান লেভেলের মতোই (লেভেল ৪ ≈ N4 ≈ CEFR A2)। পাস করতে মোট নম্বর আর প্রতিটা অংশে পাস নম্বর লাগে; score report-এ দুটোই লেখা থাকে।"},
-parts:{en:"Like the JLPT. Levels 5–3: kanji & vocabulary · grammar & reading · listening. Levels 2–1: language knowledge · reading · listening.",bn:"JLPT-এর মতো। লেভেল ৫–৩: কানজি ও শব্দ · Grammar ও রিডিং · লিসেনিং। লেভেল ২–১: ভাষাজ্ঞান · রিডিং · লিসেনিং।"},
+parts:{en:"Like the JLPT. Levels 5–3: kanji & vocabulary · grammar & reading · listening. Levels 2–1: language knowledge · reading · listening.",bn:"JLPT-এর মতো। লেভেল ৫–৩: কানজি ও শব্দ · গ্রামার ও রিডিং · লিসেনিং। লেভেল ২–১: ভাষাজ্ঞান · রিডিং · লিসেনিং।"},
 reg:{en:"Apply directly to a test center before its deadline (about 4 weeks before the test; seats can fill up earlier). Fee in Bangladesh: 4,000 taka on paper (PBT); the computer test (CBT) at Khulna is 3,500 taka. On test day, bring the same original ID you applied with (NID, passport or birth registration).",bn:"শেষ তারিখের আগে সরাসরি test center-এ আবেদন করুন (পরীক্ষার প্রায় ৪ সপ্তাহ আগে; সিট ভরে গেলে আগেই বন্ধ হতে পারে)। বাংলাদেশে ফি: কাগজের পরীক্ষা (PBT) ৪,০০০ টাকা; খুলনায় computer পরীক্ষা (CBT) ৩,৫০০ টাকা। পরীক্ষার দিন যে ID দিয়ে আবেদন করেছেন, সেটার আসল কপি আনবেন (NID, passport বা জন্ম নিবন্ধন)।"},
 where:{en:"Bangladesh: Dhaka (run by ULSAI; test at South Point School and College, Baridhara) and Khulna University. The 2027 paper tests in Bangladesh are on Saturdays: Jan 16, Feb 13, Mar 13, Apr 10, May 8, Jun 12, Jul 24, Aug 21, Sep 11, Oct 23, Nov 6, Dec 11. The computer test (CBT) can be taken on many days at Dhaka and Khulna. Check the official site for the current list before you pay.",bn:"বাংলাদেশে: ঢাকা (ULSAI পরিচালিত; পরীক্ষা হয় বারিধারার South Point School and College-এ) আর খুলনা বিশ্ববিদ্যালয়। ২০২৭ সালে বাংলাদেশে কাগজের পরীক্ষা শনিবারে: ১৬ জানু, ১৩ ফেব্রু, ১৩ মার্চ, ১০ এপ্রিল, ৮ মে, ১২ জুন, ২৪ জুলাই, ২১ আগস্ট, ১১ সেপ্টে, ২৩ অক্টো, ৬ নভে, ১১ ডিসে। Computer পরীক্ষা (CBT) ঢাকা আর খুলনায় অনেক দিনে দেওয়া যায়। টাকা দেওয়ার আগে official site-এ এখনকার তালিকা দেখে নিন।"}}},
 {n:"JFT-Basic",s:"Japan Foundation Test for Basic Japanese",l:[["jpf.go.jp/jft-basic","https://www.jpf.go.jp/jft-basic/e/"],["Prometric: fees by country","https://www.prometric-jp.com/en/ssw/exam/fee/"]],d:{
@@ -154,17 +154,30 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
     D.n5.vocab=D.n5.vocabGroups.flatMap(g=>g.words);
   }
   if(fs.existsSync(path.join(__dirname,"data","n4vocab.js"))){ D.n4.vocabGroups=require("./data/n4vocab.js"); D.n4.vocab=D.n4.vocabGroups.flatMap(g=>g.words); }
+  { // v1.6: a word (same word + reading) is shown only at the lowest level that has it, so counts, search and flashcards
+    // do not repeat it. "Synonyms & Similar Words" (N1) is kept whole because it compares words on purpose.
+    const KEEP=new Set(["Synonyms & Similar Words"]), lower=new Set();
+    for(const lv of LEVELS){
+      const groups=D[lv].vocabGroups||[{topic:null,words:D[lv].vocab}], mine=new Set();
+      for(const g of groups){
+        if(!(g.topic&&KEEP.has(g.topic.en))) g.words=g.words.filter(v=>!lower.has(v[0]+"|"+v[1]));
+        g.words.forEach(v=>mine.add(v[0]+"|"+v[1]));
+      }
+      if(D[lv].vocabGroups) D[lv].vocab=D[lv].vocabGroups.flatMap(g=>g.words); else D[lv].vocab=groups[0].words;
+      mine.forEach(k=>lower.add(k));
+    }
+  }
 }
 Object.assign(T,{
   levels:{en:"Study",bn:"পড়াশোনা"},reading:{en:"Reading & Listening",bn:"রিডিং ও লিসেনিং"},about:{en:"About",bn:"আমার কথা"},
   kanjiW:{en:"Kanji",bn:"কানজি"},testW:{en:"Practice test",bn:"অনুশীলন পরীক্ষা"},
-  on:{en:"On reading",bn:"On reading"},kun:{en:"Kun reading",bn:"Kun reading"},word:{en:"Word",bn:"শব্দ"},
+  on:{en:"On reading",bn:"অন রিডিং"},kun:{en:"Kun reading",bn:"কুন রিডিং"},word:{en:"Word",bn:"শব্দ"},
   readLib:{en:"JLPT reading passages",bn:"JLPT পড়ার অনুশীলন"},
   readLibP:{en:"Short original passages for each level, with a question and answer. Start with your level and move up.",bn:"প্রতিটা লেভেলের জন্য ছোট নিজস্ব লেখা, সাথে প্রশ্ন আর উত্তর। নিজের লেভেল থেকে শুরু করে উপরে যান।"},
   lesson:{en:"Lesson",bn:"পাঠ"},question:{en:"Question",bn:"প্রশ্ন"},
   testP:{en:"{n} questions. Answer all of them on paper first, then open each answer to check. This is practice, not an official JLPT score.",bn:"{n}টা প্রশ্ন। আগে কাগজে সব উত্তর লিখুন, তারপর একটা একটা করে উত্তর খুলে মিলিয়ে নিন। এটা শুধু অনুশীলন, JLPT-র আসল নম্বর না।"},
   vocabP2:{en:"Read the word and its hiragana. Say it out loud, then cover the meaning and test yourself.",bn:"শব্দ আর তার hiragana পড়ুন। জোরে বলুন, তারপর অর্থ ঢেকে নিজেকে পরীক্ষা করুন।"},
-  kanjiP:{en:"On reading is usually used in words with two or more kanji. Kun reading is often used when the kanji stands alone.",bn:"On reading সাধারণত দুই বা বেশি kanji মিলে তৈরি শব্দে লাগে। Kun reading প্রায়ই kanji একা থাকলে লাগে।"},
+  kanjiP:{en:"On reading is usually used in words with two or more kanji. Kun reading is often used when the kanji stands alone.",bn:"অন রিডিং (On) সাধারণত দুই বা বেশি কানজি মিলে তৈরি শব্দে লাগে। কুন রিডিং (Kun) প্রায়ই কানজি একা থাকলে লাগে।"},
   gramP2:{en:"Pattern, simple explanation and an example with hiragana.",bn:"Pattern, সহজ ব্যাখ্যা আর hiragana-সহ উদাহরণ।"},
   back:{en:"Back to",bn:"ফিরে যান"},next:{en:"Next",bn:"পরের অংশ"},
   aboutT:{en:"About me",bn:"আমার কথা"},
@@ -174,13 +187,13 @@ Object.assign(T,{
     {en:"I am studying in the Web Engineer course at Tokyo Multi-AI Senmon Gakko.",bn:"বর্তমানে Tokyo Multi-AI Senmon Gakko-তে Web Engineer কোর্সে পড়াশোনা করছি।"},
     {en:"While learning Japanese, I understood one thing from my own experience: many students in Bangladesh want to learn Japanese, but they often struggle because of difficult words, complicated explanations and a lack of learning materials that are easy to understand.",bn:"জাপানি ভাষা শিখতে গিয়ে একটা বিষয় নিজের অভিজ্ঞতা থেকেই বুঝেছি—বাংলাদেশের অনেক শিক্ষার্থী জাপানি শিখতে আগ্রহী, কিন্তু কঠিন শব্দ, জটিল ব্যাখ্যা আর সহজে বোঝার মতো শেখার উপকরণের অভাবে অনেক সময় সমস্যায় পড়ে।"},
     {en:"With this in mind, I started my small initiative, 「Nihongo Setu」.",bn:"এই বিষয়টি মাথায় রেখেই শুরু করেছি আমার ছোট্ট উদ্যোগ 「Nihongo Setu」।"},
-    {en:"I want students in Bangladesh to be able to learn Japanese through simple Bangla or English, with everything from vocabulary, kanji and grammar to JLPT preparation in one place, explained simply.",bn:"আমি চাই, বাংলাদেশের শিক্ষার্থীরা যেন সহজ বাংলা অথবা ইংরেজির মাধ্যমে জাপানি ভাষা শিখতে পারে। শব্দভান্ডার, কানজি, ব্যাকরণ থেকে শুরু করে JLPT পরীক্ষার প্রস্তুতি—সবকিছু যেন এক জায়গায়, সহজভাবে শিখতে পারে।"},
+    {en:"I want students in Bangladesh to be able to learn Japanese through simple Bangla or English, with everything from vocabulary, kanji and grammar to JLPT preparation in one place, explained simply.",bn:"আমি চাই, বাংলাদেশের শিক্ষার্থীরা যেন সহজ বাংলা অথবা ইংরেজির মাধ্যমে জাপানি ভাষা শিখতে পারে। শব্দভান্ডার, কানজি, গ্রামার থেকে শুরু করে JLPT পরীক্ষার প্রস্তুতি—সবকিছু যেন এক জায়গায়, সহজভাবে শিখতে পারে।"},
     {en:"My dream is to make the path to learning Japanese easier for students in Bangladesh.",bn:"আমার স্বপ্ন, জাপানি ভাষা শেখার পথটা বাংলাদেশের শিক্ষার্থীদের জন্য আরও সহজ করে তোলা।"}]
 });
 T.japan={en:"Study in Japan",bn:"জাপানে পড়া"};
 const LS = {n5:{list:require("./data/n5lessons.js"),start:1,book:"Minna no Nihongo Shokyu I",range:"1–25"},n4:{list:require("./data/n4lessons.js"),start:26,book:"Minna no Nihongo Shokyu II",range:"26–50"}};
 Object.assign(T,{lessons:{en:"Lessons",bn:"পাঠ"},lessonW:{en:"Lesson",bn:"পাঠ"},
- lessonsP:{en:"25 lessons that follow the same order as {book} (Lessons {range}). Study each lesson here alongside your textbook: grammar, new words and a quick check. All explanations, examples and questions on this site are our own.",bn:"২৫টা পাঠ, {book} (পাঠ {range})-এর একই ক্রমে সাজানো। বইয়ের পাশাপাশি এখানে প্রতিটা পাঠ পড়ুন: Grammar, নতুন শব্দ আর ছোট পরীক্ষা। এই সাইটের সব ব্যাখ্যা, উদাহরণ আর প্রশ্ন আমাদের নিজেদের লেখা।"},
+ lessonsP:{en:"25 lessons that follow the same order as {book} (Lessons {range}). Study each lesson here alongside your textbook: grammar, new words and a quick check. All explanations, examples and questions on this site are our own.",bn:"২৫টা পাঠ, {book} (পাঠ {range})-এর একই ক্রমে সাজানো। বইয়ের পাশাপাশি এখানে প্রতিটা পাঠ পড়ুন: গ্রামার, নতুন শব্দ আর ছোট পরীক্ষা। এই সাইটের সব ব্যাখ্যা, উদাহরণ আর প্রশ্ন আমাদের নিজেদের লেখা।"},
  newWords:{en:"New words",bn:"নতুন শব্দ"},check:{en:"Quick check",bn:"ছোট পরীক্ষা"},prev:{en:"Previous",bn:"আগের"},
  allLessons:{en:"All lessons",bn:"সব পাঠ"}});
 const MQ = require("./data/quotes.js");
@@ -341,7 +354,7 @@ function home(L){
 <section class="band values"><div class="wrap">
   <span class="eyebrow">VALUES</span><h2>${L==="bn"?"কেন নিহোঙ্গো সেতু?":"Why Nihongo Setu?"}</h2>
   <div class="vgrid3">${[
-   [A.iconBook,{en:"In simple Bangla",bn:"সহজ বাংলায়"},{en:"Every word, kanji and grammar point is explained in simple Bangla or English. No difficult words, no Romaji crutch.",bn:"প্রতিটা শব্দ, kanji আর Grammar সহজ বাংলা বা ইংরেজিতে বোঝানো। কোনো কঠিন শব্দ নেই, Romaji-র উপর নির্ভরতাও নেই।"}],
+   [A.iconBook,{en:"In simple Bangla",bn:"সহজ বাংলায়"},{en:"Every word, kanji and grammar point is explained in simple Bangla or English. No difficult words, no Romaji crutch.",bn:"প্রতিটা শব্দ, কানজি আর গ্রামার সহজ বাংলা বা ইংরেজিতে বোঝানো। কোনো কঠিন শব্দ নেই, Romaji-র উপর নির্ভরতাও নেই।"}],
    [A.iconExam,{en:"Ready for the exam",bn:"পরীক্ষার জন্য তৈরি"},{en:"Lessons in textbook order, practice tests for every level, and a clear guide to JLPT, NAT, JFT-Basic and more.",bn:"বইয়ের ক্রমে পাঠ, প্রতিটা লেভেলের অনুশীলন পরীক্ষা, আর JLPT, NAT, JFT-Basic সহ সব পরীক্ষার পরিষ্কার গাইড।"}],
    [A.iconLife,{en:"For life in Japan",bn:"জাপানের জীবনের জন্য"},{en:"Not just exams: the phrases, rules and daily-life tips you need from the first day you land.",bn:"শুধু পরীক্ষা না: জাপানে নামার প্রথম দিন থেকে যেসব বাক্য, নিয়ম আর দৈনন্দিন টিপস লাগবে।"}]
   ].map((v,i)=>`<article class="vcard"><div class="vhead"><span class="vnum">0${i+1}</span><div class="vicon">${v[0]}</div></div><h3>${esc(t(v[1]))}</h3><p>${esc(t(v[2]))}</p></article>`).join("")}</div>
@@ -445,8 +458,8 @@ const EXAM_LV={
  n3:{time:[30,70,40],sec:[["moji"],["bunpo","dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:95},
  n2:{time:[105,50],sec:[["moji","bunpo"],["dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:90},
  n1:{time:[110,55],sec:[["moji","bunpo"],["dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:100}};
-const SECN={moji:{bn:"ভাষাজ্ঞান (অক্ষর ও শব্দ)",en:"Vocabulary"},bunpo:{bn:"ভাষাজ্ঞান (ব্যাকরণ)",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং (স্ক্রিপ্ট)",en:"Listening (script)"}};
-const SECS={moji:{bn:"শব্দ",en:"Vocab"},bunpo:{bn:"ব্যাকরণ",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং",en:"Listening"}};
+const SECN={moji:{bn:"ভাষাজ্ঞান (অক্ষর ও শব্দ)",en:"Vocabulary"},bunpo:{bn:"ভাষাজ্ঞান (গ্রামার)",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং (স্ক্রিপ্ট)",en:"Listening (script)"}};
+const SECS={moji:{bn:"শব্দ",en:"Vocab"},bunpo:{bn:"গ্রামার",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং",en:"Listening"}};
 const SECJ={moji:"げんごちしき（もじ・ごい）",bunpo:"げんごちしき（ぶんぽう）",dokkai:"どっかい",choukai:"ちょうかい"};
 const EX={};
 for(const lv of LEVELS){EX[lv]=[];if(process.env.NOEX)continue;for(let i=1;i<=5;i++){const f=path.join(__dirname,"data/exams",`${lv}-${i}.js`);if(fs.existsSync(f))EX[lv].push(require(f));}}
@@ -459,8 +472,8 @@ const QTY={
  kanji:{ja:"漢字読み",bn:"কানজির উচ্চারণ",en:"Kanji reading"},hyoki:{ja:"表記",bn:"কানজিতে লেখা",en:"Writing in kanji"},
  gokei:{ja:"語形成",bn:"শব্দ গঠন",en:"Word formation"},bunmyaku:{ja:"文脈規定",bn:"প্রসঙ্গে সঠিক শব্দ",en:"Word in context"},
  iikae:{ja:"言い換え類義",bn:"একই অর্থের কথা",en:"Paraphrase"},yoho:{ja:"用法",bn:"শব্দের সঠিক ব্যবহার",en:"Word usage"},
- bunpo:{ja:"文法形式の判断",bn:"বাক্যের ব্যাকরণ",en:"Sentence grammar"},kumitate:{ja:"文の組み立て",bn:"বাক্য সাজানো (★)",en:"Sentence building (★)"},
- bunsho:{ja:"文章の文法",bn:"অনুচ্ছেদের ব্যাকরণ",en:"Text grammar"},
+ bunpo:{ja:"文法形式の判断",bn:"বাক্যের গ্রামার",en:"Sentence grammar"},kumitate:{ja:"文の組み立て",bn:"বাক্য সাজানো (★)",en:"Sentence building (★)"},
+ bunsho:{ja:"文章の文法",bn:"অনুচ্ছেদের গ্রামার",en:"Text grammar"},
  tanbun:{ja:"内容理解（短文）",bn:"ছোট লেখা পড়া",en:"Short passages"},chubun:{ja:"内容理解（中文）",bn:"মাঝারি লেখা পড়া",en:"Mid-size passages"},
  chobun:{ja:"内容理解（長文）",bn:"লম্বা লেখা পড়া",en:"Long passage"},togor:{ja:"統合理解（読解）",bn:"দুটো লেখা মিলিয়ে পড়া",en:"Comparing two texts"},
  shucho:{ja:"主張理解",bn:"লেখকের মত বোঝা",en:"Author's opinion"},joho:{ja:"情報検索",bn:"নোটিশ থেকে তথ্য খোঁজা",en:"Finding information"},
@@ -562,7 +575,7 @@ const UP = s=>s.toUpperCase();
 const SUB = [["vocab","vocab"],["kanji","kanjiW"],["grammar","grammar"],["test","testW"]];
 const X = require("./data/n5extra.js");
 Object.assign(T,{kana:{en:"Kana",bn:"বর্ণমালা"},phrases:{en:"Phrases",bn:"দরকারি বাক্য"},
- kanaP:{en:"Japanese uses two sound alphabets. Hiragana is for Japanese words and grammar; katakana is for foreign words like コンビニ and バングラデシュ. Each character is one sound. The small letters under each one show the sound only to help you start. Stop using them as soon as you can.",bn:"জাপানিতে দুইটা শব্দ-বর্ণমালা আছে। Hiragana জাপানি শব্দ আর Grammar-এর জন্য; Katakana বিদেশি শব্দের জন্য, যেমন コンビニ, バングラデシュ। প্রতিটা অক্ষর একটা শব্দ। নিচের ছোট লেখা শুধু শুরুতে উচ্চারণ বোঝার জন্য। যত তাড়াতাড়ি পারেন, ওগুলো ছাড়া পড়ার অভ্যাস করুন।"},
+ kanaP:{en:"Japanese uses two sound alphabets. Hiragana is for Japanese words and grammar; katakana is for foreign words like コンビニ and バングラデシュ. Each character is one sound. The small letters under each one show the sound only to help you start. Stop using them as soon as you can.",bn:"জাপানিতে দুইটা শব্দ-বর্ণমালা আছে। Hiragana জাপানি শব্দ আর গ্রামারের জন্য; Katakana বিদেশি শব্দের জন্য, যেমন コンビニ, バングラデシュ। প্রতিটা অক্ষর একটা শব্দ। নিচের ছোট লেখা শুধু শুরুতে উচ্চারণ বোঝার জন্য। যত তাড়াতাড়ি পারেন, ওগুলো ছাড়া পড়ার অভ্যাস করুন।"},
  basicK:{en:"Basic sounds",bn:"মূল অক্ষর"},voicedK:{en:"With ゛ and ゜ (voiced sounds)",bn:"゛ আর ゜ সহ (নরম/ভারী শব্দ)"},comboK:{en:"Combined sounds (small ゃ ゅ ょ)",bn:"যুক্ত শব্দ (ছোট ゃ ゅ ょ)"},
  kanaTips:{en:"Two small rules: a small っ doubles the next sound (きって = kitte). A long sound adds a vowel in hiragana (おかあさん) and a ー in katakana (コーヒー).",bn:"দুইটা ছোট নিয়ম: ছোট っ পরের শব্দকে দ্বিগুণ করে (きって = kitte)। লম্বা শব্দে hiragana-য় স্বরবর্ণ যোগ হয় (おかあさん), আর katakana-য় ー (コーヒー)।"},
  phrasesP:{en:"Phrases you will use from your first day in Japan: at school, at work and in daily life.",bn:"জাপানে প্রথম দিন থেকেই যেসব বাক্য লাগবে: স্কুলে, কাজে আর দৈনন্দিন জীবনে।"},
@@ -878,22 +891,22 @@ function notFoundPage(L){
   <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn2" href="index.html">${L==="bn"?"হোমে যান":"Go home"}</a><a class="btn2 ghost" href="n5.html">N5 ${L==="bn"?"থেকে শুরু":"start"}</a><a class="btn2 ghost" href="jlpt-tests.html">${L==="bn"?"মক টেস্ট":"Mock tests"}</a></p>
 </div></section>`;
 }
-const PAGESET = [["exams","jlpt-tests.html",{en:"JLPT mock tests",bn:"জেএলপিটি মক টেস্ট"},jlptIndex],["motivation","motivation.html",T.motivation,motivationPage],["levels","n5-kana.html","Hiragana & Katakana",L=>kanaPage(L)],["levels","n5-phrases.html","N5 Phrases",L=>phrasesPage(L)],["home","index.html","",home],["exams","exams.html",T.exams,exams],["help","help.html",T.help,help],["reading","reading.html",T.reading,readingHub],["about","about.html",T.about,about],["japan","study-in-japan.html",T.japan,studyJapan],["contact","contact.html",T.contact,contactPage],["privacy","privacy.html",T.privacy,privacyPage]];
+const PAGESET = [["exams","jlpt-tests.html",{en:"JLPT mock tests",bn:"JLPT মক টেস্ট"},jlptIndex],["motivation","motivation.html",T.motivation,motivationPage],["levels","n5-kana.html",{en:"Hiragana & Katakana",bn:"বর্ণমালা: হিরাগানা ও কাতাকানা"},L=>kanaPage(L)],["levels","n5-phrases.html",{en:"N5 Phrases",bn:"N5 দরকারি বাক্য"},L=>phrasesPage(L)],["home","index.html","",home],["exams","exams.html",T.exams,exams],["help","help.html",T.help,help],["reading","reading.html",T.reading,readingHub],["about","about.html",T.about,about],["japan","study-in-japan.html",T.japan,studyJapan],["contact","contact.html",T.contact,contactPage],["privacy","privacy.html",T.privacy,privacyPage]];
 for (const lv of Object.keys(LS)){
-  PAGESET.push(["levels",`${lv}-lessons.html`,`${UP(lv)} Lessons`,L=>lessonsIndex(L,lv)]);
-  LS[lv].list.forEach((l,i)=>PAGESET.push(["levels",`${lv}-lesson-${i+LS[lv].start}.html`,`${UP(lv)} Lesson ${i+LS[lv].start} ${l.t.en}`,L=>lessonPage(L,lv,i)]));
+  PAGESET.push(["levels",`${lv}-lessons.html`,{en:`${UP(lv)} Lessons`,bn:`${UP(lv)} পাঠ`},L=>lessonsIndex(L,lv)]);
+  LS[lv].list.forEach((l,i)=>PAGESET.push(["levels",`${lv}-lesson-${i+LS[lv].start}.html`,{en:`${UP(lv)} Lesson ${i+LS[lv].start}: ${l.t.en}`,bn:`${UP(lv)} পাঠ ${i+LS[lv].start}: ${l.t.bn}`},L=>lessonPage(L,lv,i)]));
 }
 for (const lv of LEVELS) EX[lv].forEach((_,i)=>PAGESET.push(["exams",`jlpt-${lv}-${i+1}.html`,`JLPT ${UP(lv)} 模擬試験 ${i+1}`,L=>jlptExam(L,lv,i+1)]));
 for (const lv of LEVELS){
   PAGESET.push(["levels",`${lv}.html`,UP(lv),L=>hub(L,lv)]);
-  PAGESET.push(["levels",`${lv}-vocab.html`,UP(lv)+" "+T.vocab.en,L=>lvVocab(L,lv)]);
-  if(SPLITV.has(lv)&&D[lv].vocabGroups) D[lv].vocabGroups.forEach((g,i)=>PAGESET.push(["levels",`${lv}-vocab-${i+1}.html`,`${UP(lv)} ${g.topic.en}`,L=>lvVocabTopic(L,lv,i)]));
-  PAGESET.push(["levels",`${lv}-kanji.html`,UP(lv)+" Kanji",L=>lvKanji(L,lv)]);
-  PAGESET.push(["levels",`${lv}-grammar.html`,UP(lv)+" Grammar",L=>lvGrammar(L,lv)]);
-  PAGESET.push(["levels",`${lv}-test.html`,UP(lv)+" Practice test",L=>lvTest(L,lv)]);
+  PAGESET.push(["levels",`${lv}-vocab.html`,{en:UP(lv)+" "+T.vocab.en,bn:UP(lv)+" "+T.vocab.bn},L=>lvVocab(L,lv)]);
+  if(SPLITV.has(lv)&&D[lv].vocabGroups) D[lv].vocabGroups.forEach((g,i)=>PAGESET.push(["levels",`${lv}-vocab-${i+1}.html`,{en:`${UP(lv)} ${g.topic.en}`,bn:`${UP(lv)} ${g.topic.bn}`},L=>lvVocabTopic(L,lv,i)]));
+  PAGESET.push(["levels",`${lv}-kanji.html`,{en:UP(lv)+" Kanji",bn:UP(lv)+" কানজি"},L=>lvKanji(L,lv)]);
+  PAGESET.push(["levels",`${lv}-grammar.html`,{en:UP(lv)+" Grammar",bn:UP(lv)+" গ্রামার"},L=>lvGrammar(L,lv)]);
+  PAGESET.push(["levels",`${lv}-test.html`,{en:UP(lv)+" Practice test",bn:UP(lv)+" অনুশীলন পরীক্ষা"},L=>lvTest(L,lv)]);
   PAGESET.push(["reading",`reading-${lv}.html`,{en:`${UP(lv)} Reading`,bn:`${UP(lv)} রিডিং`},L=>readingLevel(L,lv)]);
   PAGESET.push(["reading",`listening-${lv}.html`,{en:`${UP(lv)} Listening`,bn:`${UP(lv)} লিসেনিং`},L=>listeningLevel(L,lv)]);
-  D[lv].reading.forEach((r,i)=>PAGESET.push(["reading",`reading-${lv}-${i+1}.html`,`${UP(lv)} ${r.t.en}`,L=>readingPage(L,lv,i)]));
+  D[lv].reading.forEach((r,i)=>PAGESET.push(["reading",`reading-${lv}-${i+1}.html`,{en:`${UP(lv)} ${r.t.en}`,bn:`${UP(lv)} ${r.t.bn}`},L=>readingPage(L,lv,i)]));
 }
 for (const [k,f,ti,fn] of FX.PAGES) PAGESET.push([k,f,ti,fn]);
 const COUNTS = Object.fromEntries(LEVELS.map(lv=>[lv,{words:D[lv].vocab.length}]));

@@ -28,7 +28,7 @@ const phrases=[
   P("お疲れさまです","おつかれさまです","Thanks for your hard work (to coworkers)","সহকর্মীদের ধন্যবাদ জানাতে"),P("失礼します","しつれいします","Excuse me (entering/leaving a room)","ঢোকা/বের হওয়ার সময় ‘মাফ করবেন’")]}];
 const tips=[
  {en:"Learn hiragana first (1–2 weeks), then katakana. Don't rely on romaji.",bn:"প্রথমে hiragana শিখুন (১–২ সপ্তাহ), তারপর katakana। Romaji-র উপর ভরসা করবেন না।"},
- {en:"Study a little every day: 10 new words, 2–3 kanji and one grammar point is enough.",bn:"প্রতিদিন অল্প অল্প পড়ুন: ১০টা নতুন শব্দ, ২–৩টা kanji আর একটা Grammar যথেষ্ট।"},
+ {en:"Study a little every day: 10 new words, 2–3 kanji and one grammar point is enough.",bn:"প্রতিদিন অল্প অল্প পড়ুন: ১০টা নতুন শব্দ, ২–৩টা কানজি আর একটা গ্রামার যথেষ্ট।"},
  {en:"Say every example sentence out loud. Speaking helps you remember.",bn:"প্রতিটা উদাহরণ জোরে জোরে বলুন। বললে মনে থাকে বেশি।"},
  {en:"Review yesterday's words before learning new ones.",bn:"নতুন শব্দ শেখার আগে গতকালের শব্দগুলো একবার দেখে নিন।"},
  {en:"Listen to easy Japanese every day: anime with Japanese subtitles, NHK News Web Easy, or YouTube.",bn:"প্রতিদিন সহজ জাপানি শুনুন: জাপানি সাবটাইটেলসহ anime, NHK News Web Easy বা YouTube।"},

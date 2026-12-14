@@ -12,8 +12,8 @@ const UP = s => s.toUpperCase();
 
 const T = {
   search:{en:"Search",bn:"খুঁজুন"},
-  searchT:{en:"Search words, kanji and grammar",bn:"শব্দ, kanji আর grammar খুঁজুন"},
-  searchP:{en:"Type Japanese (kanji, hiragana or katakana), English or Bangla.",bn:"জাপানি (kanji, hiragana বা katakana), ইংরেজি বা বাংলায় লিখুন।"},
+  searchT:{en:"Search words, kanji and grammar",bn:"শব্দ, কানজি আর গ্রামার খুঁজুন"},
+  searchP:{en:"Type Japanese (kanji, hiragana or katakana), English or Bangla.",bn:"জাপানি (কানজি, hiragana বা katakana), ইংরেজি বা বাংলায় লিখুন।"},
   cards:{en:"Flashcards",bn:"ফ্ল্যাশকার্ড"},
   cardsT:{en:"Flashcards with spaced review",bn:"ফ্ল্যাশকার্ড: সময় মেনে রিভিউ"},
   cardsP:{en:"Look at the word, say the reading, then check. Words you know come back later; words you miss come back soon. Your progress is saved in this browser.",bn:"শব্দটা দেখুন, উচ্চারণ বলুন, তারপর মিলিয়ে নিন। যেগুলো পারেন সেগুলো পরে আবার আসবে, যেগুলো ভুল হয় সেগুলো তাড়াতাড়ি আসবে। অগ্রগতি এই ব্রাউজারেই সেভ থাকে।"},
@@ -22,7 +22,7 @@ const T = {
   practiceCards:{en:"Practice these words as flashcards",bn:"এই শব্দগুলো ফ্ল্যাশকার্ডে অনুশীলন করুন"},
   offline:{en:"You are offline",bn:"আপনি এখন অফলাইনে"},
   scan:{en:"Furigana scanner",bn:"ফুরিগানা স্ক্যানার"},
-  scanP:{en:"Take a photo of Japanese text (or paste the text). The page reads it, puts hiragana over the kanji, and shows what the words and the whole text mean.",bn:"জাপানি লেখার ছবি তুলুন (বা লেখাটা পেস্ট করুন)। পাতাটা লেখাটা পড়ে নেবে, kanji-র ওপর hiragana বসাবে, আর শব্দগুলো ও পুরো লেখার বাংলা অর্থ দেখাবে।"},
+  scanP:{en:"Take a photo of Japanese text (or paste the text). The page reads it, puts hiragana over the kanji, and shows what the words and the whole text mean.",bn:"জাপানি লেখার ছবি তুলুন (বা লেখাটা পেস্ট করুন)। পাতাটা লেখাটা পড়ে নেবে, কানজির ওপর hiragana বসাবে, আর শব্দগুলো ও পুরো লেখার বাংলা অর্থ দেখাবে।"},
 };
 
 /* ---------- study data ---------- */

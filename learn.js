@@ -166,7 +166,7 @@ function initSearch(box){
     var q = norm(inp.value);
     try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(inp.value.trim()) : location.pathname); } catch(e){}
     if (!idx) { cnt.textContent = tr("লোড হচ্ছে…", "Loading…"); return; }
-    if (!q) { res.innerHTML = ""; cnt.textContent = tr("মোট " + num(idx.length) + "টা শব্দ, kanji, grammar আর পাঠ থেকে খুঁজুন।", "Search " + idx.length + " words, kanji, grammar points and lessons."); return; }
+    if (!q) { res.innerHTML = ""; cnt.textContent = tr("মোট " + num(idx.length) + "টা শব্দ, কানজি, গ্রামার আর পাঠ থেকে খুঁজুন।", "Search " + idx.length + " words, kanji, grammar points and lessons."); return; }
     var hits = [];
     idx.forEach(function(e){ if (lvSel !== "all" && e.lv !== lvSel) return; var s = score(e, q); if (s) hits.push([s, e]); });
     hits.sort(function(a, b){ return b[0] - a[0] || LEVELS.indexOf(a[1].lv) - LEVELS.indexOf(b[1].lv); });
