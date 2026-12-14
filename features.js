@@ -112,7 +112,7 @@ function scannerPage(L){
   const J = s => `<span class="jp" lang="ja">${s}</span>`;
   return `<section class="band"><div class="wrap narrow">
   <h1 class="h2">${esc(t(T.scan))}</h1><p>${esc(t(T.scanP))}</p>
-  <p class="callout soft sc-privacy">${bn?"🔒 ছবি আপনার ফোন/কম্পিউটারেই থাকে, কোথাও আপলোড হয় না। লেখা পড়া (OCR) আর ফুরিগানা এই ব্রাউজারের ভেতরেই হয়। শুধু আপনি “বাংলায় অনুবাদ করুন” চাপলে লেখাটা (ছবি না) অনুবাদের জন্য MyMemory-তে পাঠানো হয়।":"🔒 Your photo stays on your device and is never uploaded. Reading the text (OCR) and the furigana happen inside this browser. Only when you press “Translate” is the text (not the photo) sent to MyMemory for translation."}</p>
+  <p class="callout soft sc-privacy">${bn?"🔒 ছবি আপনার ফোন/কম্পিউটারেই থাকে, কোথাও আপলোড হয় না। লেখা পড়া (OCR) আর ফুরিগানা এই ব্রাউজারের ভেতরেই হয়। শুধু আপনি “বাংলায় অনুবাদ করুন” চাপলে লেখাটা (ছবি না) অনুবাদের জন্য Google Translate-এ পাঠানো হয় (না পেলে MyMemory-তে)।":"🔒 Your photo stays on your device and is never uploaded. Reading the text (OCR) and the furigana happen inside this browser. Only when you press “Translate” is the text (not the photo) sent to Google Translate for translation (MyMemory as a backup)."}</p>
   <div id="nsScan" class="sc">
   <section class="card sc-step" aria-labelledby="sc1">
     <h2 id="sc1" class="sc-h"><span class="sc-n">${bn?"১":"1"}</span>${bn?"ছবি দিন":"Add a photo"}</h2>
@@ -152,13 +152,13 @@ function scannerPage(L){
   </section>
   <section class="card sc-step" aria-labelledby="sc5">
     <h2 id="sc5" class="sc-h"><span class="sc-n">${bn?"৫":"5"}</span>${bn?"পুরো লেখার অর্থ":"Meaning of the whole text"}</h2>
-    <p class="note">${bn?"বোতাম চাপলে লেখাটা ফ্রি অনুবাদ সার্ভিস MyMemory-তে পাঠানো হবে। দিনে প্রায় ৫,০০০ অক্ষর পর্যন্ত ফ্রি।":"Pressing the button sends the text to the free MyMemory translation service. About 5,000 characters a day are free."}</p>
+    <p class="note">${bn?"বোতাম চাপলে লেখাটা Google Translate-এ পাঠানো হবে; কাজ না করলে ফ্রি সার্ভিস MyMemory-তে।":"Pressing the button sends the text to Google Translate, or to the free MyMemory service if that fails."}</p>
     <p class="sc-btns"><label class="fc-lab">${bn?"কোন ভাষায়":"Into"} <select class="sc-to"><option value="bn"${bn?" selected":""}>বাংলা</option><option value="en"${bn?"":" selected"}>English</option></select></label><button type="button" class="btn2" data-tr>${bn?"অনুবাদ করুন":"Translate"}</button><a class="btn2 ghost sc-gt" href="https://translate.google.com/?sl=ja&amp;tl=bn&amp;op=translate" target="_blank" rel="noopener">${bn?"Google Translate-এ খুলুন ↗":"Open in Google Translate ↗"}</a></p>
     <div class="sc-tr" hidden><p class="sc-mt"><span class="tag">${bn?"যন্ত্র-অনুবাদ, ভুল থাকতে পারে":"Machine translation, may contain mistakes"}</span></p><p class="sc-trtext" aria-live="polite"></p></div>
   </section>
   </div>
   </div>
-  <p class="note">${bn?"লেখা পড়া: Tesseract.js · ফুরিগানা: kuromoji.js · অনুবাদ: MyMemory। হাতের লেখা, বাঁকা বা ঝাপসা ছবিতে ভুল বেশি হয়। ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।":"Text reading: Tesseract.js · Furigana: kuromoji.js · Translation: MyMemory. Handwriting and tilted or blurry photos give more mistakes. Take the photo straight, close up, in good light."}</p>
+  <p class="note">${bn?"লেখা পড়া: Tesseract.js · ফুরিগানা: kuromoji.js · অনুবাদ: Google Translate / MyMemory। হাতের লেখা, বাঁকা বা ঝাপসা ছবিতে ভুল বেশি হয়। ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।":"Text reading: Tesseract.js · Furigana: kuromoji.js · Translation: MyMemory. Handwriting and tilted or blurry photos give more mistakes. Take the photo straight, close up, in good light."}</p>
 </div></section>
 <script src="${L==="en"?"../":""}scanner.js" defer></script>`;
 }

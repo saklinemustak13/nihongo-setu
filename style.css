@@ -593,7 +593,7 @@ body:has(.exam-run) .totop{bottom:130px}
 nav.mainnav>a,nav.mainnav .nv>a{display:flex;align-items:center;height:40px;box-sizing:border-box}
 .allmenu>summary{height:40px;box-sizing:border-box;padding:0 12px;border-width:1.5px;font-size:16px;line-height:1}
 .allmenu>summary span{line-height:1}
-.allmenu{margin:0!important;align-self:center}
+.allmenu{margin-top:0!important;margin-bottom:0!important;align-self:center}
 /* v1.4 furigana scanner */
 .sc{display:grid;gap:18px;margin:18px 0}
 .sc-step{padding:clamp(16px,4vw,24px)}
@@ -651,3 +651,16 @@ button.btn2:disabled{opacity:.5;cursor:not-allowed}
 .footnav a{padding:0}
 .contactways{padding-left:1.2em;line-height:1.8}
 .contactways li{margin:6px 0}
+/* nav dropdowns on every screen: small ▾ button next to each main item */
+.nv{align-items:center}
+.ddbtn{border:0;background:transparent;color:var(--mut);width:26px;height:40px;margin-inline-start:-6px;display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.ddbtn svg{transition:transform .2s}
+.nv.open .ddbtn svg{transform:rotate(180deg)}
+.nv.open>.ddbtn,.ddbtn:hover{color:var(--g2)}
+@media(max-width:999px){
+ .nv.open .dd{display:block;position:fixed;left:0;right:0;top:var(--hdr,110px);max-height:calc(100vh - var(--hdr,110px));overflow:auto;background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.18);padding:14px max(4vw,14px) 20px;z-index:20}
+}
+@media(min-width:1000px){.nv.open .dd{display:block}}
+/* long topic lists: chips on desktop, a dropdown on phones */
+.tocsel{display:none;width:100%;min-height:46px;margin:6px 0 14px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600}
+@media(max-width:700px){.toc.hasSel{display:none}.tocsel{display:block}}

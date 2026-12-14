@@ -153,6 +153,15 @@ ocrBtn.addEventListener("click", function(){
 
 /* ---------- 3. furigana (kuromoji.js) ---------- */
 var tkP = null, dictP = null, D = null, byReading = null;
+// kuromoji joins dicPath + file name with path.join, which turns "https://cdn…" into "https:/cdn…"
+// and the browser then asks our own site for the files (404). Put the second slash back.
+(function(){
+  var open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(m, u){
+    if (typeof u === "string" && /^https?:\/[^\/]/.test(u)) arguments[1] = u.replace(/^(https?:)\/(?!\/)/, "$1//");
+    return open.apply(this, arguments);
+  };
+})();
 function getTokenizer(){
   if (!tkP) tkP = (window.kuromoji ? Promise.resolve() : loadScript(LIB.kuro[0], LIB.kuro[1])).then(function(){
     return new Promise(function(ok, fail){ window.kuromoji.builder({ dicPath: LIB.dict }).build(function(err, tk){ if (err) fail(err); else ok(tk); }); });
@@ -187,7 +196,8 @@ function analyze(){
     status.textContent = tr("হয়েছে। " + num(W.length) + "টা শব্দ, তার মধ্যে " + num(known) + "টা এই সাইটের শব্দতালিকায় আছে।", "Done. " + W.length + " words, " + known + " of them in this site's word lists.");
     $("#sc3").scrollIntoView({ behavior: "smooth", block: "start" });
   }).catch(function(err){
-    status.textContent = tr("অভিধান লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", "Could not load the dictionary. Check the internet connection and try again.");
+    status.textContent = tr("অভিধান লোড করা যায়নি, তাই ফুরিগানা আর শব্দের অর্থ দেখানো গেল না। নিচে পুরো লেখার অনুবাদ এখনও করা যাবে।", "Could not load the dictionary, so furigana and word meanings are not shown. You can still translate the whole text below.");
+    rubyEl.textContent = text; wordsEl.innerHTML = ""; out.hidden = false;
     if (window.console) console.warn("scanner furigana:", err);
   }).then(function(){ clearTimeout(slow); analyzing = false; goBtn.disabled = false; });
 }
@@ -253,7 +263,7 @@ function wordRow(x){
     '<div class="sc-wt">' + tags + "</div>" + (mean ? '<div class="sc-wm">' + mean + "</div>" : "") + "</li>";
 }
 
-/* ---------- 5. whole-text translation (MyMemory, only on button press) ---------- */
+/* ---------- 5. whole-text translation (Google, MyMemory backup; only on button press) ---------- */
 var enc = window.TextEncoder ? new TextEncoder() : null;
 var bytes = function(s){ return enc ? enc.encode(s).length : unescape(encodeURIComponent(s)).length; };
 function chunks(text){
@@ -268,7 +278,16 @@ function chunks(text){
   return out.filter(function(c){ return c.trim(); });
 }
 function decode(s){ var d = document.createElement("textarea"); d.innerHTML = s; return d.value; }
+// Google's public translate endpoint first (good ja→bn quality, CORS-enabled); MyMemory as a backup.
+function trGoogle(q, to){
+  return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=" + to + "&dt=t&q=" + encodeURIComponent(q.trim()), { credentials: "omit", referrerPolicy: "no-referrer" })
+    .then(function(r){ if (!r.ok) throw new Error("gt " + r.status); return r.json(); })
+    .then(function(j){ var t = (j && j[0] || []).map(function(x){ return x && x[0] || ""; }).join(""); if (!t) throw new Error("gt empty"); return t + (/\n\s*$/.test(q) ? "\n" : " "); });
+}
 function trOne(q, to){
+  return trGoogle(q, to).catch(function(){ return trMM(q, to); });
+}
+function trMM(q, to){
   return fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(q.trim()) + "&langpair=ja|" + to, { credentials: "omit", referrerPolicy: "no-referrer" })
     .then(function(r){ if (r.status === 429) { var e = new Error("quota"); e.quota = true; throw e; } if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function(j){
