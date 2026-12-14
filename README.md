@@ -11,7 +11,7 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 | Path | What it is |
 |---|---|
 | `gen.js` | Site generator: page templates and routing |
-| `data/` | Vocabulary, grammar, lessons, reading, JLPT mock tests, motivation quotes; `readlisten.js`: Reading & Listening guides, extra passages and listening dialogues |
+| `data/` | Vocabulary, grammar, lessons, reading, JLPT mock tests, motivation quotes; `readlisten.js`: Reading & Listening guides, extra passages and listening dialogues; `n5grammar-extra.js` / `n4grammar-extra.js`: grammar outside the lessons |
 | `features.js` | Build: search/flashcard data, search, flashcards and progress pages, SEO tags, sitemap, manifest, service worker |
 | `app.js` | Browser JavaScript: mock-test scoring, practice answers, motivation slider, animations |
 | `learn.js` | Browser JavaScript: listen buttons, search, flashcards (spaced review), progress, offline |
@@ -20,6 +20,7 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 | `style.css` | All styles (light and dark mode) |
 | `art.js`, `art2.js` | Original SVG illustrations |
 | `site_assets/` | Photo, app icons and share image |
+| `tools/check-data.js` | Data checks (shapes, answer keys, duplicates, punctuation). Run `node tools/check-data.js` before committing data |
 | `CHANGELOG.md` | Version history |
 | `.github/workflows/pages.yml` | Build and deploy |
 
@@ -29,6 +30,11 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 npm run build
 ```
 Then serve `site/` (for example `npx serve site`) and open it. Search and flashcards load `data/study.json`, so they need a local server, not `file://`.
+
+## Data rules
+
+- A word or kanji belongs to the lowest level that has it. `gen.js` hides a word at a higher level if a lower level has the same word and reading (N1 “Synonyms & Similar Words” is the exception).
+- Japanese examples end with 。 (or ？/！), Bangla with ।; each practice question has one defensible answer.
 
 ## Furigana scanner (`scanner.html`)
 
