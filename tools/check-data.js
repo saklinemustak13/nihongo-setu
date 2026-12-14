@@ -89,6 +89,23 @@ for (const lv of LV) {
   }
 }
 
+// ---------- grammar outside the lessons (v1.6): strict checks, no repeat of a lesson point ----------
+for (const lv of ["n5", "n4"]) {
+  if (!has(lv + "grammar-extra.js")) continue;
+  const lessonPats = new Set(["n5lessons.js", "n4lessons.js"].flatMap(f => R(f).flatMap(l => l.g.map(g => normPat(g.p)))));
+  const seen = new Set();
+  for (const x of R(lv + "grammar-extra.js")) {
+    const where = `${lv} grammar-extra ${x.p}`;
+    for (const f of ["p", "en", "bn", "j", "h", "men", "mbn"]) if (!x[f]) err(`${where}: missing ${f}`);
+    strictJp(where, x.j); strictJp(where + " (hiragana)", x.h); strictBn(where + " (mbn)", x.mbn); strictBn(where + " (bn)", x.bn);
+    if (/[一-龯]/.test(x.h)) err(`${where}: hiragana line has kanji: ${x.h}`);
+    const k = normPat(x.p);
+    if (lessonPats.has(k)) err(`${where}: already taught in a lesson`);
+    if (seen.has(k)) err(`${where}: duplicate`); seen.add(k);
+    if (gramLv[k]) warn(`${where}: also in ${gramLv[k]} grammar list`);
+  }
+}
+
 // ---------- practice tests (lvTest) and lesson quizzes ----------
 function checkQ(where, q) {
   if (!q.q || !Array.isArray(q.o) || q.o.length < 2) return err(`${where}: bad question shape`);

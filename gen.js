@@ -192,6 +192,17 @@ Object.assign(T,{
 });
 T.japan={en:"Study in Japan",bn:"জাপানে পড়া"};
 const LS = {n5:{list:require("./data/n5lessons.js"),start:1,book:"Minna no Nihongo Shokyu I",range:"1–25"},n4:{list:require("./data/n4lessons.js"),start:26,book:"Minna no Nihongo Shokyu II",range:"26–50"}};
+{ // v1.6: grammar outside the lessons (data/n5grammar-extra.js, data/n4grammar-extra.js). N5 keeps its review list and adds the extras;
+  // the old N4 list (6 points) is dropped because all 6 are taught in the N5 lessons. gCount = lesson points + extras.
+  for(const lv of Object.keys(LS)){
+    const f=path.join(__dirname,"data",lv+"grammar-extra.js"); if(!fs.existsSync(f)) continue;
+    const more=require(f), lp=LS[lv].list.reduce((a,l)=>a+l.g.length,0);
+    D[lv].grammarReview = lv==="n5" ? D[lv].grammar : [];
+    D[lv].grammarMore = more;
+    D[lv].grammar = [...D[lv].grammarReview, ...more];
+    D[lv].gCount = lp + more.length;
+  }
+}
 Object.assign(T,{lessons:{en:"Lessons",bn:"পাঠ"},lessonW:{en:"Lesson",bn:"পাঠ"},
  lessonsP:{en:"25 lessons that follow the same order as {book} (Lessons {range}). Study each lesson here alongside your textbook: grammar, new words and a quick check. All explanations, examples and questions on this site are our own.",bn:"২৫টা পাঠ, {book} (পাঠ {range})-এর একই ক্রমে সাজানো। বইয়ের পাশাপাশি এখানে প্রতিটা পাঠ পড়ুন: গ্রামার, নতুন শব্দ আর ছোট পরীক্ষা। এই সাইটের সব ব্যাখ্যা, উদাহরণ আর প্রশ্ন আমাদের নিজেদের লেখা।"},
  newWords:{en:"New words",bn:"নতুন শব্দ"},check:{en:"Quick check",bn:"ছোট পরীক্ষা"},prev:{en:"Previous",bn:"আগের"},
@@ -639,9 +650,13 @@ function lvKanji(L, lv){
 function lvGrammar(L, lv){
   const t=o=>o[L], d=D[lv];
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"grammar")}
-  <h1 class="h2">${UP(lv)} · ${esc(t(T.grammar))} <span class="count">${d.grammar.length}</span></h1><p>${esc(t(T.gramP2))}</p>
-  ${LS[lv]?(()=>{const C=LS[lv];return `<details class="topic fold" id="lessons"><summary><h2><span class="eyebrow">${L==="bn"?"ধাপে ধাপে":"STEP BY STEP"}</span>${esc(t(T.lessons))} ${C.start}–${C.start+C.list.length-1} <span class="count">${C.list.length}</span></h2></summary><p class="note">${L==="bn"?"প্রতিটা পাঠে নতুন শব্দ, ২–৩টা গ্রামার, উদাহরণ আর ছোট কুইজ। শুরু থেকে ক্রমে পড়ুন। নিচে পুরো লেভেলের সব গ্রামার একসাথে।":"Each lesson has new words, 2–3 grammar points, examples and a short quiz. Go in order. All grammar for the level is listed below."}</p><ol class="lessonlist">${C.list.map((l,i)=>`<li><a href="${lv}-lesson-${i+C.start}.html"><span class="ln2">${String(i+C.start).padStart(2,"0")}</span><span><b>${esc(t(l.t))}</b><small class="jp">${l.g.map(x=>x.p).slice(0,3).join(" · ")}</small></span></a></li>`).join("")}</ol></details><h2 class="h3" style="margin-top:28px">${L==="bn"?"সব গ্রামার":"All grammar"}</h2>`;})():""}
-  ${d.grammarGroups?(()=>{let n=0;return `<div class="toc" role="navigation" aria-label="Topics">${d.grammarGroups.map((g,i)=>`<a href="#g${i+1}">${esc(t(g))} <span>${g.items.length}</span></a>`).join("")}</div>`+
+  <h1 class="h2">${UP(lv)} · ${esc(t(T.grammar))} <span class="count">${d.gCount||d.grammar.length}</span></h1><p>${esc(t(T.gramP2))}</p>
+  ${LS[lv]?(()=>{const C=LS[lv];return `<details class="topic fold" id="lessons"><summary><h2><span class="eyebrow">${L==="bn"?"ধাপে ধাপে":"STEP BY STEP"}</span>${esc(t(T.lessons))} ${C.start}–${C.start+C.list.length-1} <span class="count">${C.list.length}</span></h2></summary><p class="note">${L==="bn"?"প্রতিটা পাঠে নতুন শব্দ, ৩–৫টা গ্রামার, উদাহরণ আর ছোট কুইজ। শুরু থেকে ক্রমে পড়ুন। প্রতিটা পাঠের সব গ্রামার তালিকায় দেখা যাচ্ছে।":"Each lesson has new words, 3–5 grammar points, examples and a short quiz. Go in order. Every lesson's grammar points are shown in the list."}</p><ol class="lessonlist">${C.list.map((l,i)=>`<li><a href="${lv}-lesson-${i+C.start}.html"><span class="ln2">${String(i+C.start).padStart(2,"0")}</span><span><b>${esc(t(l.t))}</b><small class="jp">${l.g.map(x=>x.p).join(" · ")}</small></span></a></li>`).join("")}</ol></details>${d.grammarMore?(()=>{const lp=C.list.reduce((a,l)=>a+l.g.length,0);const hd=(bn,en,n,id)=>`<h2 class="h3" id="${id}" style="margin-top:28px">${L==="bn"?bn:en} <span class="count">${n}</span></h2>`;
+    const card=(g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div><div class="lbl">${esc(t(T.gExp))}</div><div>${esc(L==="en"?g.en:g.bn)}</div><div class="lbl">${esc(t(T.gEx))}</div><div class="ex jp" lang="ja">${g.j}</div><div class="kana jp" lang="ja">${g.h}</div><div>${esc(L==="en"?g.men:g.mbn)}</div></article>`;
+    return `<p class="note">${L==="bn"?`পাঠে ${lp}টা গ্রামার পয়েন্ট + পাঠের বাইরে আরও ${d.grammarMore.length}টা = মোট ${lp+d.grammarMore.length}টা।`:`${lp} grammar points in the lessons + ${d.grammarMore.length} more outside the lessons = ${lp+d.grammarMore.length} in all.`}</p>`+
+     hd(`পাঠের বাইরে আরও ${UP(lv)} গ্রামার`,`More ${UP(lv)} grammar (not in the lessons)`,d.grammarMore.length,"more")+`<div class="two">${d.grammarMore.map(card).join("")}</div>`+
+     (d.grammarReview.length?hd("রিভিশন: মূল গ্রামার এক নজরে","Review: the key points at a glance",d.grammarReview.length,"review")+`<div class="two">${d.grammarReview.map(card).join("")}</div>`:"");})():`<h2 class="h3" style="margin-top:28px">${L==="bn"?"সব গ্রামার":"All grammar"}</h2>`}`;})():""}
+  ${d.grammarMore?"":d.grammarGroups?(()=>{let n=0;return `<div class="toc" role="navigation" aria-label="Topics">${d.grammarGroups.map((g,i)=>`<a href="#g${i+1}">${esc(t(g))} <span>${g.items.length}</span></a>`).join("")}</div>`+
     d.grammarGroups.map((g,i)=>`<details class="topic fold" id="g${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${esc(t(g))} <span class="count">${g.items.length}</span></h2></summary><div class="two">${g.items.map(x=>`<article class="card"><p class="gh"><span class="eyebrow">${String(++n).padStart(3,"0")}</span><br><span class="pat jp" lang="ja">${x[0]}</span></p><p><span class="lbl">${esc(t(T.gExp))}</span><br><b>${esc(L==="en"?x[2]:x[1])}</b><br><span class="kana">${esc(L==="en"?x[1]:x[2])}</span></p><p><span class="lbl">${esc(t(T.gEx))}</span><br><span class="ex jp" lang="ja">${x[3]}</span><br>${esc(x[4])}</p>${x[5]?`<p class="vsim"><span>${L==="bn"?"কাছাকাছি":"Similar"}</span>${esc(x[5])}</p>`:""}</article>`).join("")}</div></details>`).join("");})():`<div class="two">${d.grammar.map((g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div>
     <div class="lbl">${esc(t(T.gExp))}</div><div>${esc(L==="en"?g.en:g.bn)}</div>
     <div class="lbl">${esc(t(T.gEx))}</div><div class="ex jp" lang="ja">${g.j}</div><div class="kana jp" lang="ja">${g.h}</div><div>${esc(L==="en"?g.men:g.mbn)}</div></article>`).join("")}</div>`}
@@ -800,7 +815,7 @@ function lessonsIndex(L,lv){
   const num=i=>i+C.start;
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"lessons")}
   <h1 class="h2">${UP(lv)} · ${esc(t(T.lessons))} <span class="count">${LL.length}</span></h1><p>${esc(t(T.lessonsP).replace("{book}",C.book).replace("{range}",L==="bn"?C.range.replace(/\d/g,c=>"০১২৩৪৫৬৭৮৯"[c]):C.range))}</p>
-  <ol class="lessonlist">${LL.map((l,i)=>`<li><a href="${lv}-lesson-${num(i)}.html"><span class="ln2">${String(num(i)).padStart(2,"0")}</span><span><b>${esc(t(l.t))}</b><small class="jp">${l.g.map(x=>x.p).slice(0,3).join(" · ")}</small></span></a></li>`).join("")}</ol>
+  <ol class="lessonlist">${LL.map((l,i)=>`<li><a href="${lv}-lesson-${num(i)}.html"><span class="ln2">${String(num(i)).padStart(2,"0")}</span><span><b>${esc(t(l.t))}</b><small class="jp">${l.g.map(x=>x.p).join(" · ")}</small></span></a></li>`).join("")}</ol>
 </div></section>`;
 }
 function lessonPage(L,lv,i){
