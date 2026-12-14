@@ -154,7 +154,7 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
     D.n5.vocab=D.n5.vocabGroups.flatMap(g=>g.words);
   }
   if(fs.existsSync(path.join(__dirname,"data","n4vocab.js"))){ D.n4.vocabGroups=require("./data/n4vocab.js"); D.n4.vocab=D.n4.vocabGroups.flatMap(g=>g.words); }
-  { // v1.6: a word (same word + reading) is shown only at the lowest level that has it, so counts, search and flashcards
+  if(process.env.DEDUP_VOCAB){ // off by owner's choice (Dec 2026): every level shows its full word list. v1.6 rule: a word (same word + reading) is shown only at the lowest level that has it, so counts, search and flashcards
     // do not repeat it. "Synonyms & Similar Words" (N1) is kept whole because it compares words on purpose.
     const KEEP=new Set(["Synonyms & Similar Words"]), lower=new Set();
     for(const lv of LEVELS){
