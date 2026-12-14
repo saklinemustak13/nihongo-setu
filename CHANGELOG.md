@@ -2,6 +2,31 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## v1.6 — 2026-12
+
+Audit of every page and every topic before the 1 January 2027 launch, then fixes and new content. Full findings: `reports/2026-12-15-audit.md`.
+
+Fixed
+- **Bangla page titles**: level pages (N5 Grammar, N4 Lesson 30 …, N3 School & Study, reading passages) had English `<title>`s on the Bangla site. Now Bangla (`N5 গ্রামার`, `N4 পাঠ 30: …`).
+- **Mixed names**: Bangla text used “kanji”, “Grammar”, “ব্যাকরণ” and “On/Kun reading” while the tabs say কানজি and গ্রামার. Now কানজি, গ্রামার, অন রিডিং, কুন রিডিং everywhere (search box, home, mock-test section names, kanji page, motivation quotes).
+- **Questions with two right answers**: 7 practice-test questions and 16 N4 lesson-quiz questions had a second grammatical option (for example かして くださいませんか next to いただけませんか, 地震の とき next to 場合). The extra correct options were replaced.
+- **Same word in two levels**: 321 words were listed again at a higher level (for example 授業 and 病院 in N3). A word is now shown only at the lowest level that has it, so counts, search and flashcards no longer repeat it (N1 “Synonyms & Similar Words” keeps its comparisons). Shown counts before new content: N4 461 → 422, N3 639 → 382, N2 1,097 → 1,074, N1 1,545 → 1,543.
+- **N4 grammar list**: “All grammar” showed only 6 points, and all 6 are N5 lesson points.
+- **N1 grammar**: 3 repeated points removed; the two uses of 〜をもって are labelled.
+
+New content (all original)
+- **N4 grammar: +35 points** not taught in Lessons 26–50 (はじめる/おわる/つづける, ずに, てくる/ていく, という, まま, ことがある, あいだ(に), おきに, によると, ように言う, のように …). N4 grammar page: 87 lesson points + 35 = 122.
+- **N5 grammar: +14 points** not in the lessons (ね/よ, 疑問詞も～ない, 疑問詞が, だけ, ごろ, ぐらい, ぜんぜん～ない, をください …). N5: 103 lesson points + 14 = 117, plus the 40-point review list.
+- **Practice tests N4–N1: 10 → 20 questions each.**
+- **Phrases: 34 → 61** with four new groups: shopping & konbini, station, city office & bank, hospital & emergency.
+- **N4 vocabulary: +108 words** in four new topics (Weather & Nature, Hobbies & Culture, Life in Japan: Rules & Offices, Phone, Computer & Small Things). Shown: 422 → 530.
+- **N3 vocabulary: +63 words** in a new topic, Society & Key Words. Shown: 382 → 431.
+- **N5 kanji: 95 → 99** (本, 間, 言, 立).
+
+Improved
+- The lesson list in the Grammar tab shows every grammar point of each lesson (was the first 3).
+- `tools/check-data.js`: checks data shapes, answer keys, repeated options, duplicates inside and across levels, and 。/। at the end of examples. Run `node tools/check-data.js` before every commit (`--warn` lists cross-level repeats).
+
 ## v1.5 — 2026-12
 
 Launch basics (before the public launch on 1 January 2027).

@@ -25,10 +25,23 @@ const phrases=[
   P("大丈夫です","だいじょうぶです","I'm OK / It's fine","ঠিক আছি / সমস্যা নেই"),P("お願いします","おねがいします","Please (request)","অনুগ্রহ করে")]},
  {t:{en:"At work / part-time job",bn:"কাজে / পার্ট-টাইম চাকরিতে"},items:[
   P("おはようございます","おはようございます","Used as a greeting at the start of a shift, any time of day","কাজে ঢোকার সময় দিনের যেকোনো সময় বলা হয়"),P("いらっしゃいませ","いらっしゃいませ","Welcome (to customers)","স্বাগতম (গ্রাহককে)"),P("少々お待ちください","しょうしょう おまち ください","Please wait a moment","একটু অপেক্ষা করুন"),P("かしこまりました","かしこまりました","Certainly (polite 'understood')","অবশ্যই / বুঝেছি (খুব ভদ্র)"),
-  P("お疲れさまです","おつかれさまです","Thanks for your hard work (to coworkers)","সহকর্মীদের ধন্যবাদ জানাতে"),P("失礼します","しつれいします","Excuse me (entering/leaving a room)","ঢোকা/বের হওয়ার সময় ‘মাফ করবেন’")]}];
+  P("お疲れさまです","おつかれさまです","Thanks for your hard work (to coworkers)","সহকর্মীদের ধন্যবাদ জানাতে"),P("失礼します","しつれいします","Excuse me (entering/leaving a room)","ঢোকা/বের হওয়ার সময় ‘মাফ করবেন’")]},
+ {t:{en:"Shopping & convenience store",bn:"কেনাকাটা ও কনবিনি"},items:[
+  P("袋はいりません","ふくろは いりません","I don't need a bag","ব্যাগ লাগবে না"),P("温めてください","あたためて ください","Please heat it up","গরম করে দিন"),P("カードで払えますか","カードで はらえますか","Can I pay by card?","কার্ডে টাকা দেওয়া যাবে?"),P("試着してもいいですか","しちゃくしても いいですか","May I try it on?","পরে দেখতে পারি?"),
+  P("もう少し安いのはありますか","もう すこし やすいのは ありますか","Do you have a slightly cheaper one?","আরেকটু সস্তা কিছু আছে?"),P("別々にお願いします","べつべつに おねがいします","Separately, please (paying)","আলাদা আলাদা বিল করুন"),P("領収書をください","りょうしゅうしょを ください","A receipt, please (with the shop's stamp)","রশিদ দিন")]},
+ {t:{en:"Station & getting around",bn:"স্টেশন ও পথ চলা"},items:[
+  P("～までいくらですか","～まで いくらですか","How much is it to ~?","~ পর্যন্ত ভাড়া কত?"),P("この電車は～に止まりますか","この でんしゃは ～に とまりますか","Does this train stop at ~?","এই ট্রেন কি ~-এ থামে?"),P("～へ行きたいんですが","～へ いきたいんですが","I'd like to go to ~ (asking the way)","আমি ~-এ যেতে চাই (পথ জানতে)"),
+  P("乗り換えはどこですか","のりかえは どこですか","Where do I change trains?","কোথায় ট্রেন বদলাতে হবে?"),P("道に迷いました","みちに まよいました","I'm lost","পথ হারিয়ে ফেলেছি"),P("ここに書いてください","ここに かいて ください","Please write it here","এখানে লিখে দিন")]},
+ {t:{en:"City office, bank & home",bn:"সিটি অফিস, ব্যাংক ও বাসা"},items:[
+  P("転入届を出したいんですが","てんにゅうとどけを だしたいんですが","I'd like to register my new address","নতুন ঠিকানা নিবন্ধন করতে চাই"),P("在留カードです","ざいりゅうカードです","Here is my residence card","এই যে আমার রেসিডেন্স কার্ড"),P("口座を作りたいんですが","こうざを つくりたいんですが","I'd like to open a bank account","একটা ব্যাংক অ্যাকাউন্ট খুলতে চাই"),
+  P("書き方を教えてください","かきかたを おしえて ください","Please tell me how to fill this in","কীভাবে পূরণ করব বলে দিন"),P("はんこを持っていません","はんこを もって いません","I don't have a name stamp (hanko)","আমার হাঙ্কো (নামের সিল) নেই"),P("ごみの日はいつですか","ごみの ひは いつですか","Which day is garbage day?","কোন দিন ময়লা ফেলার দিন?")]},
+ {t:{en:"Hospital & emergency",bn:"হাসপাতাল ও জরুরি অবস্থা"},items:[
+  P("気分が悪いです","きぶんが わるいです","I feel sick","শরীর খারাপ লাগছে"),P("熱があります","ねつが あります","I have a fever","জ্বর আছে"),P("ここが痛いです","ここが いたいです","It hurts here","এখানে ব্যথা"),P("保険証を持っています","ほけんしょうを もって います","I have my health insurance card","আমার স্বাস্থ্য বীমা কার্ড আছে"),
+  P("薬のアレルギーがあります","くすりの アレルギーが あります","I'm allergic to some medicine","কিছু ওষুধে আমার অ্যালার্জি আছে"),P("火事です","かじです","Fire!","আগুন লেগেছে!"),P("警察を呼んでください","けいさつを よんで ください","Please call the police","পুলিশ ডাকুন"),P("英語が話せる人はいますか","えいごが はなせる ひとは いますか","Is there anyone who speaks English?","ইংরেজি বলতে পারে এমন কেউ আছেন?")]}
+];
 const tips=[
  {en:"Learn hiragana first (1–2 weeks), then katakana. Don't rely on romaji.",bn:"প্রথমে hiragana শিখুন (১–২ সপ্তাহ), তারপর katakana। Romaji-র উপর ভরসা করবেন না।"},
- {en:"Study a little every day: 10 new words, 2–3 kanji and one grammar point is enough.",bn:"প্রতিদিন অল্প অল্প পড়ুন: ১০টা নতুন শব্দ, ২–৩টা kanji আর একটা Grammar যথেষ্ট।"},
+ {en:"Study a little every day: 10 new words, 2–3 kanji and one grammar point is enough.",bn:"প্রতিদিন অল্প অল্প পড়ুন: ১০টা নতুন শব্দ, ২–৩টা কানজি আর একটা গ্রামার যথেষ্ট।"},
  {en:"Say every example sentence out loud. Speaking helps you remember.",bn:"প্রতিটা উদাহরণ জোরে জোরে বলুন। বললে মনে থাকে বেশি।"},
  {en:"Review yesterday's words before learning new ones.",bn:"নতুন শব্দ শেখার আগে গতকালের শব্দগুলো একবার দেখে নিন।"},
  {en:"Listen to easy Japanese every day: anime with Japanese subtitles, NHK News Web Easy, or YouTube.",bn:"প্রতিদিন সহজ জাপানি শুনুন: জাপানি সাবটাইটেলসহ anime, NHK News Web Easy বা YouTube।"},
