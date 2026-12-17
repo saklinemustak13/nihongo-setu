@@ -12,14 +12,16 @@ VOICE = {"F": "jf_alpha", "F2": "jf_nezumi", "M": "jm_kumo", "M2": "jm_kumo", "N
 SPEED = {"n5": 0.85, "n4": 0.9, "n3": 0.95, "n2": 1.0, "n1": 1.0}
 need = json.load(open(os.path.join(ROOT, "data/.lis-need.json"), encoding="utf-8"))
 out = os.path.join(ROOT, "audio/listening"); os.makedirs(out, exist_ok=True)
-lvs = sys.argv[1:] or ["n5"]
+lvs = sys.argv[1:] or ["n5"]  # a level ("n4") or single files ("n2-3")
+READ = {"IT": "アイティー", "SNS": "エスエヌエス", "JLPT": "ジェイエルピーティー"}
 def say(text, v, sp):
+    for a, b in READ.items(): text = text.replace(a, b)
     r = g2p(text); ph = r[0] if isinstance(r, tuple) else r
     a, sr = k.create(ph, voice=VOICE[v], speed=sp * (0.95 if v == "M2" else 1), is_phonemes=True)
     return a, sr
 for key, lines in need.items():
     lv = key.split("-")[0]
-    if lv not in lvs: continue
+    if lv not in lvs and key not in lvs: continue
     sp = SPEED[lv]; parts = []; sr = 24000
     for j, (v, text) in enumerate(lines):
         a, sr = say(text, v, sp)
