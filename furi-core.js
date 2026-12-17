@@ -11,6 +11,12 @@ var POST = [
   [/<ruby>月<rt>[^<]+<\/rt><\/ruby>・<ruby>水<rt>[^<]+<\/rt><\/ruby>・<ruby>金<rt>[^<]+<\/rt><\/ruby>/g, R("月","げつ") + "・" + R("水","すい") + "・" + R("金","きん")],
   [/（<ruby>火<rt>[^<]+<\/rt><\/ruby>）/g, "（" + R("火","か") + "）"],
   // 四時 / 七時 / 九時 are よじ / しちじ / くじ (the dictionary reads the number alone: よん, なな, きゅう)
+  // 〜へ／〜に 行った is いった (go), not おこなった (carry out)
+  [/([へに]\s?)<ruby>行<rt>おこな<\/rt><\/ruby>っ/g, "$1" + R("行", "い") + "っ"],
+  [/<ruby>([四七九])<rt>[^<]+<\/rt><\/ruby><ruby>時半<rt>じはん<\/rt><\/ruby>/g, function(m, n){ return R(n + "時半", { "四": "よじはん", "七": "しちじはん", "九": "くじはん" }[n]); }],
+  // 一人 / 二人 are ひとり / ふたり (the dictionary splits them: いち+にん, に+にん)
+  [/<ruby>一<rt>[^<]+<\/rt><\/ruby><ruby>人<rt>[^<]+<\/rt><\/ruby>/g, R("一人", "ひとり")],
+  [/<ruby>二<rt>[^<]+<\/rt><\/ruby><ruby>人<rt>[^<]+<\/rt><\/ruby>/g, R("二人", "ふたり")],
   [/<ruby>([四七九])<rt>[^<]+<\/rt><\/ruby><ruby>時<rt>じ<\/rt><\/ruby>/g, function(m, n){ return R(n + "時", { "四": "よじ", "七": "しちじ", "九": "くじ" }[n]); }]
 ];
 var KANJI = /[㐀-鿿々〆]/;

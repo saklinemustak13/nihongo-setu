@@ -122,7 +122,7 @@ where:{en:"Japan: many test sites and dates each year (you cannot choose your ex
 const F=[
 [{en:"Do I need good English?",bn:"ভালো ইংরেজি জানা লাগবে?"},{en:"No. Tap বাংলা at the top and every page changes to simple Bangla.",bn:"না। উপরে বাংলা চাপুন। সব পাতা সহজ বাংলায় চলে আসবে।"}],
 [{en:"Why is there no Romaji?",bn:"Romaji নেই কেন?"},{en:"Reading hiragana from the start makes you faster. Every word shows its hiragana reading.",bn:"শুরু থেকেই hiragana পড়লে তাড়াতাড়ি শিখবেন। প্রতিটা শব্দের সাথে hiragana দেওয়া আছে।"}],
-[{en:"Is there audio?",bn:"শব্দ (audio) আছে?"},{en:"Yes. Words, examples and the listening practice under “Reading & Listening” are read by your device's own Japanese voice. If you hear nothing, add a Japanese voice in your phone or computer settings.",bn:"হ্যাঁ। শব্দ, উদাহরণ আর “রিডিং ও লিসেনিং”-এর লিসেনিং অনুশীলন আপনার ডিভাইসের নিজস্ব জাপানি ভয়েসে শোনা যায়। কিছু শোনা না গেলে ফোন বা কম্পিউটারের সেটিংসে Japanese voice যোগ করুন।"}],
+[{en:"Is there audio?",bn:"শব্দ (audio) আছে?"},{en:"Yes. The listening practice under “Reading & Listening” has recorded audio: just press play. Words and examples are read by your device's own Japanese voice; if you hear nothing for those, add a Japanese voice in your phone or computer settings.",bn:"হ্যাঁ। “রিডিং ও লিসেনিং”-এর লিসেনিং অনুশীলনে রেকর্ড করা অডিও আছে, শুধু play চাপুন। শব্দ আর উদাহরণ আপনার ডিভাইসের নিজস্ব জাপানি ভয়েসে শোনা যায়; সেগুলো শোনা না গেলে ফোন বা কম্পিউটারের সেটিংসে Japanese voice যোগ করুন।"}],
 [{en:"Which exam should I take first?",bn:"প্রথমে কোন পরীক্ষা দেব?"},{en:"Going to a language school: JLPT N5, NAT-TEST level 5, or JFT-Basic A1. Going to work on SSW: JFT-Basic (A2) or JLPT N4.",bn:"ভাষা স্কুলে যেতে চাইলে: JLPT N5, NAT-TEST লেভেল ৫, বা JFT-Basic A1। SSW-তে কাজে যেতে চাইলে: JFT-Basic (A2) বা JLPT N4।"}]];
 
 const LEVELS = ["n5","n4","n3","n2","n1"];
@@ -239,7 +239,8 @@ const J = {
 function studyJapan(L){
   const t=o=>typeof o==="string"?o:o[L];
   return `<section class="band"><div class="wrap">
-  <h1 class="h2">${esc(t(J.routeT))}</h1><p>${esc(t(J.routeP))}</p>
+  <h1 class="h2">${esc(t(T.japan))}</h1>
+  <h2 class="h3">${esc(t(J.routeT))}</h2><p>${esc(t(J.routeP))}</p>
   <ol class="route">${J.steps.map((s,i)=>`<li class="card"><span class="when">${esc(t(s[0]))}</span><h3>${esc(t(s[1]))}</h3><p>${esc(t(s[2]))}</p></li>`).join("")}</ol>
   <div class="two" style="margin-top:22px">
     <article class="card note-ok"><h2 class="h3">${esc(t(J.mextT))}</h2><p>${esc(t(J.mextP))}</p></article>
@@ -694,7 +695,7 @@ for (const lv of LEVELS){
 Object.assign(T,{readPart:{en:"Reading",bn:"রিডিং"},lisPart:{en:"Listening",bn:"লিসেনিং"},
  rlP:{en:"Practise the two JLPT skills that decide most scores. Each level has a short guide to the real question types, practice with answers and simple explanations, and tips for daily study.",bn:"JLPT-তে বেশিরভাগ নম্বর আসে এই দুই অংশ থেকে। প্রতিটা লেভেলে আছে আসল প্রশ্নের ধরনের ছোট গাইড, উত্তর আর সহজ ব্যাখ্যাসহ অনুশীলন, আর প্রতিদিনের পড়ার টিপস।"},
  rdP:{en:"Short original passages, from notices and messages to opinion essays. Read, answer, then check the explanation.",bn:"নোটিশ, মেসেজ থেকে মতামতের প্রবন্ধ পর্যন্ত নিজস্ব লেখা। পড়ুন, উত্তর দিন, তারপর ব্যাখ্যা মিলিয়ে নিন।"},
- lsP:{en:"Original conversations read aloud by your device's Japanese voice, with two different voices for the two speakers. Listen first, answer, then open the script.",bn:"নিজস্ব কথোপকথন, আপনার ডিভাইসের জাপানি ভয়েসে পড়া হয়; দুজন বক্তার জন্য দুই রকম কণ্ঠ। আগে শুনুন, উত্তর দিন, তারপর স্ক্রিপ্ট খুলুন।"},
+ lsP:{en:"Original conversations, recorded with two different voices for the two speakers. Listen first, then answer.",bn:"নিজস্ব কথোপকথন, দুজন বক্তার জন্য দুই রকম কণ্ঠে রেকর্ড করা। আগে শুনুন, তারপর উত্তর দিন।"},
  voiceNote:{en:"Sound comes from your browser's Japanese text-to-speech, so it sounds a little robotic. If you hear nothing, add a Japanese voice in your device settings (Chrome, Edge and Safari work best).",bn:"শব্দটা আসে আপনার ব্রাউজারের জাপানি text-to-speech থেকে, তাই একটু যান্ত্রিক শোনায়। কিছু শোনা না গেলে ডিভাইসের সেটিংসে Japanese voice যোগ করুন (Chrome, Edge আর Safari সবচেয়ে ভালো চলে)।"},
  typesT:{en:"JLPT {lv} {part} question types",bn:"JLPT {lv} {part}: প্রশ্নের ধরন"},
  howW:{en:"How to answer",bn:"কীভাবে উত্তর দেবেন"},whatW:{en:"What it is",bn:"কী থাকে"},
@@ -748,10 +749,11 @@ function readingLevel(L, lv){
 // Furigana for N5–N4 reading & listening. data/furigana.json maps a Japanese string to ruby HTML;
 // it is made by tools/furigana.js (kuromoji). Run "npm run furigana" after changing N5/N4 texts.
 const FURI=(()=>{try{return require("./data/furigana.json")}catch(e){return {}}})();
+const FURI_POST=require("./furi-core.js").post; // reading fixes also apply to the saved furigana
 const FURI_NEED=new Set();
 function FU(lv, s, html){
   if(!/^n[45]$/.test(lv)||!s) return html?s:esc(s);
-  if(FURI[s]) return FURI[s];
+  if(FURI[s]) return FURI_POST(FURI[s]);
   FURI_NEED.add(JSON.stringify([s,!!html])); return html?s:esc(s);
 }
 const furiBtn=(L,lv)=>/^n[45]$/.test(lv)?`<p class="furi-sw"><button type="button" class="btn2 ghost" data-furi aria-pressed="true"><span class="jp" lang="ja"><ruby>振<rt>ふ</rt></ruby>り<ruby>仮<rt>が</rt></ruby><ruby>名<rt>な</rt></ruby></span> ${L==="bn"?"ফুরিগানা দেখান/লুকান":"Show/hide furigana"}</button></p>`:"";
@@ -768,7 +770,7 @@ function dlgCard(L, lv, g, i){
   return `<li class="card dlg" id="l${i+1}">
   <p class="dlg-h"><span class="eyebrow">${String(i+1).padStart(2,"0")}</span><span class="pat tag jp" lang="ja">${RLX.LT[g.k].jp}</span><small>${esc(RLX.LT[g.k][L])}</small></p>
   <p class="qtr">${esc(t(g.qt))}</p>
-  ${(LIS_NEED[lv+"-"+(i+1)]=audio, LIS_AUDIO.has(lv+"-"+(i+1)+".mp3"))?`<p class="lis-audio"><audio controls preload="none" src="${L==="en"?"../":""}audio/listening/${lv}-${i+1}.mp3"></audio></p>`:`<p><button type="button" class="play" data-dlg="${esc(JSON.stringify(audio))}" data-rate="${RATE[lv]}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-stop" d="M7 7h10v10H7z" fill="currentColor"/></svg><span data-on="${esc(L==="bn"?"থামান":"Stop")}" data-off="${esc(t(T.play))}">${esc(t(T.play))}</span></button></p>`}
+  ${(LIS_NEED[lv+"-"+(i+1)]=audio, LIS_AUDIO.has(lv+"-"+(i+1)+".mp3"))?`<p class="lis-audio"><audio controls preload="none" src="${L==="en"?"../":""}audio/listening/${lv}-${i+1}.mp3" aria-label="${L==="bn"?"অডিও "+numL(L,i+1):"Audio "+(i+1)}"></audio></p>`:`<p><button type="button" class="play" data-dlg="${esc(JSON.stringify(audio))}" data-rate="${RATE[lv]}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-stop" d="M7 7h10v10H7z" fill="currentColor"/></svg><span data-on="${esc(L==="bn"?"থামান":"Stop")}" data-off="${esc(t(T.play))}">${esc(t(T.play))}</span></button></p>`}
   ${ask||g.k==="gaiyou"?`<h3 class="jp" lang="ja">${FU(lv,g.q)}</h3>`:""}
   ${g.ro?`<p class="note heard">${esc(t(T.heardOnly))}</p>`:""}
   <ol class="opts num" data-a="${s.a}">${s.o.map(x=>`<li><span><span class="jp" lang="ja">${FU(lv,x.jp)}</span><br><small class="qtr">${esc(x[L])}</small></span></li>`).join("")}</ol>
