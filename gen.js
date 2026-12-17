@@ -183,14 +183,14 @@ Object.assign(T,{
   aboutT:{en:"About me",bn:"আমার কথা"},
   aboutP:[
     {en:"Assalamu alaikum!",bn:"আসসালামু আলাইকুম!"},
-    {en:"I am Md Sakline Mostak (মো. সাকলাইন মোস্তাক). I am from Bangladesh and I live in Tokyo, Japan.",bn:"আমি মো. সাকলাইন মোস্তাক (Md Sakline Mostak)। আমি বাংলাদেশের মানুষ, এখন জাপানের টোকিওতে থাকি।"},
+    {en:"I am Md Sakline Mostak (মো. সাকলাইন মোস্তাক). I live in Tokyo, Japan.",bn:"আমি মো. সাকলাইন মোস্তাক (Md Sakline Mostak)। এখন জাপানের টোকিওতে থাকি।"},
     {en:"I am studying in the Web Engineer course at Tokyo Multi-AI Senmon Gakko.",bn:"বর্তমানে Tokyo Multi-AI Senmon Gakko-তে Web Engineer কোর্সে পড়াশোনা করছি।"},
     {en:"While learning Japanese, I understood one thing from my own experience: many students in Bangladesh want to learn Japanese, but they often struggle because of difficult words, complicated explanations and a lack of learning materials that are easy to understand.",bn:"জাপানি ভাষা শিখতে গিয়ে একটা বিষয় নিজের অভিজ্ঞতা থেকেই বুঝেছি—বাংলাদেশের অনেক শিক্ষার্থী জাপানি শিখতে আগ্রহী, কিন্তু কঠিন শব্দ, জটিল ব্যাখ্যা আর সহজে বোঝার মতো শেখার উপকরণের অভাবে অনেক সময় সমস্যায় পড়ে।"},
     {en:"With this in mind, I started my small initiative, 「Nihongo Setu」.",bn:"এই বিষয়টি মাথায় রেখেই শুরু করেছি আমার ছোট্ট উদ্যোগ 「Nihongo Setu」।"},
     {en:"I want students in Bangladesh to be able to learn Japanese through simple Bangla or English, with everything from vocabulary, kanji and grammar to JLPT preparation in one place, explained simply.",bn:"আমি চাই, বাংলাদেশের শিক্ষার্থীরা যেন সহজ বাংলা অথবা ইংরেজির মাধ্যমে জাপানি ভাষা শিখতে পারে। শব্দভান্ডার, কানজি, গ্রামার থেকে শুরু করে JLPT পরীক্ষার প্রস্তুতি—সবকিছু যেন এক জায়গায়, সহজভাবে শিখতে পারে।"},
     {en:"My dream is to make the path to learning Japanese easier for students in Bangladesh.",bn:"আমার স্বপ্ন, জাপানি ভাষা শেখার পথটা বাংলাদেশের শিক্ষার্থীদের জন্য আরও সহজ করে তোলা।"}]
 });
-T.japan={en:"Study in Japan",bn:"জাপানে পড়া"};
+T.japan={en:"Life in Japan",bn:"জাপানের জীবনযাপন"};
 const LS = {n5:{list:require("./data/n5lessons.js"),start:1,book:"Minna no Nihongo Shokyu I",range:"1–25"},n4:{list:require("./data/n4lessons.js"),start:26,book:"Minna no Nihongo Shokyu II",range:"26–50"}};
 { // v1.6: grammar outside the lessons (data/n5grammar-extra.js, data/n4grammar-extra.js). N5 keeps its review list and adds the extras;
   // the old N4 list (6 points) is dropped because all 6 are taught in the N5 lessons. gCount = lesson points + extras.
@@ -209,7 +209,7 @@ Object.assign(T,{lessons:{en:"Lessons",bn:"পাঠ"},lessonW:{en:"Lesson",bn:"
  allLessons:{en:"All lessons",bn:"সব পাঠ"}});
 const MQ = require("./data/quotes.js");
 T.motivation={en:"Motivation",bn:"অনুপ্রেরণা"};
-const NAV = [["home","index.html"],["levels","n5.html"],["reading","reading.html"],["exams","exams.html"],["japan","study-in-japan.html"],["about","about.html"]];
+const NAV = [["home","index.html"],["levels","n5.html"],["reading","reading.html"],["exams","exams.html"],["japan","study-in-japan.html"]];
 const J = {
  routeT:{en:"Coming from Bangladesh: the route",bn:"বাংলাদেশ থেকে জাপান: পুরো পথ"},
  routeP:{en:"Most students start at a Japanese language school, then go to a university or vocational school (senmon gakko).",bn:"বেশিরভাগ ছাত্রছাত্রী প্রথমে জাপানি ভাষা স্কুলে ভর্তি হয়, তারপর university বা vocational school-এ (senmon gakko) যায়।"},
@@ -290,17 +290,17 @@ function menuGroups(L){
     levels:{label:t(T.levels), html:`<div class="mgrid g5">${LEVELS.map(lvCol).join("")}</div>`},
     reading:{label:t(T.reading), html:`<div class="mgrid g5">${LEVELS.map(lv=>`<div class="mcol"><span class="mh">${UP(lv)}</span><a href="reading-${lv}.html">${bn?"রিডিং":"Reading"}</a><a href="listening-${lv}.html">${bn?"লিসেনিং":"Listening"}</a></div>`).join("")}</div>`},
     exams:{label:t(T.exams), html:`<div class="mgrid g2"><div class="mcol"><a class="mh" href="exams.html">${bn?"পরীক্ষার তথ্য":"Exam guide"}</a>${["JLPT","NAT-TEST","JFT-Basic","EJU","BJT","JPT","TOEIC"].map(x=>`<a href="exams.html#${x.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${x}</a>`).join("")}</div><div class="mcol"><a class="mh" href="jlpt-tests.html">${bn?"JLPT মক টেস্ট":"JLPT mock tests"}</a>${LEVELS.map(lv=>`<a href="jlpt-tests.html#lv-${lv}">${UP(lv)} · ${bn?"৫টা টেস্ট":"5 tests"}</a>`).join("")}</div></div>`},
-    about:{label:t(T.about), html:`<div class="mgrid g2"><div class="mcol"><a href="about.html">${esc(t(T.about))}</a><a href="motivation.html">${esc(t(T.motivation))}</a><a href="help.html">${esc(t(T.help))}</a></div><div class="mcol"><a href="search.html">${bn?"সার্চ":"Search"}</a><a href="scanner.html">${bn?"ফুরিগানা স্ক্যানার":"Furigana scanner"}</a><a href="flashcards.html">${bn?"ফ্ল্যাশকার্ড":"Flashcards"}</a><a href="progress.html">${bn?"অগ্রগতি":"Progress"}</a></div></div>`}
+    about:{label:t(T.japan), html:`<div class="mgrid g2"><div class="mcol"><a href="study-in-japan.html">${esc(t(T.japan))}</a><a href="about.html">${esc(t(T.about))}</a><a href="motivation.html">${esc(t(T.motivation))}</a><a href="help.html">${esc(t(T.help))}</a></div><div class="mcol"><a href="search.html">${bn?"সার্চ":"Search"}</a><a href="scanner.html">${bn?"ফুরিগানা স্ক্যানার":"Furigana scanner"}</a><a href="flashcards.html">${bn?"ফ্ল্যাশকার্ড":"Flashcards"}</a><a href="progress.html">${bn?"অগ্রগতি":"Progress"}</a></div></div>`}
   };
 }
 function shell(L, key, file, ptitle, body){
   const t = o => typeof o==="string"?o:o[L];
   const other = L==="bn" ? "en/"+file : "../"+file;
-  const navKey = (key==="motivation"||key==="help")?"about":key;
+  const navKey = (key==="motivation"||key==="help"||key==="about")?"japan":key;
   const MG = menuGroups(L);
-  const nav = NAV.map(([k,f])=>{const a=`<a href="${f}"${k===navKey?' class="on" aria-current="page"':""}>${esc(t(T[k]))}</a>`; return MG[k]?`<div class="nv">${a}<button type="button" class="ddbtn" aria-expanded="false" aria-label="${esc(t(T[k]))} ${L==="bn"?"মেনু খুলুন":"menu"}"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="dd">${MG[k].html}</div></div>`:a;}).join("");
+  const nav = NAV.map(([k,f])=>{const a=`<a href="${f}"${k===navKey?' class="on" aria-current="page"':""}>${esc(t(T[k]))}</a>`; return a;}).join("");
   const allMenu = `<details class="allmenu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${L==="bn"?"সব বিষয়":"All topics"}</span></summary><div class="allpanel">${["levels","reading","exams","about"].map(k=>`<section><h2>${esc(MG[k].label)}</h2>${MG[k].html}</section>`).join("")}</div></details>`;
-  const subtabs = navKey==="about" ? `<div class="wrap"><nav class="subtabs" aria-label="${L==="bn"?"আমার কথা":"About"}">${[["about","about.html"],["motivation","motivation.html"],["help","help.html"]].map(([k,f])=>`<a href="${f}"${k===key?' class="on" aria-current="page"':""}>${esc(t(T[k]))}</a>`).join("")}</nav></div>` : "";
+  const subtabs = navKey==="japan" ? `<div class="wrap"><nav class="subtabs" aria-label="${esc(t(T.japan))}">${[["japan","study-in-japan.html"],["about","about.html"],["motivation","motivation.html"],["help","help.html"]].map(([k,f])=>`<a href="${f}"${k===key?' class="on" aria-current="page"':""}>${esc(t(T[k]))}</a>`).join("")}</nav></div>` : "";
   const title = ptitle ? `${ptitle} · Nihongo Setu` : "Nihongo Setu";
   return `<!DOCTYPE html>
 <html lang="${L}">
@@ -701,6 +701,7 @@ Object.assign(T,{readPart:{en:"Reading",bn:"রিডিং"},lisPart:{en:"Liste
  perQ:{en:"Aim for about {m} min per question.",bn:"প্রতি প্রশ্নে মোটামুটি {m} মিনিট।"},
  passT:{en:"Practice passages",bn:"অনুশীলনের লেখা"},dlgT:{en:"Practice conversations",bn:"অনুশীলনের কথোপকথন"},
  rTipsT:{en:"How to practise reading",bn:"পড়ার অনুশীলন কীভাবে করবেন"},lTipsT:{en:"How to practise listening",bn:"শোনার অনুশীলন কীভাবে করবেন"},
+ voiceReal:{en:"Press play and listen first, like the real exam. The script is not shown: answer by ear. Voices are made with the free Kokoro text-to-speech model.",bn:"আসল পরীক্ষার মতো আগে play চাপুন আর শুনুন। স্ক্রিপ্ট দেখানো হয় না, শুনে উত্তর দিন। কণ্ঠগুলো ফ্রি Kokoro text-to-speech দিয়ে বানানো।"},
  play:{en:"Listen",bn:"শুনুন"},script:{en:"Show script",bn:"স্ক্রিপ্ট দেখুন"},
  heardOnly:{en:"In the real exam these options are only heard, not printed. Try to answer by listening before you read them.",bn:"আসল পরীক্ষায় এই অপশনগুলো ছাপা থাকে না, শুধু শোনা যায়। পড়ার আগে শুনে উত্তর দেওয়ার চেষ্টা করুন।"},
  inLevel:{en:"{n} in this level",bn:"এই লেভেলে {n}টা"}});
@@ -754,6 +755,9 @@ function FU(lv, s, html){
   FURI_NEED.add(JSON.stringify([s,!!html])); return html?s:esc(s);
 }
 const furiBtn=(L,lv)=>/^n[45]$/.test(lv)?`<p class="furi-sw"><button type="button" class="btn2 ghost" data-furi aria-pressed="true"><span class="jp" lang="ja"><ruby>振<rt>ふ</rt></ruby>り<ruby>仮<rt>が</rt></ruby><ruby>名<rt>な</rt></ruby></span> ${L==="bn"?"ফুরিগানা দেখান/লুকান":"Show/hide furigana"}</button></p>`:"";
+// Real voice audio for listening (audio/listening/<lv>-<n>.mp3, made by tools/listening_audio.py with Kokoro TTS).
+// LIS_COLLECT=1 writes the lines each dialogue needs to data/.lis-need.json.
+const LIS_NEED={}, LIS_AUDIO=fs.existsSync(path.join(__dirname,"audio/listening"))?new Set(fs.readdirSync(path.join(__dirname,"audio/listening"))):new Set();
 const SPK={F:"女",F2:"女",M:"男",M2:"男",N:""};
 const RATE={n5:0.85,n4:0.9,n3:0.95,n2:1,n1:1};
 const KANA_NUM=["いち","に","さん","よん"];
@@ -764,12 +768,11 @@ function dlgCard(L, lv, g, i){
   return `<li class="card dlg" id="l${i+1}">
   <p class="dlg-h"><span class="eyebrow">${String(i+1).padStart(2,"0")}</span><span class="pat tag jp" lang="ja">${RLX.LT[g.k].jp}</span><small>${esc(RLX.LT[g.k][L])}</small></p>
   <p class="qtr">${esc(t(g.qt))}</p>
-  <p><button type="button" class="play" data-dlg="${esc(JSON.stringify(audio))}" data-rate="${RATE[lv]}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-stop" d="M7 7h10v10H7z" fill="currentColor"/></svg><span data-on="${esc(L==="bn"?"থামান":"Stop")}" data-off="${esc(t(T.play))}">${esc(t(T.play))}</span></button></p>
+  ${(LIS_NEED[lv+"-"+(i+1)]=audio, LIS_AUDIO.has(lv+"-"+(i+1)+".mp3"))?`<p class="lis-audio"><audio controls preload="none" src="${L==="en"?"../":""}audio/listening/${lv}-${i+1}.mp3"></audio></p>`:`<p><button type="button" class="play" data-dlg="${esc(JSON.stringify(audio))}" data-rate="${RATE[lv]}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-stop" d="M7 7h10v10H7z" fill="currentColor"/></svg><span data-on="${esc(L==="bn"?"থামান":"Stop")}" data-off="${esc(t(T.play))}">${esc(t(T.play))}</span></button></p>`}
   ${ask||g.k==="gaiyou"?`<h3 class="jp" lang="ja">${FU(lv,g.q)}</h3>`:""}
   ${g.ro?`<p class="note heard">${esc(t(T.heardOnly))}</p>`:""}
   <ol class="opts num" data-a="${s.a}">${s.o.map(x=>`<li><span><span class="jp" lang="ja">${FU(lv,x.jp)}</span><br><small class="qtr">${esc(x[L])}</small></span></li>`).join("")}</ol>
   <details class="ans"><summary>${esc(t(T.ans))}</summary><p><b>${s.a+1}. <span class="jp" lang="ja">${FU(lv,s.o[s.a].jp)}</span></b></p><p>${esc(t(g.x))}</p></details>
-  <details class="script"><summary>${esc(t(T.script))}</summary><div class="scr">${g.s?`<p class="scr-n jp" lang="ja">${FU(lv,g.s)}</p>`:""}${g.d.map(line).join("")}${ask||g.k==="gaiyou"?`<p class="scr-n jp" lang="ja">${FU(lv,g.q)}</p>`:""}${g.ro?`<p class="scr-n jp" lang="ja">${s.o.map((x,j)=>`${j+1}. ${FU(lv,x.jp)}`).join("<br>")}</p>`:""}</div></details>
 </li>`;
 }
 function listeningLevel(L, lv){
@@ -777,7 +780,7 @@ function listeningLevel(L, lv){
   return `<section class="band"><div class="wrap">
   <p class="eyebrow rl-eb">${esc(t(T.reading))}</p>${rlPick(L,"listening",lv)}${rlTabs(L,"listening",lv)}
   <h1 class="h2">${UP(lv)} · ${esc(t(T.lisPart))} <span class="count">${numL(L,G.length)}</span></h1><p>${esc(t(T.lsP))}</p>
-  <p class="callout soft">${esc(t(T.voiceNote))}</p>${furiBtn(L,lv)}
+  <p class="callout soft">${esc(t(G.every((g,i)=>LIS_AUDIO.has(lv+"-"+(i+1)+".mp3"))?T.voiceReal:T.voiceNote))}</p>${furiBtn(L,lv)}
   ${typeCards(L,RLX.LL[lv],RLX.LT,"listening",lv)}
   <h2 class="rlh">${esc(t(T.dlgT))}</h2>
   <ol class="test dlgs">${G.map((g,i)=>dlgCard(L,lv,g,i)).join("")}</ol>
@@ -944,6 +947,7 @@ fs.writeFileSync(path.join(OUT,"style.css"), themeCSS(fs.readFileSync(path.join(
 fs.writeFileSync(path.join(OUT,"app.js"), "window.NSQ="+JSON.stringify(MQ.quotes)+";\n"+fs.readFileSync(path.join(__dirname,"app.js"),"utf8"));
 fs.mkdirSync(path.join(OUT,"images"),{recursive:true});fs.copyFileSync(path.join(__dirname,"site_assets/sakline.jpg"), path.join(OUT,"images/sakline.jpg"));
 fs.copyFileSync(path.join(__dirname,"learn.js"), path.join(OUT,"learn.js"));
+if(fs.existsSync(path.join(__dirname,"audio"))) fs.cpSync(path.join(__dirname,"audio"), path.join(OUT,"audio"), {recursive:true});
 // v1.4 furigana scanner: shared furigana rules (furi-core.js) + the page's own code
 fs.writeFileSync(path.join(OUT,"scanner.js"), fs.readFileSync(path.join(__dirname,"furi-core.js"),"utf8")+"\n"+fs.readFileSync(path.join(__dirname,"scanner.js"),"utf8"));
 { // v1.1 extras: study data for search/flashcards, sitemap, manifest, service worker
@@ -973,4 +977,5 @@ function themeCSS(css){
   return out+css.slice(last)+':root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}';
 }
 
+if(process.env.LIS_COLLECT) fs.writeFileSync(path.join(__dirname,"data/.lis-need.json"), JSON.stringify(LIS_NEED));
 if(process.env.FURI_COLLECT) fs.writeFileSync(path.join(__dirname,"data/.furi-need.json"), JSON.stringify([...FURI_NEED].map(x=>JSON.parse(x)),null,0));

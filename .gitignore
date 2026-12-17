@@ -1,3 +1,4 @@
 site/
 node_modules/
 data/.furi-need.json
+data/.lis-need.json
