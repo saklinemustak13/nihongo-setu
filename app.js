@@ -342,22 +342,8 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   });
 })();
 
-/* Nav dropdown toggles (tap on phones, click or hover on desktop) and topic-list dropdowns on phones */
+/* Topic-list dropdowns on phones */
 (function(){
-  var nvs = Array.prototype.slice.call(document.querySelectorAll(".nv"));
-  function closeAll(except){ nvs.forEach(function(n){ if (n !== except){ n.classList.remove("open"); var b = n.querySelector(".ddbtn"); if (b) b.setAttribute("aria-expanded", "false"); } }); }
-  nvs.forEach(function(n){
-    var b = n.querySelector(".ddbtn"); if (!b) return;
-    b.addEventListener("click", function(e){
-      e.stopPropagation();
-      var open = !n.classList.contains("open"); closeAll(n);
-      n.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false");
-      var m = document.querySelector(".allmenu"); if (m) m.open = false;
-      var h = document.querySelector("header"); if (h) document.documentElement.style.setProperty("--hdr", h.getBoundingClientRect().bottom + "px");
-    });
-  });
-  document.addEventListener("click", function(e){ if (!e.target.closest || !e.target.closest(".nv")) closeAll(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAll(); });
   Array.prototype.forEach.call(document.querySelectorAll(".toc"), function(toc){
     var links = toc.querySelectorAll('a[href^="#"]'); if (links.length < 4) return;
     var sel = document.createElement("select"); sel.className = "tocsel";

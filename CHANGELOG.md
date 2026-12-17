@@ -2,6 +2,21 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## Unreleased — 2026-12-17 release check (WEBU)
+
+Pre-launch check of the new menu, the “জাপানের জীবনযাপন” section and the real-voice listening audio. Full findings: `reports/release-check.md`.
+
+Fixed
+- **Listening text still said “device voice”**: the listening page intro (“read aloud by your device's Japanese voice … then open the script”) and the Help FAQ “Is there audio?” now say the listening practice has recorded audio. Words and examples still use the device voice, and the FAQ says so.
+- **জাপানের জীবনযাপন page heading**: the page now opens with “জাপানের জীবনযাপন” / “Life in Japan” as its `<h1>`; “বাংলাদেশ থেকে জাপান: পুরো পথ” becomes the first sub-heading.
+- **Wrong furigana**: N5 listening Q3 option 空港へ行ったから showed 行(おこな); now 行(い). 二人 in N4 listening showed に・にん; now ふたり. The reading fixes in `furi-core.js` (九時, 七時半 …) now also apply to the saved furigana in `data/furigana.json` at build time.
+- **Dark mode contrast**: red labels (section numbers, “আজকের অনুপ্রেরণা”, topic chips, Life-in-Japan cards) and the green proverb in the motivation box were hard to read on the dark background. Lighter colours in dark mode only.
+- **Listening audio and the offline service worker**: `sw.js` no longer intercepts `.mp3`/range requests (a 206 response cannot be cached, and streaming through the cache can break playback on some browsers).
+- Audio players have an accessible label (“অডিও ১” / “Audio 1”).
+
+Removed
+- Dead CSS and JS for the old nav dropdowns (`.nv`, `.dd`, `.ddbtn`); the header no longer has dropdowns. The phone topic-list dropdown (`.tocsel`) is kept.
+
 ## v1.6 — 2026-12
 
 Audit of every page and every topic before the 1 January 2027 launch, then fixes and new content. Full findings: `reports/2026-12-15-audit.md`.

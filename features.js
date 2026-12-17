@@ -273,6 +273,8 @@ self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET") return;
   const u = new URL(r.url);
+  // listening audio: let the browser stream it (range requests; a 206 response cannot be cached)
+  if (r.headers.has("range") || /\\.mp3$/.test(u.pathname)) return;
   if (r.mode === "navigate") {
     // pages: network first, keep a copy for offline, fall back to the saved copy or the offline page
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); return res; })
