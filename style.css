@@ -652,3 +652,8 @@ button.btn2:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:700px){.toc.hasSel{display:none}.tocsel{display:block}}
 /* dark mode: red labels and the motivation proverb need lighter colours to stay readable */
 @media (prefers-color-scheme:dark){.eyebrow,.life .jpk,.promo .arrow,.toc a span{color:#ff7d8c}.moti .moti-jp{color:#7fd8b4}.moti .moti-jp small{color:#d3c2c8}}
+/* v1.9: phones — the main menu wraps onto two lines instead of scrolling sideways, so every item is visible */
+@media(max-width:700px){
+ nav.mainnav{flex-wrap:wrap;overflow:visible;gap:4px 2px;padding-bottom:6px}
+ nav.mainnav>a{height:36px;padding:6px 10px;font-size:15px}
+}

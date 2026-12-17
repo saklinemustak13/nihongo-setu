@@ -470,7 +470,7 @@ const EXAM_LV={
  n3:{time:[30,70,40],sec:[["moji"],["bunpo","dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:95},
  n2:{time:[105,50],sec:[["moji","bunpo"],["dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:90},
  n1:{time:[110,55],sec:[["moji","bunpo"],["dokkai"],["choukai"]],max:[60,60,60],pass:[19,19,19],total:100}};
-const SECN={moji:{bn:"ভাষাজ্ঞান (অক্ষর ও শব্দ)",en:"Vocabulary"},bunpo:{bn:"ভাষাজ্ঞান (গ্রামার)",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং (স্ক্রিপ্ট)",en:"Listening (script)"}};
+const SECN={moji:{bn:"ভাষাজ্ঞান (অক্ষর ও শব্দ)",en:"Vocabulary"},bunpo:{bn:"ভাষাজ্ঞান (গ্রামার)",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং",en:"Listening"}};
 const SECS={moji:{bn:"শব্দ",en:"Vocab"},bunpo:{bn:"গ্রামার",en:"Grammar"},dokkai:{bn:"রিডিং",en:"Reading"},choukai:{bn:"লিসেনিং",en:"Listening"}};
 const SECJ={moji:"げんごちしき（もじ・ごい）",bunpo:"げんごちしき（ぶんぽう）",dokkai:"どっかい",choukai:"ちょうかい"};
 const EX={};
@@ -514,6 +514,28 @@ function qType(lv,p){
   if(/（　　）/.test(ins)) return "bunmyaku";
   return "hyoki";
 }
+// Mock-test listening audio: audio/mock/<hash>.mp3 (made by tools/listening_audio.py --mock, or the "Make audio" GitHub Action).
+// The script is split into voices; a line without "X：" is the narrator. MOCK_COLLECT=1 writes data/.mock-need.json.
+const MOCK_NEED={}, MOCK_AUDIO=fs.existsSync(path.join(__dirname,"audio/mock"))?new Set(fs.readdirSync(path.join(__dirname,"audio/mock"))):new Set();
+const FEM=/^(女|女１|女２|女1|女2|母|娘|姉|妹|妻)$/, MAL=/^(男|男１|男２|男1|男2|父|息子|兄|弟|夫)$/;
+function mockLines(sc,q){
+  const raw=String(sc).split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^：:\s]{1,6})[：:](.+)$/);return m?[m[1],m[2].trim()]:["",x];});
+  const roles=[...new Set(raw.filter(x=>x[0]).map(x=>x[0]))], hasF=roles.some(r=>FEM.test(r)), hasM=roles.some(r=>MAL.test(r));
+  const V={}; let fi=0, other=0;
+  for(const r of roles){
+    if(FEM.test(r)) V[r]=/２|2/.test(r)?"F2":"F";
+    else if(MAL.test(r)) V[r]=/２|2/.test(r)?"M2":"M";
+    else V[r]= hasM&&!hasF ? (fi++?"F2":"F") : hasF&&!hasM ? (other++?"M2":"M") : (other++%2?"M":"F2");
+  }
+  const out=raw.map(([r,x])=>[r?V[r]:"N",x]);
+  if(q && !(out.length && out[out.length-1][0]==="N" && out[out.length-1][1]===q)) out.push(["N",q]);
+  return out;
+}
+function mockAudio(L,lv,sc,q,n){
+  const lines=mockLines(sc,q), h=require("crypto").createHash("sha1").update(lv+JSON.stringify(lines)).digest("hex").slice(0,12);
+  MOCK_NEED[h]={lv,lines};
+  return MOCK_AUDIO.has(h+".mp3")?`<audio class="exaudio" controls preload="none" src="${L==="en"?"../":""}audio/mock/${h}.mp3" aria-label="${L==="bn"?"অডিও "+bnNum(n):"Audio "+n}"></audio>`:"";
+}
 function jlptIndex(L){
   const t=o=>typeof o==="string"?o:o[L]; const N=n=>L==="bn"?bnNum(n):String(n);
   const card=(lv,i)=>{const ex=EX[lv][i-1],cfg=EXAM_LV[lv],mins=cfg.time.reduce((a,b)=>a+b,0);
@@ -543,12 +565,12 @@ function jlptExam(L,lv,i){
     if(p.sec!==curSec){curSec=p.sec;
       if(PER[pi][0]===p.sec) head+=`${pi>0?"</section>":""}<section class="expart" data-p="${pi}"><div class="extimer" data-p="${pi}" data-sec="${cfg.time[pi]*60}"><div><span class="eyebrow">${L==="bn"?`অংশ ${pi+1} / ${PER.length}`:`Part ${pi+1} of ${PER.length}`}</span><b>${PER[pi].map(x=>esc(t(SECS[x]))).join(" + ")}</b><small>${L==="bn"?`সময়: ${cfg.time[pi]} মিনিট`:`Time: ${cfg.time[pi]} min`}</small></div><span class="extime">${String(cfg.time[pi]).padStart(2,"0")}:00</span></div>`;
       head+=`<h2 class="exsec"><span class="jp" lang="ja">${SECJ[p.sec]}</span> · ${esc(t(SECN[p.sec]))}</h2>`;}
-    const intro=`<div class="exmon"><b>もんだい${p.no}</b> <span class="jp" lang="ja">${esc(p.ins.replace(/^もんだい\s*\d+\s*[：:]\s*/,""))}</span></div>`+
+    const intro=`<div class="exmon"><b>もんだい${p.no}</b> <span class="jp" lang="ja">${esc(p.ins.replace(/^もんだい\s*\d+\s*[：:]\s*/,"").replace(p.sec==="choukai"&&MOCK_AUDIO.size?/[（(][^（）()]*スクリプト[^（）()]*[）)]/g:/$^/,""))}</span></div>`+
       (p.text?`<div class="expass jp" lang="ja">${rich(p.text)}</div>`:"");
     const gi=cfg.sec.findIndex(g=>g.includes(p.sec)); const ty=qType(lv,p); used[ty]=p.sec;
     const qs=p.items.map(it=>{n++;
       if(p.type==="listen"){const [sc,q,o0,a0,e]=it;const {o,a}=shuf(o0,a0,n*31+i*97+lv.charCodeAt(1));key.push([n,o[a],e,a]);
-        return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}" data-ty="${ty}"><div class="exn">${n}</div><div><div class="exscript jp" lang="ja">${br(sc)}</div><p class="jp" lang="ja"><b>${esc(q)}</b></p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}
+        return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}" data-ty="${ty}"><div class="exn">${n}</div><div>${mockAudio(L,lv,sc,q,n)||`<div class="exscript jp" lang="ja">${br(sc)}</div>`}<p class="jp" lang="ja"><b>${esc(q)}</b></p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}
       const [q,o0,a0,e]=it;const {o,a}=shuf(o0,a0,n*31+i*97+lv.charCodeAt(1));key.push([n,o[a],e,a]);
       return `<div class="exq" data-g="${gi}" data-p="${pi}" data-n="${n}" data-ty="${ty}"><div class="exn">${n}</div><div><p class="jp exqt" lang="ja">${rich(q)}</p>${opts(o,a)}<p class="exfb" hidden>${esc(e)}</p></div></div>`;}).join("");
     return head+intro+qs;}).join("")+"</section>";
@@ -979,5 +1001,6 @@ function themeCSS(css){
   return out+css.slice(last)+':root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}';
 }
 
+if(process.env.MOCK_COLLECT) fs.writeFileSync(path.join(__dirname,"data/.mock-need.json"), JSON.stringify(MOCK_NEED));
 if(process.env.LIS_COLLECT) fs.writeFileSync(path.join(__dirname,"data/.lis-need.json"), JSON.stringify(LIS_NEED));
 if(process.env.FURI_COLLECT) fs.writeFileSync(path.join(__dirname,"data/.furi-need.json"), JSON.stringify([...FURI_NEED].map(x=>JSON.parse(x)),null,0));
