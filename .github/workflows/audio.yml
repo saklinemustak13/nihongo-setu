@@ -22,11 +22,13 @@ jobs:
           node-version: 20
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install Kokoro TTS
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q kokoro-onnx "misaki[ja]" soundfile
+          pip install -q kokoro-onnx==0.6.1 misaki==0.7.4 fugashi==1.5.2 unidic-lite==1.0.8 jaconv mojimoji soundfile
+          pip uninstall -y -q unidic || true   # fugashi must use unidic-lite (the full unidic needs a separate download)
+          python -c "from misaki import ja; print(ja.JAG2P()('テスト'))"
           mkdir -p "$RUNNER_TEMP/kokoro" && cd "$RUNNER_TEMP/kokoro"
           curl -sSL -O https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           curl -sSL -O https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
