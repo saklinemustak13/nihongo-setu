@@ -131,7 +131,7 @@ const FX = require("./features.js"); // v1.1: search, flashcards, progress, SEO,
 const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
 { // N3 & N2: categorized vocab (word, reading, bn, en, example, example-bn) and grammar groups
   const CATS={
-   n3:[["n3v1","Daily Life","দৈনন্দিন জীবন"],["n3v2","School & Study","স্কুল ও পড়াশোনা"],["n3v3","Work & Part-time Job","কাজ ও পার্ট-টাইম জব"],["n3v4","Communication","যোগাযোগ"],["n3v5","Common Verbs & Adjectives","প্রচলিত ক্রিয়া ও বিশেষণ"],["n3v6","Society & Key Words","সমাজ ও গুরুত্বপূর্ণ শব্দ"]],
+   n3:[["n3v1","Daily Life","দৈনন্দিন জীবন"],["n3v2","School & Study","স্কুল ও পড়াশোনা"],["n3v3","Work & Part-time Job","কাজ ও পার্ট-টাইম জব"],["n3v4","Communication","যোগাযোগ"],["n3v5","Common Verbs & Adjectives","প্রচলিত ক্রিয়া ও বিশেষণ"],["n3v6","Society & Key Words","সমাজ ও গুরুত্বপূর্ণ শব্দ"],["n3v7","Science, Measures & Action Verbs","বিজ্ঞান, মাপ ও কাজের ক্রিয়া"]],
    n1:[["n1v1","Advanced Daily Life & Society","উন্নত দৈনন্দিন জীবন ও সমাজ"],["n1v2","Business & Professional Japanese","ব্যবসা ও পেশাগত জাপানি"],["n1v3","Politics & Economy","রাজনীতি ও অর্থনীতি"],["n1v4","News & Media","খবর ও গণমাধ্যম"],["n1v5","Academic & Formal Japanese","একাডেমিক ও আনুষ্ঠানিক জাপানি"],["n1v6","Abstract Words & Expressions","বিমূর্ত শব্দ ও প্রকাশ"],["n1v7","Idioms & 四字熟語","বাগধারা ও চার-কানজির প্রবাদ"],["n1v8","Synonyms & Similar Words","সমার্থক ও কাছাকাছি শব্দ"],["n1v9","Advanced Verbs & Adjectives","উন্নত ক্রিয়া ও বিশেষণ"]],
    n2:[["n2v1","Daily Life & Social Life","দৈনন্দিন ও সামাজিক জীবন"],["n2v2","School & Education","স্কুল ও শিক্ষা"],["n2v3","Business & Workplace","ব্যবসা ও কর্মস্থল"],["n2v4","News & Society","খবর ও সমাজ"],["n2v5","Feelings & Opinions","অনুভূতি ও মতামত"],["n2v6","Common Kanji Compounds","প্রচলিত কানজি যৌগশব্দ"],["n2v7","Important Verbs & Adjectives","গুরুত্বপূর্ণ ক্রিয়া ও বিশেষণ"]]};
   for(const lv in CATS){
@@ -153,7 +153,7 @@ const D = Object.fromEntries(LEVELS.map(l=>[l, require("./data/"+l+".js")]));
     }
     D.n5.vocab=D.n5.vocabGroups.flatMap(g=>g.words);
   }
-  if(fs.existsSync(path.join(__dirname,"data","n4vocab.js"))){ D.n4.vocabGroups=require("./data/n4vocab.js"); D.n4.vocab=D.n4.vocabGroups.flatMap(g=>g.words); }
+  if(fs.existsSync(path.join(__dirname,"data","n4vocab.js"))){ D.n4.vocabGroups=[...require("./data/n4vocab.js"),...require("./data/n4basic.js")]; D.n4.vocab=D.n4.vocabGroups.flatMap(g=>g.words); }
   if(process.env.DEDUP_VOCAB){ // off by owner's choice (Dec 2026): every level shows its full word list. v1.6 rule: a word (same word + reading) is shown only at the lowest level that has it, so counts, search and flashcards
     // do not repeat it. "Synonyms & Similar Words" (N1) is kept whole because it compares words on purpose.
     const KEEP=new Set(["Synonyms & Similar Words"]), lower=new Set();
@@ -432,13 +432,13 @@ function practice(L){
 }
 const exId=e=>e.n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const EXAM_CHECKED={en:"9 December 2026",bn:"৯ ডিসেম্বর ২০২৬"};
-// [card id, exam, test day, application] — only dates confirmed on the official sites (see reports/2026-12-09-exams.md)
+// [card id, exam, test day, application, last useful day (app.js hides the row after it)] — only dates confirmed on the official sites (see reports/2026-12-09-exams.md)
 const UPCOMING=[
- ["nat-test",{en:"NAT-TEST (Bangladesh, paper)",bn:"NAT-TEST (বাংলাদেশ, কাগজে)"},{en:"Sat 16 Jan 2027, then about once a month",bn:"শনি ১৬ জানু ২০২৭, তারপর প্রায় প্রতি মাসে"},{en:"Deadline 18 Dec 2026 (at the test center)",bn:"শেষ তারিখ ১৮ ডিসে ২০২৬ (test center-এ)"}],
- ["jpt",{en:"JPT (Japan)",bn:"JPT (জাপান)"},{en:"Sun 24 Jan 2027 · Sun 21 Feb 2027",bn:"রবি ২৪ জানু ২০২৭ · রবি ২১ ফেব্রু ২০২৭"},{en:"Until 24 Dec 2026 · 21 Jan 2027",bn:"২৪ ডিসে ২০২৬ · ২১ জানু ২০২৭ পর্যন্ত"}],
- ["eju",{en:"EJU (June)",bn:"EJU (জুন)"},{en:"Sun 20 Jun 2027",bn:"রবি ২০ জুন ২০২৭"},{en:"15 Feb – 11 Mar 2027",bn:"১৫ ফেব্রু – ১১ মার্চ ২০২৭"}],
+ ["nat-test",{en:"NAT-TEST (Bangladesh, paper)",bn:"NAT-TEST (বাংলাদেশ, কাগজে)"},{en:"Sat 13 Feb 2027, then about once a month",bn:"শনি ১৩ ফেব্রু ২০২৭, তারপর প্রায় প্রতি মাসে"},{en:"Ask the test center for the deadline (about a month before)",bn:"শেষ তারিখ test center থেকে জেনে নিন (প্রায় এক মাস আগে)"},"2027-02-13"],
+ ["jpt",{en:"JPT (Japan)",bn:"JPT (জাপান)"},{en:"Sun 21 Feb 2027",bn:"রবি ২১ ফেব্রু ২০২৭"},{en:"Until 21 Jan 2027",bn:"২১ জানু ২০২৭ পর্যন্ত"},"2027-01-21"],
+ ["eju",{en:"EJU (June)",bn:"EJU (জুন)"},{en:"Sun 20 Jun 2027",bn:"রবি ২০ জুন ২০২৭"},{en:"15 Feb – 11 Mar 2027",bn:"১৫ ফেব্রু – ১১ মার্চ ২০২৭"},"2027-03-11"],
  ["jlpt",{en:"JLPT (July)",bn:"JLPT (জুলাই)"},{en:"Early July 2027 (not announced yet)",bn:"জুলাই ২০২৭-এর শুরুতে (এখনো ঘোষণা হয়নি)"},{en:"See the official site (JUAAB, JEES)",bn:"official site দেখুন (JUAAB, JEES)"}],
- ["eju",{en:"EJU (November)",bn:"EJU (নভেম্বর)"},{en:"Sun 14 Nov 2027",bn:"রবি ১৪ নভে ২০২৭"},{en:"12 Jul – 5 Aug 2027",bn:"১২ জুলাই – ৫ আগস্ট ২০২৭"}],
+ ["eju",{en:"EJU (November)",bn:"EJU (নভেম্বর)"},{en:"Sun 14 Nov 2027",bn:"রবি ১৪ নভে ২০২৭"},{en:"12 Jul – 5 Aug 2027",bn:"১২ জুলাই – ৫ আগস্ট ২০২৭"},"2027-08-05"],
  ["jft-basic",{en:"JFT-Basic",bn:"JFT-Basic"},{en:"Many dates (computer test)",bn:"অনেক তারিখ (computer পরীক্ষা)"},{en:"Book on Prometric",bn:"Prometric-এ book করুন"}]];
 function exams(L){
   const t = o => typeof o==="string"?o:o[L];
@@ -448,7 +448,7 @@ function exams(L){
   <nav class="exjump" aria-label="${L==="bn"?"পরীক্ষার তালিকা":"Exam list"}">${E.map(e=>`<a href="#${exId(e)}">${e.n}</a>`).join("")}</nav>
   <div class="callout"><b>${esc(t(T.newsT))}</b> ${esc(t(T.newsP))}</div>
   <h2 class="h3" style="margin-top:28px">${L==="bn"?"সামনের তারিখ":"Coming dates"}</h2>
-  <div class="tblwrap"><table class="extbl exdates"><tr><th>${L==="bn"?"পরীক্ষা":"Exam"}</th><th>${L==="bn"?"পরীক্ষার দিন":"Test day"}</th><th>${L==="bn"?"আবেদন":"Apply"}</th></tr>${UPCOMING.map(r=>`<tr><td><a href="#${r[0]}">${esc(t(r[1]))}</a></td><td>${esc(t(r[2]))}</td><td>${esc(t(r[3]))}</td></tr>`).join("")}</table></div>
+  <div class="tblwrap"><table class="extbl exdates"><tr><th>${L==="bn"?"পরীক্ষা":"Exam"}</th><th>${L==="bn"?"পরীক্ষার দিন":"Test day"}</th><th>${L==="bn"?"আবেদন":"Apply"}</th></tr>${UPCOMING.map(r=>`<tr${r[4]?` data-until="${r[4]}"`:""}><td><a href="#${r[0]}">${esc(t(r[1]))}</a></td><td>${esc(t(r[2]))}</td><td>${esc(t(r[3]))}</td></tr>`).join("")}</table></div>
   <p class="note checked">${L==="bn"?`তথ্য মিলিয়ে দেখা হয়েছে: ${EXAM_CHECKED.bn}, official website থেকে। তারিখ আর ফি বদলাতে পারে, টাকা দেওয়ার আগে official site দেখে নিন।`:`Checked on ${EXAM_CHECKED.en} against the official websites. Dates and fees can change, so confirm on the official site before you pay.`}</p>
   <div class="stack">${E.map(e=>`<details class="card exam" id="${exId(e)}"><summary><span><b class="exname">${e.n}</b><small class="note">${esc(t(e.s))}</small></span><i class="chev" aria-hidden="true"></i></summary>
     <dl>${Object.keys(QH).map(k=>`<dt>${esc(t(QH[k]))}</dt><dd>${esc(t(e.d[k]))}</dd>`).join("")}</dl>
@@ -883,13 +883,7 @@ function phrasesPage(L){
 
 // v1.5: contact / feedback, privacy and "page not found" pages
 Object.assign(T,{contact:{en:"Contact & feedback",bn:"যোগাযোগ ও মতামত"},privacy:{en:"Privacy",bn:"গোপনীয়তা"},notFound:{en:"Page not found",bn:"পাতাটা পাওয়া যায়নি"}});
-// Fill these in to show more ways to reach you on the contact page (leave "" to hide).
-const CONTACT = {
-  email: "",      // e.g. "nihongosetu@example.com"
-  form: "",       // e.g. a Google Form link
-  facebook: "",   // e.g. a Facebook page link
-  github: "https://github.com/saklinemustak13/nihongo-setu/issues/new"
-};
+const CONTACT = require("./config.js").contact; // edit config.js to add an email, form or Facebook page
 function contactPage(L){
   const bn=L==="bn", ways=[];
   if(CONTACT.form) ways.push(`<li><a class="btn2" href="${esc(CONTACT.form)}" target="_blank" rel="noopener">${bn?"মতামতের ফর্ম পূরণ করুন":"Fill in the feedback form"}</a></li>`);

@@ -358,3 +358,9 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     toc.parentNode.insertBefore(sel, toc); toc.classList.add("hasSel");
   });
 })();
+
+/* v2.0: exam dates table — hide a row once its last useful day (Japan time) has passed */
+(function(){
+  var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  document.querySelectorAll("tr[data-until]").forEach(function(r){ if (r.getAttribute("data-until") < today) r.hidden = true; });
+})();

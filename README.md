@@ -6,12 +6,14 @@ Live: https://saklinemustak13.github.io/nihongo-setu/
 
 ## How it works
 
-The repository holds only the source. GitHub Actions runs `npm run build` (Node.js), which turns the data into ~250 HTML pages and publishes them to GitHub Pages. No HTML files are committed.
+The repository holds only the source. GitHub Actions runs `npm run build` (Node.js), which turns the data into ~400 HTML pages and publishes them to GitHub Pages. No HTML files are committed.
 
 | Path | What it is |
 |---|---|
 | `gen.js` | Site generator: page templates and routing |
 | `data/` | Vocabulary, grammar, lessons, reading, JLPT mock tests, motivation quotes; `readlisten.js`: Reading & Listening guides, extra passages and listening dialogues; `n5grammar-extra.js` / `n4grammar-extra.js`: grammar outside the lessons |
+| `config.js` | Settings: contact links and the Google Search Console code |
+| `launch/` | Launch posts, Search Console guide and release checklist (not published on the site) |
 | `features.js` | Build: search/flashcard data, search, flashcards and progress pages, SEO tags, sitemap, manifest, service worker |
 | `app.js` | Browser JavaScript: mock-test scoring, practice answers, motivation slider, animations |
 | `learn.js` | Browser JavaScript: listen buttons, search, flashcards (spaced review), progress, offline |
@@ -20,6 +22,7 @@ The repository holds only the source. GitHub Actions runs `npm run build` (Node.
 | `style.css` | All styles (light and dark mode) |
 | `art.js`, `art2.js` | Original SVG illustrations |
 | `site_assets/` | Photo, app icons and share image |
+| `audio/`, `tools/listening_audio.py` | Listening MP3s and the script that makes them (“Make audio” in the Actions tab) |
 | `tools/check-data.js` | Data checks (shapes, answer keys, duplicates, punctuation). Run `node tools/check-data.js` before committing data |
 | `CHANGELOG.md` | Version history |
 | `.github/workflows/pages.yml` | Build and deploy |
@@ -33,7 +36,7 @@ Then serve `site/` (for example `npx serve site`) and open it. Search and flashc
 
 ## Data rules
 
-- A word or kanji belongs to the lowest level that has it. `gen.js` hides a word at a higher level if a lower level has the same word and reading (N1 “Synonyms & Similar Words” is the exception).
+- Put a new word in the lowest level it belongs to. Every level shows its full list; build with `DEDUP_VOCAB=1` to hide words a lower level already has.
 - Japanese examples end with 。 (or ？/！), Bangla with ।; each practice question has one defensible answer.
 
 ## Furigana scanner (`scanner.html`)

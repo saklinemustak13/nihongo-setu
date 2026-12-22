@@ -1,5 +1,6 @@
 // v1.1 build features: study data (search + flashcards), search / flashcards / progress pages,
 // SEO tags, sitemap, web app manifest and service worker. Used by gen.js.
+const CONFIG = require("./config.js");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -121,7 +122,7 @@ function scannerPage(L){
       <input id="scFile2" class="sr" type="file" accept="image/*">
       <p class="sc-btns"><label class="btn2" for="scFile">📷 ${bn?"ছবি তুলুন":"Take a photo"}</label><label class="btn2 ghost" for="scFile2">🖼️ ${bn?"গ্যালারি থেকে বেছে নিন":"Choose from gallery"}</label></p>
       <p class="note sc-desk">${bn?"কম্পিউটারে: ছবি এখানে টেনে আনুন, অথবা কপি করে Ctrl+V চাপুন।":"On a computer: drag a picture here, or copy one and press Ctrl+V."}</p>
-      <figure class="sc-prev" hidden><img alt="${bn?"বেছে নেওয়া ছবি":"Chosen picture"}"><figcaption class="sc-imgbar"><button type="button" class="btn2 ghost" data-rot>↻ ${bn?"ঘোরান":"Rotate"}</button><button type="button" class="btn2 ghost" data-clear-img>✕ ${bn?"ছবি সরান":"Remove"}</button></figcaption></figure>
+      <figure class="sc-prev" hidden><div class="sc-imgw"><img alt="${bn?"বেছে নেওয়া ছবি":"Chosen picture"}"><div class="sc-crop" tabindex="0" role="group" aria-label="${bn?"স্ক্যানের অংশ। তীর বোতামে সরান, Shift + তীর বোতামে ছোট-বড় করুন।":"Part to scan. Arrow keys move it, Shift + arrow keys resize it."}" hidden>${["nw","ne","sw","se"].map(h=>`<i data-h="${h}"></i>`).join("")}</div></div><p class="note sc-crophint" hidden>${bn?"শুধু বাক্সের ভেতরের লেখা স্ক্যান হবে। বাক্স টেনে সরান, কোনা টেনে ছোট-বড় করুন।":"Only the text inside the box is scanned. Drag the box to move it, drag a corner to resize it."}</p><figcaption class="sc-imgbar"><button type="button" class="btn2 ghost" data-crop aria-pressed="false">✂ ${bn?"অংশ বাছুন":"Select a part"}</button><button type="button" class="btn2 ghost" data-rot>↻ ${bn?"ঘোরান":"Rotate"}</button><button type="button" class="btn2 ghost" data-clear-img>✕ ${bn?"ছবি সরান":"Remove"}</button></figcaption></figure>
     </div>
     <fieldset class="sc-dir"><legend>${bn?"লেখা কোন দিকে?":"Text direction"}</legend>
       <label><input type="radio" name="scdir" value="h" checked> ${bn?"আড়াআড়ি":"Horizontal"} ${J("横書き")}</label>
@@ -158,7 +159,7 @@ function scannerPage(L){
   </section>
   </div>
   </div>
-  <p class="note">${bn?"লেখা পড়া: Tesseract.js · ফুরিগানা: kuromoji.js · অনুবাদ: Google Translate / MyMemory। হাতের লেখা, বাঁকা বা ঝাপসা ছবিতে ভুল বেশি হয়। ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।":"Text reading: Tesseract.js · Furigana: kuromoji.js · Translation: MyMemory. Handwriting and tilted or blurry photos give more mistakes. Take the photo straight, close up, in good light."}</p>
+  <p class="note">${bn?"লেখা পড়া: Tesseract.js · ফুরিগানা: kuromoji.js · অনুবাদ: Google Translate / MyMemory। হাতের লেখা, বাঁকা বা ঝাপসা ছবিতে ভুল বেশি হয়। ভালো আলোতে, সোজা করে, কাছ থেকে ছবি তুলুন।":"Text reading: Tesseract.js · Furigana: kuromoji.js · Translation: Google Translate / MyMemory. Handwriting and tilted or blurry photos give more mistakes. Take the photo straight, close up, in good light."}</p>
 </div></section>
 <script src="${L==="en"?"../":""}scanner.js" defer></script>`;
 }
@@ -197,6 +198,7 @@ function head(L, file, title, fallbackDesc, counts){
   const root = L==="en" ? "../" : "";
   const desc = describe(L, file, fallbackDesc, counts);
   const noindex = file==="offline.html" || file==="progress.html" || file==="404.html";
+  const gv = file==="index.html" && L==="bn" && CONFIG.googleVerification ? `\n<meta name="google-site-verification" content="${esc(CONFIG.googleVerification)}">` : "";
   const ld = file==="index.html" ? `\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"Nihongo Setu",alternateName:"নিহোঙ্গো সেতু",url:SITE,inLanguage:["bn","en"],potentialAction:{"@type":"SearchAction",target:SITE+(L==="en"?"en/":"")+"search.html?q={q}","query-input":"required name=q"}})}</script>` : "";
   return `<meta name="description" content="${esc(desc)}">
 ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url(L,file)}">
@@ -214,7 +216,7 @@ ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta name="theme-color" content="#00563f">
 <link rel="manifest" href="${root}manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="${root}images/icon-192.png">
-<link rel="apple-touch-icon" href="${root}images/apple-touch-icon.png">${ld}`;
+<link rel="apple-touch-icon" href="${root}images/apple-touch-icon.png">${gv}${ld}`;
 }
 
 /* ---------- header icons ---------- */

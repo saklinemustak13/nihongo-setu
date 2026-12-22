@@ -65,6 +65,7 @@ function setImage(file){
   im.src = url;
 }
 function showPreview(){
+  setCrop(false);
   canvas.toBlob(function(b){
     if (imgURL) URL.revokeObjectURL(imgURL);
     imgURL = URL.createObjectURL(b); img.src = imgURL;
@@ -78,10 +79,53 @@ function rotate(){
   canvas = c2; showPreview();
 }
 function clearImage(){
-  canvas = null; if (imgURL) URL.revokeObjectURL(imgURL); imgURL = null;
+  setCrop(false); canvas = null; if (imgURL) URL.revokeObjectURL(imgURL); imgURL = null;
   img.removeAttribute("src"); fig.hidden = true; ocrBtn.disabled = true; fileCam.value = ""; fileGal.value = "";
 }
 [fileCam, fileGal].forEach(function(f){ f.addEventListener("change", function(){ if (f.files[0]) setImage(f.files[0]); }); });
+/* crop box: C holds left/top/width/height as fractions of the picture; null = scan everything */
+var cropEl = $(".sc-crop"), cropBtn = $("[data-crop]"), cropHint = $(".sc-crophint"), C = null, MIN = 0.06;
+function drawCrop(){ ["left", "top", "width", "height"].forEach(function(p, i){ cropEl.style[p] = C[i] * 100 + "%"; }); }
+function setCrop(on){
+  C = on ? [0.1, 0.1, 0.8, 0.8] : null;
+  cropEl.hidden = cropHint.hidden = !on; cropBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  if (on) drawCrop();
+}
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function moveCrop(s, h, dx, dy){ // s = box at the start of the drag, h = corner ("" moves the whole box)
+  var x1 = s[0], y1 = s[1], x2 = s[0] + s[2], y2 = s[1] + s[3];
+  if (!h) { x1 = clamp(x1 + dx, 0, 1 - s[2]); y1 = clamp(y1 + dy, 0, 1 - s[3]); C = [x1, y1, s[2], s[3]]; }
+  else {
+    if (h[1] === "w") x1 = clamp(x1 + dx, 0, x2 - MIN); else x2 = clamp(x2 + dx, x1 + MIN, 1);
+    if (h[0] === "n") y1 = clamp(y1 + dy, 0, y2 - MIN); else y2 = clamp(y2 + dy, y1 + MIN, 1);
+    C = [x1, y1, x2 - x1, y2 - y1];
+  }
+  drawCrop();
+}
+var drag = null;
+cropEl.addEventListener("pointerdown", function(e){
+  if (e.button) return;
+  e.preventDefault(); cropEl.focus({ preventScroll: true });
+  try { cropEl.setPointerCapture(e.pointerId); } catch(_){}
+  var r = img.getBoundingClientRect();
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, w: r.width, h: r.height, s: C.slice(), c: e.target.getAttribute("data-h") || "" };
+});
+cropEl.addEventListener("pointermove", function(e){ if (drag && C && e.pointerId === drag.id) moveCrop(drag.s, drag.c, (e.clientX - drag.x) / drag.w, (e.clientY - drag.y) / drag.h); });
+["pointerup", "pointercancel"].forEach(function(ev){ cropEl.addEventListener(ev, function(){ drag = null; }); });
+cropEl.addEventListener("keydown", function(e){
+  var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!d) return;
+  e.preventDefault(); moveCrop(C.slice(), e.shiftKey ? "se" : "", d[0] * 0.02, d[1] * 0.02);
+});
+cropBtn.addEventListener("click", function(){ if (canvas) setCrop(!C); });
+function cropped(){
+  if (!C) return canvas;
+  var w = Math.round(C[2] * canvas.width), h = Math.round(C[3] * canvas.height), pad = 16;
+  var c = document.createElement("canvas"); c.width = w + pad * 2; c.height = h + pad * 2; // small margin: OCR misses text that touches the edge
+  var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(canvas, Math.round(C[0] * canvas.width), Math.round(C[1] * canvas.height), w, h, pad, pad, w, h);
+  return c;
+}
 $("[data-rot]").addEventListener("click", rotate);
 $("[data-clear-img]").addEventListener("click", clearImage);
 ["dragenter", "dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
@@ -136,7 +180,7 @@ ocrBtn.addEventListener("click", function(){
   if (!canvas || busy) return;
   busy = true; ocrBtn.disabled = true;
   var lang = (box.querySelector('input[name="scdir"]:checked') || {}).value === "v" ? "jpn_vert" : "jpn";
-  getWorker(lang).then(function(w){ return w.recognize(canvas); }).then(function(res){
+  getWorker(lang).then(function(w){ return w.recognize(cropped()); }).then(function(res){
     var text = cleanOCR(res.data.text || "");
     progress(tr("শেষ", "Done"), 1);
     if (!text) { progT.textContent = tr("ছবিতে কোনো লেখা পাওয়া যায়নি। আরও কাছ থেকে, সোজা করে, ভালো আলোতে ছবি তুলুন, অথবা লেখার দিক বদলে দেখুন।", "No text found in the picture. Take it closer, straight and in good light, or try the other text direction."); return; }
@@ -239,6 +283,10 @@ function wordList(T, tk){
     if (!CONTENT.test(t.pos) || t.pos_detail_1 === "数" || t.pos_detail_1 === "非自立") continue;
     var base = t.basic_form && t.basic_form !== "*" ? t.basic_form : t.surface_form, e = D.w[base] || D.w[t.surface_form], alt = "";
     if (!e && !F.KANJI.test(base)) { var c = readingIndex()[F.hira(base)]; if (c && c.length === 1) { alt = c[0]; e = D.w[alt]; } }
+    if (!e && F.KANJI.test(base)) { // other spelling of a listed word (友だち = 友達): same reading and a shared kanji
+      var same = (readingIndex()[base === t.surface_form && t.reading ? F.hira(t.reading) : readOf(tk, base)] || []).filter(function(w){ return base.split("").some(function(ch){ return /[㐀-鿿]/.test(ch) && w.indexOf(ch) >= 0; }); });
+      if (same.length === 1) { alt = same[0]; e = D.w[alt]; }
+    }
     if (!e && (t.pos_detail_1 === "接尾" || (!F.KANJI.test(base) && base.length < 2) || !/[぀-ヿ㐀-鿿々]/.test(base))) continue;
     if (seen[base]) continue; seen[base] = 1;
     out.push({ w: base, e: e, alt: alt, pos: t.pos, r: e ? "" : (base === t.surface_form && t.reading ? F.hira(t.reading) : readOf(tk, base)) });

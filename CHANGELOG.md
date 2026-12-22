@@ -2,7 +2,22 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
-## Unreleased — 2026-12-17 release check (WEBU)
+## v2.0 — 2026-12-22 (launch version)
+
+New
+- **193 very common words that were in no level** (世界, 夫, 将来, しかし, 助ける …), each with an original example: four N4 topics (`data/n4basic.js`, 111 words) and one N3 topic (`data/n3v7.js`, 82 words). They are also in search, flashcards and the scanner.
+- **Scanner: “অংশ বাছুন / Select a part”.** A box on the photo picks the part to scan. Works by touch, mouse and arrow keys.
+- **`config.js`**: contact links and the Google Search Console code in one small file.
+- **`launch/`**: launch posts, Search Console guide and release checklist.
+
+Fixed
+- Scanner: a different spelling of a listed word (友だち for 友達) now shows its meaning.
+- Exams page: the NAT-TEST and JPT rows whose deadlines fall before launch now show the next test. A row disappears by itself after its last useful day.
+- `package-lock.json` added, so builds are repeatable.
+
+Also live since v1.6: recorded audio for all 745 mock-test listening questions, and a phone menu that wraps instead of scrolling.
+
+## 2026-12-17 release check (WEBU)
 
 Pre-launch check of the new menu, the “জাপানের জীবনযাপন” section and the real-voice listening audio. Full findings: `reports/release-check.md`.
 
