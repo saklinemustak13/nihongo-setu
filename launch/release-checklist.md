@@ -20,7 +20,7 @@
 
 আপনার নিজের কাজ:
 
-- [ ] `config.js`-এ ইমেইল, Google Form বা Facebook পাতা বসানো
+- [ ] `config.js`-এ ইমেইল বা Google Form বসানো (Facebook বসানো হয়েছে, না চাইলে বাদ দিন)
 - [ ] Search Console যাচাই (`launch/search-console.md`)
 
 ## ৩১ ডিসেম্বর

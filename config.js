@@ -6,7 +6,7 @@ module.exports = {
   contact: {
     email: "",      // e.g. "nihongosetu@example.com"
     form: "",       // e.g. a Google Form link
-    facebook: "",   // e.g. a Facebook page link
+    facebook: "https://www.facebook.com/saklinemustak13/",
     github: "https://github.com/saklinemustak13/nihongo-setu/issues/new"
   }
 };

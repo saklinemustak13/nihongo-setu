@@ -7,6 +7,7 @@ Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `
 New
 - **193 very common words that were in no level** (世界, 夫, 将来, しかし, 助ける …), each with an original example: four N4 topics (`data/n4basic.js`, 111 words) and one N3 topic (`data/n3v7.js`, 82 words). They are also in search, flashcards and the scanner.
 - **Scanner: “অংশ বাছুন / Select a part”.** A box on the photo picks the part to scan. Works by touch, mouse and arrow keys.
+- **Facebook link** on the contact page.
 - **`config.js`**: contact links and the Google Search Console code in one small file.
 - **`launch/`**: launch posts, Search Console guide and release checklist.
 
