@@ -658,16 +658,25 @@ function lvVocabTopic(L, lv, i){
   <p class="links" style="margin-top:28px">${i>0?`<a class="btn" href="${lv}-vocab-${i}.html">← ${esc(t(d.vocabGroups[i-1].topic))}</a>`:""} ${i<n-1?`<a class="btn solid" href="${lv}-vocab-${i+2}.html">${esc(t(d.vocabGroups[i+1].topic))} →</a>`:""}</p>
 </div></section>`;
 }
+// Meaning of a kanji card's example words ("悪い（わるい）"), for N5 and N4 students who cannot read the kanji yet
+let WMEAN=null;
+function wordMeaning(L, text){
+  if(!WMEAN){ WMEAN={}; for(const lv of LEVELS) for(const v of D[lv].vocab){ const k=v[0]+"|"+v[1]; if(!WMEAN[k]) WMEAN[k]=lv==="n5"?[v[3],v[2]]:[v[2],v[3]]; } }
+  const extra=require("./data/kanjiwords.js"), out=[];
+  for(const m of String(text).matchAll(/([^、，・\s（(]+)[（(]([^）)]+)[)）]/g)){ const e=extra[m[1]]||WMEAN[m[1]+"|"+m[2]]; if(e) out.push(e[L==="en"?1:0]); else console.warn("kanji word without meaning:",m[1],m[2]); }
+  return out.join(" · ");
+}
 function lvKanji(L, lv){
-  const t=o=>o[L], d=D[lv];
+  const t=o=>o[L], d=D[lv], easy=lv==="n5"||lv==="n4";
+  const mean=k=>String(L==="en"?k[3]:k[4]).split(/\s*[;\/]\s*/)[0].replace(/\s*\([^)]*\)/g,"");
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"kanji")}
   <h1 class="h2">${UP(lv)} · ${esc(t(T.kanjiW))} <span class="count">${d.kanji.length}</span></h1><p>${esc(t(T.kanjiP))}</p>
   ${(()=>{const card=k=>`<article class="card kanji"><div class="big jp" lang="ja">${k[0]}</div>
-    <dl><dt>${esc(t(T.meanW))}</dt><dd>${esc(L==="en"?k[3]:k[4])}</dd><dt>${esc(t(T.on))}</dt><dd class="jp" lang="ja">${k[1]}</dd><dt>${esc(t(T.kun))}</dt><dd class="jp" lang="ja">${k[2]}</dd><dt>${esc(t(T.word))}</dt><dd class="jp" lang="ja">${k[5]}</dd></dl></article>`;
+    <dl><dt>${esc(t(T.meanW))}</dt><dd>${esc(L==="en"?k[3]:k[4])}</dd><dt>${esc(t(T.on))}</dt><dd class="jp" lang="ja">${k[1]}</dd><dt>${esc(t(T.kun))}</dt><dd class="jp" lang="ja">${k[2]}</dd><dt>${esc(t(T.word))}</dt><dd><span class="jp" lang="ja">${k[5]}</span>${easy?`<small class="kwm">${esc(wordMeaning(L,k[5]))}</small>`:""}</dd></dl></article>`;
     if(d.kanji.length<=60) return `<div class="grid">${d.kanji.map(card).join("")}</div>`;
     const ch=[]; for(let i=0;i<d.kanji.length;i+=50) ch.push(d.kanji.slice(i,i+50));
-    return `<div class="toc" role="navigation" aria-label="Kanji">${ch.map((c,i)=>`<a href="#k${i+1}">${i*50+1}–${i*50+c.length} <span class="jp" lang="ja">${c[0][0]}…</span></a>`).join("")}</div>`+
-      ch.map((c,i)=>`<details class="topic fold" id="k${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${i*50+1}–${i*50+c.length} <span class="jp" lang="ja">${c.slice(0,8).map(k=>k[0]).join("")}…</span></h2></summary><div class="grid">${c.map(card).join("")}</div></details>`).join("");})()}
+    return `<div class="toc" role="navigation" aria-label="Kanji">${ch.map((c,i)=>`<a href="#k${i+1}">${i*50+1}–${i*50+c.length} <span><span class="jp" lang="ja">${c[0][0]}</span> ${esc(mean(c[0]))}…</span></a>`).join("")}</div>`+
+      ch.map((c,i)=>`<details class="topic fold" id="k${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span><span class="kh"><span>${L==="bn"?"কানজি":"Kanji"} ${i*50+1}–${i*50+c.length}</span><small>${c.slice(0,8).map(k=>`<span><b class="jp" lang="ja">${k[0]}</b> ${esc(mean(k))}</span>`).join("")}<span>…</span></small></span></h2></summary><div class="grid">${c.map(card).join("")}</div></details>`).join("");})()}
 </div></section>`;
 }
 function lvGrammar(L, lv){

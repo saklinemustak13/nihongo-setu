@@ -5,6 +5,7 @@ Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `
 ## v2.2 — 2026-12-22
 
 - **N5 vocabulary**: every topic folds open and closed, like the kanji page. The first topic starts open; topic links and search results open the right one.
+- **Kanji pages**: section headings and the topic list show each kanji with its meaning, and the example word on every N5 and N4 card has a meaning too.
 - **Grammar**: the “outside the lessons” section (N5: 14 points, N4: 35) is removed from the grammar pages and search. The data stays in the repo; set `extraGrammar: true` in `config.js` to bring it back.
 
 ## v2.1 — 2026-12-22
