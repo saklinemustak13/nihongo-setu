@@ -22,11 +22,11 @@ const strictBn = (where, s) => { if (!s || !/[।?!]["”')]?$/.test(s.trim())) 
 
 // ---------- load data the same way gen.js does ----------
 const D = Object.fromEntries(LV.map(l => [l, R(l + ".js")]));
-const VCAT = { n3: 6, n2: 7, n1: 9 };
+const VCAT = { n3: 7, n2: 7, n1: 9 };
 for (const lv in VCAT) { D[lv].vocabGroups = []; for (let i = 1; i <= VCAT[lv]; i++) D[lv].vocabGroups.push({ topic: { en: lv + "v" + i }, words: R(lv + "v" + i + ".js") }); }
 { const extra = R("n5more.js"); D.n5.vocabGroups = D.n5.vocabGroups.map(g => ({ topic: g.topic, words: [...g.words] }));
   for (const g of extra) { let t = D.n5.vocabGroups.find(x => x.topic.en === g.topic.en); if (!t) { t = { topic: g.topic, words: [] }; D.n5.vocabGroups.push(t); } t.words.push(...g.words.map(w => [...w, "n5more"])); } }
-if (has("n4vocab.js")) D.n4.vocabGroups = R("n4vocab.js");
+if (has("n4vocab.js")) D.n4.vocabGroups = [...R("n4vocab.js"), ...(has("n4basic.js") ? R("n4basic.js") : [])];
 for (const lv of LV) { if (has(lv + "kanji.js")) D[lv].kanji = R(lv + "kanji.js"); }
 
 // ---------- vocabulary ----------
