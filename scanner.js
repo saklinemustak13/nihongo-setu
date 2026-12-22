@@ -175,17 +175,94 @@ function cleanOCR(s){ // Tesseract puts spaces between Japanese characters; remo
     return l.trim();
   }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
-var busy = false;
+/* Clean a phone photo before OCR: even out shadows, make text dark on white, stretch contrast, straighten tilted lines. */
+function cleanPhoto(src, vert){
+  var k = Math.max(src.width, src.height) < 600 ? 2 : 1, W = src.width * k, H = src.height * k;
+  var c = document.createElement("canvas"); c.width = W; c.height = H;
+  var x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, W, H);
+  var im = x.getImageData(0, 0, W, H), d = im.data, N = W * H, g = new Float32Array(N), i, y, q;
+  for (i = 0; i < N; i++) g[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];
+  if (Math.max(W, H) > 1200) g = blur(g, W, H); // camera grain
+  // the page is split into blocks; the paper is the shade most pixels of a block are close to
+  var B = Math.max(24, Math.round(Math.max(W, H) / 40)), bw = Math.ceil(W / B), bh = Math.ceil(H / B), nb = bw * bh;
+  var lo = new Float32Array(nb).fill(255), hi = new Float32Array(nb), sum = new Float32Array(nb), cnt = new Float32Array(nb);
+  for (y = 0, i = 0; y < H; y++) for (q = 0; q < W; q++, i++){
+    var b = ((y / B) | 0) * bw + ((q / B) | 0), v = g[i];
+    if (v < lo[b]) lo[b] = v; if (v > hi[b]) hi[b] = v; sum[b] += v; cnt[b]++;
+  }
+  var dark = 0, light = 0;
+  for (b = 0; b < nb; b++) if (hi[b] - lo[b] > 60) { if (sum[b] / cnt[b] < (hi[b] + lo[b]) / 2) dark++; else light++; }
+  if (dark > light){ // white text on a dark background
+    for (i = 0; i < N; i++) g[i] = 255 - g[i];
+    for (b = 0; b < nb; b++) hi[b] = 255 - lo[b];
+  }
+  var bg = blur(blur(hi, bw, bh), bw, bh), hist = new Uint32Array(256);
+  for (y = 0, i = 0; y < H; y++){
+    var fy = clamp(y / B - 0.5, 0, bh - 1), y0 = fy | 0, y1 = Math.min(bh - 1, y0 + 1), ty = fy - y0;
+    for (q = 0; q < W; q++, i++){
+      var fx = clamp(q / B - 0.5, 0, bw - 1), x0 = fx | 0, x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
+      var p = (bg[y0 * bw + x0] * (1 - tx) + bg[y0 * bw + x1] * tx) * (1 - ty) + (bg[y1 * bw + x0] * (1 - tx) + bg[y1 * bw + x1] * tx) * ty;
+      g[i] = Math.min(255, g[i] / Math.max(p, 12) * 255); hist[g[i] | 0]++;
+    }
+  }
+  var acc = 0, ink = 0; while (ink < 200 && (acc += hist[ink]) < N * 0.01) ink++;
+  var top = ink + (255 - ink) * 0.7;
+  for (i = 0; i < N; i++){ v = clamp((g[i] - ink) / (top - ink), 0, 1) * 255; g[i] = v; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; }
+  x.putImageData(im, 0, 0);
+  var a = tilt(g, W, H, vert);
+  if (Math.abs(a) < 0.4) return c;
+  var r = document.createElement("canvas"), sn = Math.abs(Math.sin(a * Math.PI / 180)), cs = Math.cos(a * Math.PI / 180);
+  r.width = Math.ceil(W * cs + H * sn); r.height = Math.ceil(W * sn + H * cs);
+  x = r.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, r.width, r.height); x.imageSmoothingQuality = "high";
+  x.translate(r.width / 2, r.height / 2); x.rotate(-a * Math.PI / 180); x.drawImage(c, -W / 2, -H / 2);
+  return r;
+}
+function blur(a, w, h){ // 3x3 average
+  var o = new Float32Array(a.length);
+  for (var y = 0; y < h; y++) for (var x = 0; x < w; x++){
+    var s = 0, n = 0;
+    for (var j = Math.max(0, y - 1); j <= Math.min(h - 1, y + 1); j++) for (var i = Math.max(0, x - 1); i <= Math.min(w - 1, x + 1); i++){ s += a[j * w + i]; n++; }
+    o[y * w + x] = s / n;
+  }
+  return o;
+}
+function tilt(g, W, H, vert){ // angle of the text lines in degrees: at the right angle the gaps between lines are emptiest
+  var st = Math.max(1, Math.floor(Math.max(W, H) / 700)), px = [], py = [];
+  for (var y = 0; y < H; y += st) for (var x = 0; x < W; x += st) if (g[y * W + x] < 110){ px.push(x / st); py.push(y / st); }
+  if (px.length < 200 || px.length > W * H / st / st * 0.35) return 0;
+  var L = Math.ceil((W + H) / st) * 2, off = L / 2;
+  function score(a){
+    var t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), row = new Float32Array(L + 2), sc = 0;
+    for (var i = 0; i < px.length; i++) row[(vert ? px[i] * c + py[i] * s : py[i] * c - px[i] * s) + off | 0]++;
+    for (i = 1; i < L; i++) sc += (row[i] - row[i - 1]) * (row[i] - row[i - 1]);
+    return sc;
+  }
+  var best = 0, bs = score(0) * 1.05, a, v;
+  for (a = -12; a <= 12; a += 1) if ((v = score(a)) > bs){ bs = v; best = a; }
+  for (var m = best, k = -0.8; k <= 0.81; k += 0.2) if ((v = score(m + k)) > bs){ bs = v; best = m + k; }
+  return best;
+}
+var busy = false, SURE = 70; // Tesseract's own certainty (0-100); below this the other text direction is tried too
+function readPhoto(pic, vert){
+  return getWorker(vert ? "jpn_vert" : "jpn").then(function(w){ return w.recognize(cleanPhoto(pic, vert)); })
+    .then(function(res){ var t = cleanOCR(res.data.text || ""); return { vert: vert, text: t, conf: t ? res.data.confidence || 0 : 0 }; });
+}
 ocrBtn.addEventListener("click", function(){
   if (!canvas || busy) return;
   busy = true; ocrBtn.disabled = true;
-  var lang = (box.querySelector('input[name="scdir"]:checked') || {}).value === "v" ? "jpn_vert" : "jpn";
-  getWorker(lang).then(function(w){ return w.recognize(cropped()); }).then(function(res){
-    var text = cleanOCR(res.data.text || "");
+  var vert = (box.querySelector('input[name="scdir"]:checked') || {}).value === "v", pic = cropped();
+  readPhoto(pic, vert).then(function(r){
+    if (r.conf >= SURE) return r;
+    return readPhoto(pic, !vert).then(function(r2){ return r2.conf > r.conf + 5 ? r2 : r; }, function(){ return r; });
+  }).then(function(r){
+    var text = r.text;
     progress(tr("শেষ", "Done"), 1);
-    if (!text) { progT.textContent = tr("ছবিতে কোনো লেখা পাওয়া যায়নি। আরও কাছ থেকে, সোজা করে, ভালো আলোতে ছবি তুলুন, অথবা লেখার দিক বদলে দেখুন।", "No text found in the picture. Take it closer, straight and in good light, or try the other text direction."); return; }
+    if (!text) { progT.textContent = tr("ছবিতে কোনো লেখা পাওয়া যায়নি। আরও কাছ থেকে, ভালো আলোতে ছবি তুলুন, অথবা “অংশ বাছুন” দিয়ে শুধু লেখাটুকু বেছে নিন।", "No text found in the picture. Take it closer and in good light, or use “Select a part” to pick only the text."); return; }
+    if (r.vert !== vert) box.querySelector('input[name="scdir"][value="' + (r.vert ? "v" : "h") + '"]').checked = true;
     ta.value = text;
-    progT.textContent = tr("লেখা পাওয়া গেছে (" + num(text.length) + " অক্ষর)। নিচে ভুল থাকলে ঠিক করে নিন।", "Text found (" + text.length + " characters). Fix any mistakes below.");
+    progT.textContent = r.conf < SURE
+      ? tr("লেখা পাওয়া গেছে (" + num(text.length) + " অক্ষর), তবে ভুল বেশি থাকতে পারে। “অংশ বাছুন” দিয়ে শুধু লেখাটুকু বেছে আবার স্ক্যান করলে ভালো ফল পাবেন।", "Text found (" + text.length + " characters), but it may have many mistakes. For a better result, use “Select a part” to pick only the text and scan again.")
+      : tr("লেখা পাওয়া গেছে (" + num(text.length) + " অক্ষর)। নিচে ভুল থাকলে ঠিক করে নিন।", "Text found (" + text.length + " characters). Fix any mistakes below.");
     updateGT(); analyze();
   }).catch(function(err){
     if (worker) { try { worker.terminate(); } catch(e){} worker = null; workerLang = ""; }

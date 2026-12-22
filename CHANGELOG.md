@@ -2,6 +2,14 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## v2.1 — 2026-12-22
+
+Scanner reads real phone photos much better
+- The photo is cleaned before reading: shadows are evened out, faint text gets darker, camera grain is smoothed, white-on-dark text is inverted and lines tilted up to about 12° are straightened. Everything still happens on the device.
+- If the result looks doubtful, the other text direction (horizontal / vertical) is tried and the better one is kept.
+- A doubtful result now says so and suggests “Select a part”.
+- Known limit: text in two columns side by side is read row by row. Select one column at a time.
+
 ## v2.0 — 2026-12-22 (launch version)
 
 New
