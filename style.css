@@ -684,3 +684,9 @@ button.btn2:disabled{opacity:.5;cursor:not-allowed}
 .wrap.two:has(>.hfold){column-gap:48px}
 .lcp .hfold{border-bottom-color:rgba(255,255,255,.3)}
 .lcp .hfold>summary h2,.lcp .hfold>summary h2::after,.lcp .hfold>summary:hover h2{color:#fff}
+
+/* v2.2 kanji page: meanings in the section headings and under the example words */
+.kh{display:block;min-width:0}
+.kh small{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:17px;font-weight:500;line-height:1.5;color:var(--ink)}
+.kh small b{color:var(--g2);font-size:20px}
+.kwm{display:block;font-size:15px;color:var(--mut)}
