@@ -345,6 +345,8 @@ ${key!=="motivation"?motiCard(L,file):""}
 
 function home(L){
   const t = o => typeof o==="string"?o:o[L];
+  // v2.1: every section of the home page opens and closes from its heading
+  const fold = (eye,title,body,open) => `<details class="fold hfold"${open?" open":""}><summary>${eye?`<span class="eyebrow">${eye}</span>`:""}<h2>${title}</h2></summary><div class="hfold-in">${body}</div></details>`;
   return `<div class="intro" aria-hidden="true"><div class="intro-in"><span class="intro-logo">Nihongo Setu</span><span class="intro-kana jp">あ <i>→</i> অ</span><span class="intro-bar"><b></b></span><span class="intro-num"></span></div></div>
 <section class="band hero"><div class="wrap">
   <div class="rise">
@@ -356,30 +358,28 @@ function home(L){
   ${A.heroBridge(L)}
 </div></section>
 <section class="band"><div class="wrap two">
-  <div><span class="eyebrow">START</span><h2>${esc(t(T.startT))}</h2><ol class="steps">${STEPS.map(s=>`<li>${esc(t(s))}</li>`).join("")}</ol></div>
-  <div><span class="eyebrow">FOR YOU</span><h2>${esc(t(T.whoT))}</h2><ul class="who">${WHO.map(s=>`<li>${esc(t(s))}</li>`).join("")}</ul></div>
+  ${fold("START",esc(t(T.startT)),`<ol class="steps">${STEPS.map(s=>`<li>${esc(t(s))}</li>`).join("")}</ol>`,true)}
+  ${fold("FOR YOU",esc(t(T.whoT)),`<ul class="who">${WHO.map(s=>`<li>${esc(t(s))}</li>`).join("")}</ul>`)}
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">LEVELS</span><h2>${esc(t(T.lvlT))}</h2><p class="note">${esc(t(T.lvlP))}</p>
-  <div class="lvl">${LV.map(l=>`<a href="${l[0].toLowerCase()}.html"><b>${l[0]}</b>${esc(t(l[1]))}</a>`).join("")}</div>
+  ${fold("LEVELS",esc(t(T.lvlT)),`<p class="note">${esc(t(T.lvlP))}</p>
+  <div class="lvl">${LV.map(l=>`<a href="${l[0].toLowerCase()}.html"><b>${l[0]}</b>${esc(t(l[1]))}</a>`).join("")}</div>`,true)}
 </div></section>
 <section class="band values"><div class="wrap">
-  <span class="eyebrow">VALUES</span><h2>${L==="bn"?"কেন নিহোঙ্গো সেতু?":"Why Nihongo Setu?"}</h2>
-  <div class="vgrid3">${[
+  ${fold("VALUES",L==="bn"?"কেন নিহোঙ্গো সেতু?":"Why Nihongo Setu?",`<div class="vgrid3">${[
    [A.iconBook,{en:"In simple Bangla",bn:"সহজ বাংলায়"},{en:"Every word, kanji and grammar point is explained in simple Bangla or English. No difficult words, no Romaji crutch.",bn:"প্রতিটা শব্দ, কানজি আর গ্রামার সহজ বাংলা বা ইংরেজিতে বোঝানো। কোনো কঠিন শব্দ নেই, Romaji-র উপর নির্ভরতাও নেই।"}],
    [A.iconExam,{en:"Ready for the exam",bn:"পরীক্ষার জন্য তৈরি"},{en:"Lessons in textbook order, practice tests for every level, and a clear guide to JLPT, NAT, JFT-Basic and more.",bn:"বইয়ের ক্রমে পাঠ, প্রতিটা লেভেলের অনুশীলন পরীক্ষা, আর JLPT, NAT, JFT-Basic সহ সব পরীক্ষার পরিষ্কার গাইড।"}],
    [A.iconLife,{en:"For life in Japan",bn:"জাপানের জীবনের জন্য"},{en:"Not just exams: the phrases, rules and daily-life tips you need from the first day you land.",bn:"শুধু পরীক্ষা না: জাপানে নামার প্রথম দিন থেকে যেসব বাক্য, নিয়ম আর দৈনন্দিন টিপস লাগবে।"}]
-  ].map((v,i)=>`<article class="vcard"><div class="vhead"><span class="vnum">0${i+1}</span><div class="vicon">${v[0]}</div></div><h3>${esc(t(v[1]))}</h3><p>${esc(t(v[2]))}</p></article>`).join("")}</div>
+  ].map((v,i)=>`<article class="vcard"><div class="vhead"><span class="vnum">0${i+1}</span><div class="vicon">${v[0]}</div></div><h3>${esc(t(v[1]))}</h3><p>${esc(t(v[2]))}</p></article>`).join("")}</div>`)}
 </div></section>
 <section class="band lcp"><div class="wrap">
-  <div class="lcp-box">
-    <p class="lcp-kicker">${L==="bn"?"নিহোঙ্গো সেতু দিয়ে আপনি পারবেন":"With Nihongo Setu, you can"}</p>
+  ${fold("",L==="bn"?"নিহোঙ্গো সেতু দিয়ে আপনি পারবেন":"With Nihongo Setu, you can",`<div class="lcp-box">
     ${[
      [A.personStudent,{en:"The Language",bn:"ভাষা"},{en:"Understand, speak, and be understood.",bn:"বুঝুন, বলুন, আর অন্যকে বোঝাতে পারুন।"}],
      [A.personHijab,{en:"The Culture",bn:"সংস্কৃতি"},{en:"Know the rules and manners of daily life in Japan.",bn:"জাপানের দৈনন্দিন জীবনের নিয়ম আর আদব-কায়দা জানুন।"}],
      [A.personCheer,{en:"The People",bn:"মানুষ"},{en:"Make friends, find work, and feel at home.",bn:"বন্ধু বানান, কাজ খুঁজুন, আর নিজেকে আপন মনে করুন।"}]
     ].map((x,i)=>`<div class="lcp-row ${i%2?"rev":""}"><div class="bubble"><h3>${esc(t(x[1]))}</h3><p>${esc(t(x[2]))}</p></div><div class="lcp-person">${x[0]}</div></div>`).join("")}
-  </div>
+  </div>`)}
   <div class="lcp-torii">${A.torii(L==="bn"?"তোরি গেট আর চেরি ফুল":"Torii gate with cherry blossoms")}</div>
   <h2 class="lcp-cta">${L==="bn"?"জাপানের জীবনকে আরও সুন্দর করুন।":"Enrich your life in Japan."}</h2>
   <p style="text-align:center"><a class="btn big" href="n5-kana.html">${L==="bn"?"বিনামূল্যে শেখা শুরু করুন":"Start learning for free"} →</a></p>

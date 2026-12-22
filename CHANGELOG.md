@@ -10,6 +10,9 @@ Scanner reads real phone photos much better
 - A doubtful result now says so and suggests “Select a part”.
 - Known limit: text in two columns side by side is read row by row. Select one column at a time.
 
+Home page
+- Every section opens and closes from its heading. “Start here” and “Levels” are open at first; the others are closed.
+
 ## v2.0 — 2026-12-22 (launch version)
 
 New
