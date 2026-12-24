@@ -365,6 +365,25 @@ function home(L){
   ${fold("LEVELS",esc(t(T.lvlT)),`<p class="note">${esc(t(T.lvlP))}</p>
   <div class="lvl">${LV.map(l=>`<a href="${l[0].toLowerCase()}.html"><b>${l[0]}</b>${esc(t(l[1]))}</a>`).join("")}</div>`,true)}
 </div></section>
+<section class="band tools" aria-labelledby="tools-h"><div class="wrap">
+  <span class="eyebrow">TOOLS</span><h2 id="tools-h">${L==="bn"?"ফ্রি শেখার টুল":"Free learning tools"}</h2>
+  <p class="note">${L==="bn"?"এক ক্লিকে খুলুন, কোনো account লাগে না। ফোনেও চলে।":"One click, no account needed. Works on phones too."}</p>
+  <div class="tgrid">
+    <a class="tcard" href="scanner.html">
+      <div class="tdemo" aria-hidden="true"><span class="tphoto jp" lang="ja"><ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます</span><span class="tarrow">↓</span><span class="tmean">${L==="bn"?"আমি স্কুলে যাই।":"I go to school."}</span></div>
+      <h3>📷 ${L==="bn"?"ফুরিগানা স্ক্যানার":"Furigana scanner"}</h3>
+      <p>${L==="bn"?"জাপানি লেখার ছবি তুলুন বা upload করুন। কানজির উপর হিরাগানা (ফুরিগানা), প্রতিটা শব্দের অর্থ আর বাংলা অনুবাদ পাবেন। চিঠি, নোটিশ, মেনু পড়তে কাজে লাগে।":"Take or upload a photo of Japanese text. You get hiragana over the kanji (furigana), each word's meaning and a Bangla translation. Handy for letters, notices and menus."}</p>
+      <span class="btn solid">${L==="bn"?"স্ক্যানার খুলুন":"Open scanner"} →</span>
+    </a>
+    <a class="tcard" href="flashcards.html">
+      <div class="tdemo" aria-hidden="true"><span class="tflip"><span class="tf jp" lang="ja">水</span><span class="tb"><b class="jp" lang="ja">みず</b>${L==="bn"?"পানি":"water"}</span></span></div>
+      <h3>🃏 ${L==="bn"?"ফ্ল্যাশকার্ড":"Flashcards"}</h3>
+      <p>${L==="bn"?"N5 থেকে N1 পর্যন্ত শব্দ আর কানজি কার্ড উল্টে মুখস্থ করুন। যেগুলো পারেন না সেগুলো আবার আসে, আর অগ্রগতি আপনার ফোনেই থাকে।":"Flip word and kanji cards from N5 to N1. Cards you miss come back again, and your progress stays on your phone."}</p>
+      <span class="btn solid">${L==="bn"?"ফ্ল্যাশকার্ড শুরু করুন":"Start flashcards"} →</span>
+    </a>
+  </div>
+  <p class="tmore"><a href="search.html">🔍 ${L==="bn"?"সার্চ":"Search"}</a><a href="progress.html">📈 ${L==="bn"?"অগ্রগতি":"Progress"}</a><a href="jlpt-tests.html">📝 ${L==="bn"?"মক টেস্ট":"Mock tests"}</a></p>
+</div></section>
 <section class="band values"><div class="wrap">
   ${fold("VALUES",L==="bn"?"কেন নিহোঙ্গো সেতু?":"Why Nihongo Setu?",`<div class="vgrid3">${[
    [A.iconBook,{en:"In simple Bangla",bn:"সহজ বাংলায়"},{en:"Every word, kanji and grammar point is explained in simple Bangla or English. No difficult words, no Romaji crutch.",bn:"প্রতিটা শব্দ, কানজি আর গ্রামার সহজ বাংলা বা ইংরেজিতে বোঝানো। কোনো কঠিন শব্দ নেই, Romaji-র উপর নির্ভরতাও নেই।"}],
