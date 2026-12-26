@@ -2,6 +2,16 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## v2.3 — 2026-12-26
+
+- **Lesson grammar now comes from the owner's own Bangla grammar book**, in the book's order, wording and explaining style: N5 Lessons 1–25 (98 points, 196 examples) and N4 Lessons 26–50 (65 points, 144 examples). Every point has 2–4 examples with Bangla meanings; conjugation charts stay as tables (20 tables).
+- The book's two extra N5 points: ～ね / ～よ is at the end of Lesson 8, まだ ～て いません at the end of Lesson 15 (after the "state" ています).
+- N4 examples show kanji with the book's own readings as furigana (ruby). Kuromoji does not guess them. The furigana button is on N4 lesson pages and the N4 grammar page.
+- The N5 and N4 grammar pages show every lesson's full grammar in folds (Lesson 1 open), not only a list of patterns.
+- English site: every point, note, example and table has plain English.
+- Data model: a lesson point can have `ex:[{j,h,f?,mbn,men}]`, `table`/`tableEn`, notes `nb`/`ne` and an English pattern `pen`. The old one-example shape still renders. `tools/check-data.js` checks the new shape (readings match j/h, tables match in English).
+- Details in `reports/grammar-style.md`.
+
 ## v2.2 — 2026-12-22
 
 - **N5 vocabulary**: every topic folds open and closed, like the kanji page. The first topic starts open; topic links and search results open the right one.
