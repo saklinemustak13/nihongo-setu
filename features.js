@@ -49,7 +49,7 @@ function studyData(D, split, extraPages){
       }
     });
     const kanji = (d.kanji || []).map(k => [k[0], k[1], k[2], k[3], k[4]]);
-    const grammar = (d.grammar || []).map(g => Array.isArray(g) ? [g[0], g[2], g[1]] : [g.p, g.en, g.bn]);
+    const grammar = (d.grammar || []).map(g => Array.isArray(g) ? [g[0], g[2], g[1]] : g.m ? require("./grammar-card.js").searchRow(g) : [g.p, g.en, g.bn]); // g.m: N3–N1 object items
     out.levels[lv] = { topics, words, kanji, grammar };
   }
   return out;

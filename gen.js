@@ -253,6 +253,22 @@ function studyJapan(L){
 </div></section>`;
 }
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+// Lesson grammar (data/n5lessons.js, n4lessons.js). A point is {p, pen?, bn, en, nb?, ne?, ex:[{j,h,f?,mbn,men}], table?, tableEn?, sec?}.
+// f keeps the book's readings, 食(た)べます, and becomes ruby, so kuromoji never guesses them.
+// Old points {p,en,bn,j,h,men,mbn} (one example) still render.
+const RUBY_RE=/([一-龯々〆ヶ]+)\(([ぁ-ゖー]+)\)/g;
+const rubyHTML = s => esc(s).replace(RUBY_RE,"<ruby>$1<rt>$2</rt></ruby>");
+const gPat = (L,g) => L==="en"&&g.pen ? g.pen : g.p;
+const gExs = g => g.ex || (g.j ? [{j:g.j,h:g.h,men:g.men,mbn:g.mbn}] : []);
+function gCard(L, g, eb){
+  const en=L==="en", pat=gPat(L,g), notes=(en?g.ne:g.nb)||[], tb=en?(g.tableEn||g.table):g.table, ja=s=>/[ぁ-んァ-ン一-龯]/.test(s);
+  const exLine=x=>`<li><span class="gj jp" lang="ja">${x.f?rubyHTML(x.f):esc(x.j)}</span>${!x.f&&x.h&&x.h!==x.j?`<span class="kana jp" lang="ja">${esc(x.h)}</span>`:""}<span class="gm">${esc(en?x.men:x.mbn)}</span></li>`;
+  const table=tb?`<div class="gtw"><table class="gtbl"><thead><tr>${tb[0].map(c=>`<th>${rubyHTML(c)}</th>`).join("")}</tr></thead><tbody>${tb.slice(1).map(r=>`<tr>${r.map(c=>`<td${ja(c)?' class="jp" lang="ja"':""}>${rubyHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
+  const exs=gExs(g);
+  return `${g.sec?`<p class="gsec">${esc(en?g.sec.en:g.sec.bn)}</p>`:""}<article class="card gcard"><span class="eyebrow">${eb}</span><div class="pat jp"${/[ঀ-৿]/.test(pat)?"":' lang="ja"'}>${esc(pat)}</div>
+    <div class="lbl">${esc(T.gExp[L])}</div><div class="gx">${rubyHTML(en?g.en:g.bn)}</div>${notes.map(n=>`<p class="gnote">${rubyHTML(n)}</p>`).join("")}${table}
+    ${exs.length?`<div class="lbl">${esc(T.gEx[L])}</div><ul class="gex">${exs.map(exLine).join("")}</ul>`:""}</article>`;
+}
 
 const CSS = fs.readFileSync(path.join(__dirname,"style.css"),"utf8");
 
@@ -646,7 +662,7 @@ function hub(L, lv){
   const R={kana:L=>kanaPage(L),phrases:L=>phrasesPage(L),lessons:L=>lessonsIndex(L,lv),vocab:L=>lvVocab(L,lv),kanji:L=>lvKanji(L,lv),grammar:L=>lvGrammar(L,lv),test:L=>lvTest(L,lv)};
   return R[subFor(lv)[0][0]](L);
   const t=o=>o[L], d=D[lv];
-  const cards=[...(lv==="n5"?[["kana",T.kana,"あ"],["phrases",T.phrases,X.phrases.reduce((a,b)=>a+b.items.length,0)]]:[]),...(LS[lv]?[["lessons",T.lessons,LS[lv].list.length]]:[]),["vocab",T.vocab,d.vocab.length],["kanji",T.kanjiW,d.kanji.length],["grammar",T.grammar,d.grammar.length],["test",T.testW,d.test.length]];
+  const cards=[...(lv==="n5"?[["kana",T.kana,"あ"],["phrases",T.phrases,X.phrases.reduce((a,b)=>a+b.items.length,0)]]:[]),...(LS[lv]?[["lessons",T.lessons,LS[lv].list.length]]:[]),["vocab",T.vocab,d.vocab.length],["kanji",T.kanjiW,d.kanji.length],["grammar",T.grammar,d.gCount||d.grammar.length],["test",T.testW,d.test.length]];
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"hub")}
   <h1 class="h2">JLPT ${UP(lv)}</h1><p>${esc(t(d.intro))}</p>
   <div class="grid">${cards.map(([k,lab,n])=>`<a class="card tile" href="${lv}-${k}.html"><b>${esc(t(lab))}</b><span>${n}</span></a>`).join("")}
@@ -698,17 +714,19 @@ function lvKanji(L, lv){
       ch.map((c,i)=>`<details class="topic fold" id="k${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span><span class="kh"><span>${L==="bn"?"কানজি":"Kanji"} ${i*50+1}–${i*50+c.length}</span><small>${c.slice(0,8).map(k=>`<span><b class="jp" lang="ja">${k[0]}</b> ${esc(mean(k))}</span>`).join("")}<span>…</span></small></span></h2></summary><div class="grid">${c.map(card).join("")}</div></details>`).join("");})()}
 </div></section>`;
 }
+const GC=require("./grammar-card.js"); // N3–N1 grammar cards (array or object items)
+const furiBtnG=L=>`<p class="furi-sw"><button type="button" class="btn2 ghost" data-furi aria-pressed="true"><span class="jp" lang="ja"><ruby>振<rt>ふ</rt></ruby>り<ruby>仮<rt>が</rt></ruby><ruby>名<rt>な</rt></ruby></span> ${L==="bn"?"ফুরিগানা দেখান/লুকান":"Show/hide furigana"}</button></p>`;
 function lvGrammar(L, lv){
   const t=o=>o[L], d=D[lv];
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"grammar")}
   <h1 class="h2">${UP(lv)} · ${esc(t(T.grammar))} <span class="count">${d.gCount||d.grammar.length}</span></h1><p>${esc(t(T.gramP2))}</p>
-  ${LS[lv]?(()=>{const C=LS[lv];return `<details class="topic fold" id="lessons"${d.grammarMore&&!d.grammar.length?" open":""}><summary><h2><span class="eyebrow">${L==="bn"?"ধাপে ধাপে":"STEP BY STEP"}</span>${esc(t(T.lessons))} ${C.start}–${C.start+C.list.length-1} <span class="count">${C.list.length}</span></h2></summary><p class="note">${L==="bn"?"প্রতিটা পাঠে নতুন শব্দ, ৩–৫টা গ্রামার, উদাহরণ আর ছোট কুইজ। শুরু থেকে ক্রমে পড়ুন। প্রতিটা পাঠের সব গ্রামার তালিকায় দেখা যাচ্ছে।":"Each lesson has new words, 3–5 grammar points, examples and a short quiz. Go in order. Every lesson's grammar points are shown in the list."}</p><ol class="lessonlist">${C.list.map((l,i)=>`<li><a href="${lv}-lesson-${i+C.start}.html"><span class="ln2">${String(i+C.start).padStart(2,"0")}</span><span><b>${esc(t(l.t))}</b><small class="jp">${l.g.map(x=>x.p).join(" · ")}</small></span></a></li>`).join("")}</ol></details>${d.grammarMore?(()=>{const lp=C.list.reduce((a,l)=>a+l.g.length,0);const hd=(bn,en,n,id)=>`<h2 class="h3" id="${id}" style="margin-top:28px">${L==="bn"?bn:en} <span class="count">${n}</span></h2>`;
+  ${LS[lv]?(()=>{const C=LS[lv];return `<details class="topic fold" id="lessons" open><summary><h2><span class="eyebrow">${L==="bn"?"ধাপে ধাপে":"STEP BY STEP"}</span>${esc(t(T.lessons))} ${C.start}–${C.start+C.list.length-1} <span class="count">${C.list.length}</span></h2></summary><p class="note">${L==="bn"?"প্রতিটা পাঠের সব গ্রামার এখানে, ব্যাখ্যা আর উদাহরণসহ। পাঠের নামে চাপ দিলে খুলবে। পাঠের পাতায় নতুন শব্দ আর ছোট কুইজও আছে।":"Every lesson's grammar is here, with explanations and examples. Tap a lesson to open it. Each lesson page also has new words and a short quiz."}</p>${lv==="n4"&&C.list[0].intro?`<p class="callout soft">${esc(t(C.list[0].intro))}</p>`:""}${lv==="n4"?furiBtn(L,lv):""}${C.list.map((l,i)=>`<details class="topic fold glesson" id="l${i+C.start}"${i===0?" open":""}><summary><h3><span class="ln2">${String(i+C.start).padStart(2,"0")}</span>${esc(t(l.t))} <span class="count">${l.g.length}</span></h3></summary><div class="two gtwo">${l.g.map((g,gi)=>gCard(L,g,`${i+C.start}-${gi+1}`)).join("")}</div><p><a class="btn2 ghost" href="${lv}-lesson-${i+C.start}.html">${esc(t(T.lessonW))} ${i+C.start}: ${L==="bn"?"নতুন শব্দ আর কুইজ":"new words and quiz"} →</a></p></details>`).join("")}</details>${d.grammarMore?(()=>{const lp=C.list.reduce((a,l)=>a+l.g.length,0);const hd=(bn,en,n,id)=>`<h2 class="h3" id="${id}" style="margin-top:28px">${L==="bn"?bn:en} <span class="count">${n}</span></h2>`;
     const card=(g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div><div class="lbl">${esc(t(T.gExp))}</div><div>${esc(L==="en"?g.en:g.bn)}</div><div class="lbl">${esc(t(T.gEx))}</div><div class="ex jp" lang="ja">${g.j}</div><div class="kana jp" lang="ja">${g.h}</div><div>${esc(L==="en"?g.men:g.mbn)}</div></article>`;
     return (d.grammarMore.length?`<p class="note">${L==="bn"?`পাঠে ${lp}টা গ্রামার পয়েন্ট + পাঠের বাইরে আরও ${d.grammarMore.length}টা = মোট ${lp+d.grammarMore.length}টা।`:`${lp} grammar points in the lessons + ${d.grammarMore.length} more outside the lessons = ${lp+d.grammarMore.length} in all.`}</p>`+
      hd(`পাঠের বাইরে আরও ${UP(lv)} গ্রামার`,`More ${UP(lv)} grammar (not in the lessons)`,d.grammarMore.length,"more")+`<div class="two">${d.grammarMore.map(card).join("")}</div>`:"")+
      (d.grammarReview.length?hd("রিভিশন: মূল গ্রামার এক নজরে","Review: the key points at a glance",d.grammarReview.length,"review")+`<div class="two">${d.grammarReview.map(card).join("")}</div>`:"");})():`<h2 class="h3" style="margin-top:28px">${L==="bn"?"সব গ্রামার":"All grammar"}</h2>`}`;})():""}
   ${d.grammarMore?"":d.grammarGroups?(()=>{let n=0;return `<div class="toc" role="navigation" aria-label="Topics">${d.grammarGroups.map((g,i)=>`<a href="#g${i+1}">${esc(t(g))} <span>${g.items.length}</span></a>`).join("")}</div>`+
-    d.grammarGroups.map((g,i)=>`<details class="topic fold" id="g${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${esc(t(g))} <span class="count">${g.items.length}</span></h2></summary><div class="two">${g.items.map(x=>`<article class="card"><p class="gh"><span class="eyebrow">${String(++n).padStart(3,"0")}</span><br><span class="pat jp" lang="ja">${x[0]}</span></p><p><span class="lbl">${esc(t(T.gExp))}</span><br><b>${esc(L==="en"?x[2]:x[1])}</b><br><span class="kana">${esc(L==="en"?x[1]:x[2])}</span></p><p><span class="lbl">${esc(t(T.gEx))}</span><br><span class="ex jp" lang="ja">${x[3]}</span><br>${esc(x[4])}</p>${x[5]?`<p class="vsim"><span>${L==="bn"?"কাছাকাছি":"Similar"}</span>${esc(x[5])}</p>`:""}</article>`).join("")}</div></details>`).join("");})():`<div class="two">${d.grammar.map((g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div>
+    (d.grammarGroups.some(g=>g.items.some(x=>!Array.isArray(x)))?furiBtnG(L):"")+d.grammarGroups.map((g,i)=>`<details class="topic fold" id="g${i+1}"${i===0?" open":""}><summary><h2><span class="eyebrow">${String(i+1).padStart(2,"0")}</span>${esc(t(g))} <span class="count">${g.items.length}</span></h2></summary><div class="two">${g.items.map(x=>GC.card(x,++n,L)).join("")}</div></details>`).join("");})():`<div class="two">${d.grammar.map((g,gi)=>`<article class="card"><span class="eyebrow">${String(gi+1).padStart(2,"0")}</span><div class="pat jp" lang="ja">${g.p}</div>
     <div class="lbl">${esc(t(T.gExp))}</div><div>${esc(L==="en"?g.en:g.bn)}</div>
     <div class="lbl">${esc(t(T.gEx))}</div><div class="ex jp" lang="ja">${g.j}</div><div class="kana jp" lang="ja">${g.h}</div><div>${esc(L==="en"?g.men:g.mbn)}</div></article>`).join("")}</div>`}
 </div></section>`;
@@ -870,7 +888,7 @@ function lessonsIndex(L,lv){
   const num=i=>i+C.start;
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"lessons")}
   <h1 class="h2">${UP(lv)} · ${esc(t(T.lessons))} <span class="count">${LL.length}</span></h1><p>${esc(t(T.lessonsP).replace("{book}",C.book).replace("{range}",L==="bn"?C.range.replace(/\d/g,c=>"০১২৩৪৫৬৭৮৯"[c]):C.range))}</p>
-  <ol class="lessonlist">${LL.map((l,i)=>`<li><a href="${lv}-lesson-${num(i)}.html"><span class="ln2">${String(num(i)).padStart(2,"0")}</span><span><b>${esc(t(l.t))}</b><small class="jp">${l.g.map(x=>x.p).join(" · ")}</small></span></a></li>`).join("")}</ol>
+  <ol class="lessonlist">${LL.map((l,i)=>`<li><a href="${lv}-lesson-${num(i)}.html"><span class="ln2">${String(num(i)).padStart(2,"0")}</span><span><b>${esc(t(l.t))}</b><small class="jp">${l.g.map(x=>esc(gPat(L,x))).join(" · ")}</small></span></a></li>`).join("")}</ol>
 </div></section>`;
 }
 function lessonPage(L,lv,i){
@@ -878,9 +896,8 @@ function lessonPage(L,lv,i){
   return `<section class="band"><div class="wrap">${levelTabs(L,lv,"lessons")}
   <span class="eyebrow">LESSON ${String(num(i)).padStart(2,"0")}</span>
   <h1 class="h2">${esc(t(T.lessonW))} ${num(i)} · ${esc(t(l.t))}</h1>
-  <div class="two">${l.g.map((g,gi)=>`<article class="card"><span class="eyebrow">${num(i)}-${gi+1}</span><div class="pat jp" lang="ja">${g.p}</div>
-    <div class="lbl">${esc(t(T.gExp))}</div><div>${esc(L==="en"?g.en:g.bn)}</div>
-    <div class="lbl">${esc(t(T.gEx))}</div><div class="ex jp" lang="ja">${g.j}</div><div class="kana jp" lang="ja">${g.h}</div><div>${esc(L==="en"?g.men:g.mbn)}</div></article>`).join("")}</div>
+  ${l.intro?`<p class="callout soft">${esc(t(l.intro))}</p>`:""}${lv==="n4"?furiBtn(L,lv):""}
+  <div class="two gtwo">${l.g.map((g,gi)=>gCard(L,g,`${num(i)}-${gi+1}`)).join("")}</div>
   <h2 style="margin-top:34px">${esc(t(T.newWords))}</h2>
   <div class="grid vgrid">${l.v.map(v=>`<article class="card"><div class="word jp" lang="ja">${v[0]}</div><div class="kana jp" lang="ja">${v[1]}</div><div class="mean"><b>${esc(L==="en"?v[2]:v[3])}</b>${L==="bn"?`<span>${esc(v[2])}</span>`:""}</div></article>`).join("")}</div>
   <h2 style="margin-top:34px">${esc(t(T.check))}</h2>

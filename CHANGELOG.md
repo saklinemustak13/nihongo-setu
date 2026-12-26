@@ -2,12 +2,40 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
-## Unreleased — N1 grammar rewrite (branch `webu/n1-grammar`)
+## v2.4 — 2026-12-26
+
+N3, N2 and N1 grammar rewritten in simple Bangla with the new card (meaning, how to build, usage, 2–3 examples with furigana, compare notes).
+
+### N1 grammar rewrite
 
 - **N1 grammar** (`data/n1grammar.js`): all 162 points moved to the new object format (`p`, `m`, `f`, `u`, `ex`, `c`) and rewritten in simple Bangla and English: meaning, how it is built, when to use it (register, traps), and 2 original examples each (3 in the "Similar grammar" group). Every kanji word in the examples has its reading in brackets.
 - Fixed: 〜ものとて had the wrong meaning ("because") and an example that really used こととて; it is now 〜ものとて(〜ない) = "there is nothing to ~". 〜てしかるべきだ's Bangla was in the past tense for a present sentence.
 - New `tools/check-grammar-n1.js`: checks every N1 item has all fields, 2–3 examples, a hiragana reading after every kanji run, balanced brackets and no romaji.
 - Needs the grammar renderer from `webu/n3-grammar`. Until that is merged the N1 grammar page shows these items badly, and `tools/check-data.js` reports them as errors.
+
+### N2 grammar rewrite
+
+- **N2 grammar data** (`data/n2grammar.js`): all 141 points rewritten in the new shared grammar object format (`p, m, f, u, ex, c`): meaning, how to build it, when to use it (with register and real traps), and 2 new examples each (3 for the 14 “similar grammar” pairs, which also get a compare note). Every kanji word in the examples has its reading, in simple Bangla and English. Scenes from daily life in Japan: part-time work, konbini, ward office, school, family back home.
+- 〜ものなら(ば) (ভয়) is renamed 〜(よ)うものなら, so it can't be confused with the other 〜ものなら (“if only I could”).
+- New `tools/check-grammar-format.js`: checks each object item (fields, 2–3 examples, readings after every kanji, brackets, no romaji). The pages show the new fields once the grammar renderer (`webu/n3-grammar`) is merged.
+
+### N3 grammar rewrite
+
+- **N3 grammar (121 points)** rewritten in the new card format: short meaning, how to build it (which form goes before), when to use it, 2–3 new everyday examples (part-time job, station, ward office, konbini, family in Bangladesh) with Bangla and English meanings, and a “কাছাকাছি / Compare” note where two patterns get mixed up.
+- **Furigana on N3 examples.** Readings sit above the kanji and follow the same “ফুরিগানা দেখান/লুকান” button as N5–N4 reading and listening.
+- **New card renderer** (`grammar-card.js`) for N3–N1 grammar. It reads both the old array items and the new object items, so N2 and N1 can move to the new format one at a time.
+- Search and the 🔊 button use the Japanese without the bracket readings.
+- `tools/check-data.js` checks the new format: 2–3 examples, every kanji has a reading, no romaji, Bangla and Japanese end marks.
+
+## v2.3 — 2026-12-26
+
+- **Lesson grammar now comes from the owner's own Bangla grammar book**, in the book's order, wording and explaining style: N5 Lessons 1–25 (98 points, 196 examples) and N4 Lessons 26–50 (65 points, 144 examples). Every point has 2–4 examples with Bangla meanings; conjugation charts stay as tables (20 tables).
+- The book's two extra N5 points: ～ね / ～よ is at the end of Lesson 8, まだ ～て いません at the end of Lesson 15 (after the "state" ています).
+- N4 examples show kanji with the book's own readings as furigana (ruby). Kuromoji does not guess them. The furigana button is on N4 lesson pages and the N4 grammar page.
+- The N5 and N4 grammar pages show every lesson's full grammar in folds (Lesson 1 open), not only a list of patterns.
+- English site: every point, note, example and table has plain English.
+- Data model: a lesson point can have `ex:[{j,h,f?,mbn,men}]`, `table`/`tableEn`, notes `nb`/`ne` and an English pattern `pen`. The old one-example shape still renders. `tools/check-data.js` checks the new shape (readings match j/h, tables match in English).
+- Details in `reports/grammar-style.md`.
 
 ## v2.2 — 2026-12-22
 
