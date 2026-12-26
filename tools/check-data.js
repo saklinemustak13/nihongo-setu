@@ -108,6 +108,7 @@ for (const lv of LV) {
 }
 
 // ---------- grammar outside the lessons (v1.6): strict checks, no repeat of a lesson point ----------
+const SHOWN_EXTRA = !!require(path.join(__dirname, "..", "config.js")).extraGrammar;
 for (const lv of ["n5", "n4"]) {
   if (!has(lv + "grammar-extra.js")) continue;
   const lessonPats = new Set(["n5lessons.js", "n4lessons.js"].flatMap(f => R(f).flatMap(l => l.g.map(g => normPat(g.p)))));
@@ -118,7 +119,8 @@ for (const lv of ["n5", "n4"]) {
     strictJp(where, x.j); strictJp(where + " (hiragana)", x.h); strictBn(where + " (mbn)", x.mbn); strictBn(where + " (bn)", x.bn);
     if (/[一-龯]/.test(x.h)) err(`${where}: hiragana line has kanji: ${x.h}`);
     const k = normPat(x.p);
-    if (lessonPats.has(k)) err(`${where}: already taught in a lesson`);
+    // the extra list is hidden unless config.extraGrammar is on; a repeat only matters when it is shown
+    if (lessonPats.has(k)) (SHOWN_EXTRA ? err : warn)(`${where}: already taught in a lesson`);
     if (seen.has(k)) err(`${where}: duplicate`); seen.add(k);
     if (gramLv[k]) warn(`${where}: also in ${gramLv[k]} grammar list`);
   }
@@ -138,8 +140,35 @@ for (const lv of LV) (D[lv].test || []).forEach((q, i) => {
 });
 for (const [lv, f] of [["n5", "n5lessons.js"], ["n4", "n4lessons.js"]]) R(f).forEach((l, i) => {
   (l.q || []).forEach((q, j) => checkQ(`${lv} lesson ${i + 1} quiz ${j + 1}`, q));
-  (l.g || []).forEach(g => { jpEnd(`${lv} lesson ${i + 1} ${g.p}`, g.j); bnEnd(`${lv} lesson ${i + 1} ${g.p}`, g.mbn); });
+  (l.g || []).forEach(g => checkLessonPoint(`${lv} lesson ${i + 1} ${g.p}`, lv, g));
 });
+// Lesson grammar: {p, pen?, bn, en, nb?, ne?, ex:[{j,h,f?,mbn,men}], table?, tableEn?} or the old one-example {p,en,bn,j,h,men,mbn}.
+function checkLessonPoint(where, lv, g) {
+  for (const f of ["p", "bn", "en"]) if (!g[f]) err(`${where}: missing ${f}`);
+  if (/[ঀ-৿]/.test(g.p) && !g.pen) err(`${where}: Bangla pattern needs an English one (pen)`);
+  if ((g.nb || []).length !== (g.ne || []).length) err(`${where}: Bangla and English notes differ in number`);
+  const exs = g.ex || (g.j ? [{ j: g.j, h: g.h, men: g.men, mbn: g.mbn }] : []);
+  if (!g.ex && !g.j) err(`${where}: no example`);
+  if (!exs.length && !g.table) err(`${where}: needs an example or a table`);
+  exs.forEach((x, k) => {
+    const w = `${where} ex ${k + 1}`;
+    for (const f of ["j", "h", "mbn", "men"]) if (!x[f]) err(`${w}: missing ${f}`);
+    if (x.h && /[一-龯]/.test(x.h)) err(`${w}: kana line has kanji: ${x.h}`);
+    if (x.f) {
+      const RB = /([一-龯々〆ヶ]+)\(([ぁ-ゖー]+)\)/g;
+      if (x.f.replace(RB, "$1") !== x.j) err(`${w}: j does not match f without readings`);
+      if (x.f.replace(RB, "$2") !== x.h) err(`${w}: h does not match the readings in f`);
+      if (/[一-龯]/.test(x.f.replace(RB, ""))) err(`${w}: kanji without a reading: ${x.f}`);
+    } else if (/[一-龯]/.test(x.j)) err(`${w}: kanji without a reading (add f): ${x.j}`);
+    if (lv === "n5" && x.j !== x.h) err(`${w}: N5 example should be kana only`);
+    jpEnd(w, x.j); bnEnd(w, x.mbn);
+  });
+  if (g.table) {
+    const te = g.tableEn;
+    if (!te || te.length !== g.table.length || te.some((r, k) => r.length !== g.table[k].length)) err(`${where}: tableEn must have the same shape as table`);
+    if (g.table.some(r => r.length !== g.table[0].length)) err(`${where}: table rows differ in length`);
+  } else if (g.tableEn) err(`${where}: tableEn without table`);
+}
 
 // ---------- phrases ----------
 { const X = R("n5extra.js"); const seen = new Set();
