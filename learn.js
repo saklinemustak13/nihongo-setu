@@ -116,7 +116,8 @@ if (synth) {
   });
   $$(".vex .jp, .ex.jp, .moti-jp").forEach(function(el){
     if (el.nextElementSibling && el.nextElementSibling.classList.contains("say")) return;
-    el.insertAdjacentElement("afterend", sayBtn(el.textContent.trim(), "sm"));
+    var c = el.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll("rt,rp"), function(r){ r.remove(); }); // no furigana in speech
+    el.insertAdjacentElement("afterend", sayBtn(c.textContent.trim(), "sm"));
   });
 }
 

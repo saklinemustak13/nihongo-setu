@@ -718,3 +718,50 @@ button.btn2:disabled{opacity:.5;cursor:not-allowed}
 html[data-theme="dark"] .tcard{background:#1d2220;border-color:#2e3532}
 html[data-theme="dark"] .tdemo{background:linear-gradient(135deg,#1f3a2f,#3a2626)}
 html[data-theme="dark"] .tarrow,html[data-theme="dark"] .tmean{color:#8fd3b3}
+/* ---------- N3–N1 grammar cards (grammar-card.js) ---------- */
+.gcard p{margin:12px 0 0}.gcard .gh{margin:0}
+.gcard .gm b{font-size:17px}
+.gcard .gf,.gcard .gu{line-height:1.65}
+.gcard .gf{padding:8px 10px;border-radius:10px;background:rgba(0,106,78,.07);overflow-wrap:anywhere}
+.gxw{margin-top:12px}
+.gx{list-style:none;margin:4px 0 0;padding:0}
+.gx li{padding:8px 0;border-top:1px dashed var(--line)}.gx li:first-child{border-top:0;padding-top:2px}
+.gx .ex{display:inline;line-height:2.2;font-size:18px;overflow-wrap:anywhere}
+.gx .say{margin-left:6px;vertical-align:middle}
+.gx .gtr{display:block;color:var(--mut);font-size:15px;line-height:1.55}
+.gx ruby{ruby-position:over;ruby-align:center}
+.gx rt{font-size:.55em;color:var(--mut);font-weight:500;letter-spacing:0}
+html.nofuri .gx rt{display:none}
+.gcard .vsim{margin-top:12px}
+@media (prefers-color-scheme:dark){.gcard .gf{background:rgba(120,220,180,.08)}}
+html[data-theme="dark"] .gcard .gf,html[data-theme="dark"] .vsim{background:rgba(120,220,180,.08)}
+html[data-theme="light"] .gcard .gf{background:rgba(0,106,78,.07)}
+
+/* v2.3: lesson grammar from the owner's book (several examples, tables, furigana from the book's readings) */
+.gtwo{align-items:start}
+.gsec{grid-column:1/-1;margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--g2);font-weight:600}
+.gcard .gx{line-height:1.7}
+.gnote{margin:10px 0 0;padding:6px 12px;border-inline-start:3px solid var(--g2);background:var(--bg);border-radius:0 10px 10px 0;font-size:15px;line-height:1.8}
+.gtw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 4px;max-width:100%}
+.gtbl{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg)}
+.gtbl th,.gtbl td{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top;line-height:1.9}
+.gtbl th{background:var(--card);color:var(--g2);font-size:14px;font-weight:700}
+.gtbl td.jp{font-size:16px}
+.gex{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:0}
+.gex li{padding:8px 0;border-top:1px dashed var(--line)}
+.gex li:first-child{border-top:0;padding-top:2px}
+.gj{display:block;font-size:19px;line-height:2.1}
+.gex .kana{display:block;font-size:15px}
+.gm{display:block;line-height:1.6}
+.gcard ruby,.gtbl ruby,.gnote ruby{ruby-position:over;ruby-align:center}
+.gcard rt{font-size:.55em;color:var(--mut);font-weight:500;letter-spacing:0}
+html.nofuri .gcard rt{display:none}
+details.glesson{margin:6px 0}
+details.glesson>summary{list-style:none;cursor:pointer}
+details.glesson>summary::-webkit-details-marker{display:none}
+details.glesson>summary h3{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:19px}
+details.glesson>summary h3::after{content:"▾";margin-inline-start:auto;color:var(--g2);transition:transform .2s}
+details.glesson:not([open])>summary h3::after{transform:rotate(-90deg)}
+details.glesson .ln2{flex:none;width:40px;height:40px;border-radius:12px;background:#00563f;color:#fff;display:grid;place-items:center;font-family:"Zen Kaku Gothic New",sans-serif;font-size:17px}
+@media(max-width:600px){.gj{font-size:18px}.gtbl{font-size:14px}.gtbl th,.gtbl td{padding:5px 7px}}
+.gcard .pat{display:table;max-width:100%}
