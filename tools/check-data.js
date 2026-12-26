@@ -78,6 +78,24 @@ for (const lv of LV) {
       strictJp(where, x[3]); strictBn(where, x[4]);
       const k = normPat(x[0]); if (seen.has(k)) err(`${where}: duplicate pattern in level`); seen.add(k);
       if (gramLv[k] && gramLv[k] !== lv) warn(`${where}: also in ${gramLv[k]}`); else gramLv[k] = gramLv[k] || lv;
+    } else if (x.m) { // N3–N1 object: {p, m, f, u, ex:[{j,bn,en}], c?} (grammar-card.js)
+      const where = `${lv} grammar [${g}] ${x.p}`;
+      if (!x.p) err(`${where}: missing p`);
+      for (const f of ["m", "f", "u"]) if (!x[f] || !x[f].bn || !x[f].en) err(`${where}: ${f} needs bn and en`);
+      if (x.c && (!x.c.bn || !x.c.en)) err(`${where}: c needs bn and en`);
+      if (!Array.isArray(x.ex) || x.ex.length < 2 || x.ex.length > 3) err(`${where}: needs 2–3 examples`);
+      (x.ex || []).forEach((e, i) => {
+        const w = `${where} ex${i + 1}`;
+        if (!e.j || !e.bn || !e.en) err(`${w}: needs j, bn, en`);
+        strictJp(w, e.j); strictBn(w, e.bn);
+        if (/[A-Za-z]/.test(e.j || "")) err(`${w}: romaji in Japanese: ${e.j}`);
+        if (/（|）/.test(e.j || "")) err(`${w}: use ASCII ( ) for readings: ${e.j}`);
+        const bare = (e.j || "").replace(/[\u3400-\u9FFF\uF900-\uFAFF々〆〇ヵヶ]+\([\u3041-\u30FFー]+\)/g, "");
+        if (/[\u3400-\u9FFF\uF900-\uFAFF々]/.test(bare)) err(`${w}: kanji without a reading: ${e.j}`);
+        if (/\((?![\u3041-\u30FFー]+\))/.test(e.j || "") || /\([\u3041-\u30FFー]*[^\u3041-\u30FFー)][^)]*\)/.test(e.j || "")) err(`${w}: bad reading bracket: ${e.j}`);
+      });
+      const k = normPat(x.p); if (seen.has(k)) err(`${where}: duplicate pattern in level`); seen.add(k);
+      if (gramLv[k] && gramLv[k] !== lv) warn(`${where}: also in ${gramLv[k]}`); else gramLv[k] = gramLv[k] || lv;
     } else { // {p,en,bn,j,h,men,mbn}
       const where = `${lv} grammar [${g}] ${x.p}`;
       for (const f of ["p", "en", "bn", "j", "h", "men", "mbn"]) if (!x[f]) err(`${where}: missing ${f}`);

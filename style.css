@@ -718,6 +718,24 @@ button.btn2:disabled{opacity:.5;cursor:not-allowed}
 html[data-theme="dark"] .tcard{background:#1d2220;border-color:#2e3532}
 html[data-theme="dark"] .tdemo{background:linear-gradient(135deg,#1f3a2f,#3a2626)}
 html[data-theme="dark"] .tarrow,html[data-theme="dark"] .tmean{color:#8fd3b3}
+/* ---------- N3–N1 grammar cards (grammar-card.js) ---------- */
+.gcard p{margin:12px 0 0}.gcard .gh{margin:0}
+.gcard .gm b{font-size:17px}
+.gcard .gf,.gcard .gu{line-height:1.65}
+.gcard .gf{padding:8px 10px;border-radius:10px;background:rgba(0,106,78,.07);overflow-wrap:anywhere}
+.gxw{margin-top:12px}
+.gx{list-style:none;margin:4px 0 0;padding:0}
+.gx li{padding:8px 0;border-top:1px dashed var(--line)}.gx li:first-child{border-top:0;padding-top:2px}
+.gx .ex{display:inline;line-height:2.2;font-size:18px;overflow-wrap:anywhere}
+.gx .say{margin-left:6px;vertical-align:middle}
+.gx .gtr{display:block;color:var(--mut);font-size:15px;line-height:1.55}
+.gx ruby{ruby-position:over;ruby-align:center}
+.gx rt{font-size:.55em;color:var(--mut);font-weight:500;letter-spacing:0}
+html.nofuri .gx rt{display:none}
+.gcard .vsim{margin-top:12px}
+@media (prefers-color-scheme:dark){.gcard .gf{background:rgba(120,220,180,.08)}}
+html[data-theme="dark"] .gcard .gf,html[data-theme="dark"] .vsim{background:rgba(120,220,180,.08)}
+html[data-theme="light"] .gcard .gf{background:rgba(0,106,78,.07)}
 
 /* v2.3: lesson grammar from the owner's book (several examples, tables, furigana from the book's readings) */
 .gtwo{align-items:start}
