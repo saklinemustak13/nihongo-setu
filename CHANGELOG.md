@@ -2,6 +2,13 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## Unreleased — N1 grammar rewrite (branch `webu/n1-grammar`)
+
+- **N1 grammar** (`data/n1grammar.js`): all 162 points moved to the new object format (`p`, `m`, `f`, `u`, `ex`, `c`) and rewritten in simple Bangla and English: meaning, how it is built, when to use it (register, traps), and 2 original examples each (3 in the "Similar grammar" group). Every kanji word in the examples has its reading in brackets.
+- Fixed: 〜ものとて had the wrong meaning ("because") and an example that really used こととて; it is now 〜ものとて(〜ない) = "there is nothing to ~". 〜てしかるべきだ's Bangla was in the past tense for a present sentence.
+- New `tools/check-grammar-n1.js`: checks every N1 item has all fields, 2–3 examples, a hiragana reading after every kanji run, balanced brackets and no romaji.
+- Needs the grammar renderer from `webu/n3-grammar`. Until that is merged the N1 grammar page shows these items badly, and `tools/check-data.js` reports them as errors.
+
 ## v2.2 — 2026-12-22
 
 - **N5 vocabulary**: every topic folds open and closed, like the kanji page. The first topic starts open; topic links and search results open the right one.
