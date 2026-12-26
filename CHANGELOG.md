@@ -2,6 +2,12 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## Unreleased — N2 grammar rewrite
+
+- **N2 grammar data** (`data/n2grammar.js`): all 141 points rewritten in the new shared grammar object format (`p, m, f, u, ex, c`): meaning, how to build it, when to use it (with register and real traps), and 2 new examples each (3 for the 14 “similar grammar” pairs, which also get a compare note). Every kanji word in the examples has its reading, in simple Bangla and English. Scenes from daily life in Japan: part-time work, konbini, ward office, school, family back home.
+- 〜ものなら(ば) (ভয়) is renamed 〜(よ)うものなら, so it can't be confused with the other 〜ものなら (“if only I could”).
+- New `tools/check-grammar-format.js`: checks each object item (fields, 2–3 examples, readings after every kanji, brackets, no romaji). The pages show the new fields once the grammar renderer (`webu/n3-grammar`) is merged.
+
 ## Unreleased — N3 grammar rewrite
 
 - **N3 grammar (121 points)** rewritten in the new card format: short meaning, how to build it (which form goes before), when to use it, 2–3 new everyday examples (part-time job, station, ward office, konbini, family in Bangladesh) with Bangla and English meanings, and a “কাছাকাছি / Compare” note where two patterns get mixed up.

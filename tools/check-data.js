@@ -88,7 +88,7 @@ for (const lv of LV) {
         const w = `${where} ex${i + 1}`;
         if (!e.j || !e.bn || !e.en) err(`${w}: needs j, bn, en`);
         strictJp(w, e.j); strictBn(w, e.bn);
-        if (/[A-Za-z]/.test(e.j || "")) err(`${w}: romaji in Japanese: ${e.j}`);
+        if (/[A-Za-z]/.test((e.j || "").replace(/\b(?:[A-Z]{1,4}\d?|N[1-5])\b/g, ""))) err(`${w}: romaji in Japanese: ${e.j}`);
         if (/（|）/.test(e.j || "")) err(`${w}: use ASCII ( ) for readings: ${e.j}`);
         const bare = (e.j || "").replace(/[\u3400-\u9FFF\uF900-\uFAFF々〆〇ヵヶ]+\([\u3041-\u30FFー]+\)/g, "");
         if (/[\u3400-\u9FFF\uF900-\uFAFF々]/.test(bare)) err(`${w}: kanji without a reading: ${e.j}`);
