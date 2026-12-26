@@ -2,6 +2,14 @@
 
 Versions follow `MAJOR.MINOR`. The version shown in the site footer comes from `package.json`.
 
+## Unreleased — N3 grammar rewrite
+
+- **N3 grammar (121 points)** rewritten in the new card format: short meaning, how to build it (which form goes before), when to use it, 2–3 new everyday examples (part-time job, station, ward office, konbini, family in Bangladesh) with Bangla and English meanings, and a “কাছাকাছি / Compare” note where two patterns get mixed up.
+- **Furigana on N3 examples.** Readings sit above the kanji and follow the same “ফুরিগানা দেখান/লুকান” button as N5–N4 reading and listening.
+- **New card renderer** (`grammar-card.js`) for N3–N1 grammar. It reads both the old array items and the new object items, so N2 and N1 can move to the new format one at a time.
+- Search and the 🔊 button use the Japanese without the bracket readings.
+- `tools/check-data.js` checks the new format: 2–3 examples, every kanji has a reading, no romaji, Bangla and Japanese end marks.
+
 ## v2.2 — 2026-12-22
 
 - **N5 vocabulary**: every topic folds open and closed, like the kanji page. The first topic starts open; topic links and search results open the right one.
